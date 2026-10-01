@@ -425,10 +425,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentRoute }) => {
             t={t}
           />
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile Menu Toggle Button (Visible only on mobile/tablet <= 992px) */}
           <button
             type="button"
-            className="sh-mobile-menu-btn"
+            className="sh-nav-mobile-toggle sh-mobile-menu-btn"
             onClick={() => setIsMobileDrawerOpen(true)}
             aria-label="Open mobile menu"
             style={{

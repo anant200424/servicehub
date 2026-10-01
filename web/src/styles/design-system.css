@@ -969,8 +969,9 @@ html, body {
   gap: 24px;
 }
 
-.sh-nav-mobile-toggle {
-  display: none;
+.sh-nav-mobile-toggle,
+.sh-mobile-menu-btn {
+  display: none !important;
   background: none;
   border: 1px solid var(--sh-border);
   border-radius: var(--sh-radius-md);
@@ -992,7 +993,8 @@ html, body {
   .sh-nav-desktop {
     display: none !important;
   }
-  .sh-nav-mobile-toggle {
+  .sh-nav-mobile-toggle,
+  .sh-mobile-menu-btn {
     display: flex !important;
   }
 }
