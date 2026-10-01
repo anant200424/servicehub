@@ -1,0 +1,24 @@
+{
+  "name": "servicehub-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ServiceHub — Enterprise Multi-Role Service Booking & Management Platform",
+  "scripts": {
+    "dev": "concurrently -n \"BACKEND,WEB\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:web\"",
+    "start": "npm run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix web run dev",
+    "dev:mobile": "npm --prefix mobile run start",
+    "build:backend": "npm --prefix backend run build",
+    "build:web": "npm --prefix web run build",
+    "build:all": "npm run build:backend && npm run build:web",
+    "test:backend": "npm --prefix backend run test",
+    "seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.11.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.git
+.gitignore
+*.log
+.env
+.env.local
+cloudflared.exe
+*.exe
+screenshots_verification
+AUDIT

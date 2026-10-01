@@ -1,0 +1,187 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ServiceHub Enterprise API",
+    "version": "1.0.0",
+    "description": "Authoritative REST and AI API specification for ServiceHub on-demand local services platform."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local Development Server"
+    },
+    {
+      "url": "/api/v1",
+      "description": "API v1 Base Path"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "System Health & Uptime Probe",
+        "responses": {
+          "200": {
+            "description": "System operational"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "summary": "Register a new user account (Customer or Provider)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password", "firstName", "lastName", "phone", "role"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string", "minLength": 6 },
+                  "firstName": { "type": "string" },
+                  "lastName": { "type": "string" },
+                  "phone": { "type": "string" },
+                  "role": { "type": "string", "enum": ["CUSTOMER", "PROVIDER", "ADMIN"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User successfully created" },
+          "400": { "description": "Validation or duplicate email error" }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Authenticate user and issue JWT token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful, returns accessToken and user profile" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/api/v1/services": {
+      "get": {
+        "summary": "List published catalog services with filtering and pagination",
+        "parameters": [
+          { "name": "categoryId", "in": "query", "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 20 } }
+        ],
+        "responses": {
+          "200": { "description": "List of services" }
+        }
+      }
+    },
+    "/api/v1/bookings": {
+      "post": {
+        "summary": "Create a new service booking",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["serviceId", "providerId", "scheduledDate", "scheduledTimeSlot", "addressId"],
+                "properties": {
+                  "serviceId": { "type": "string" },
+                  "providerId": { "type": "string" },
+                  "scheduledDate": { "type": "string", "format": "date" },
+                  "scheduledTimeSlot": { "type": "string" },
+                  "addressId": { "type": "string" },
+                  "notes": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Booking scheduled successfully" },
+          "409": { "description": "Time slot conflict / double booking prevented" }
+        }
+      },
+      "get": {
+        "summary": "List bookings for current authenticated user or provider",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Bookings list" }
+        }
+      }
+    },
+    "/api/v1/payments/razorpay/create-order": {
+      "post": {
+        "summary": "Initialize Razorpay order for booking payment",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["bookingId"],
+                "properties": {
+                  "bookingId": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Order created with orderId and amount" }
+        }
+      }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "summary": "RAG-powered AI assistant and autonomous agent invocation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["message"],
+                "properties": {
+                  "message": { "type": "string" },
+                  "conversationId": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "LLM response with retrieved context and tool execution output" }
+        }
+      }
+    }
+  }
+}
