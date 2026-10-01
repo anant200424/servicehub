@@ -63,3 +63,12 @@ jobs:
       - name: Run Frontend Validation & Translation Tests
         working-directory: ./web
         run: npm test
+
+      - name: Install Playwright Browsers
+        working-directory: ./web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E Tests
+        working-directory: ./web
+        run: npm run test:e2e
+

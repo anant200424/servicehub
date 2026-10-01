@@ -61,5 +61,11 @@ Thumbs.db
 *.swp
 *.swo
 
-# Temporary Screenshots & Verification
+# Local TLS/SSL Certificates
+web/certs/
+*.pem
+
+# Playwright generated test artifacts
+web/playwright-report/
+web/test-results/
 screenshots_verification/
