@@ -161,7 +161,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
       const res = await login({
         email: email.trim().toLowerCase(),
         password,
-        expectedRole: selectedRole,
         rememberMe,
       });
 

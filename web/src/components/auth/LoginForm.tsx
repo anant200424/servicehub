@@ -94,53 +94,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         </p>
       </div>
 
-      {/* Role Switcher Tabs */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 6,
-          backgroundColor: 'var(--sh-bg-canvas)',
-          padding: 4,
-          borderRadius: 'var(--sh-radius-md)',
-          border: '1px solid var(--sh-border)',
-          marginBottom: 24,
-        }}
-      >
-        {[
-          { id: 'CUSTOMER' as SelectedRole, label: t('auth.role_customer', 'Customer'), icon: User },
-          { id: 'PROVIDER' as SelectedRole, label: t('auth.role_provider', 'Professional'), icon: Wrench },
-          { id: 'ADMIN' as SelectedRole, label: t('auth.role_admin', 'Admin'), icon: Shield },
-        ].map((tab) => {
-          const isSelected = selectedRole === tab.id;
-          const IconComponent = tab.icon;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleRoleSelect(tab.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                padding: '8px 10px',
-                borderRadius: 'var(--sh-radius-sm)',
-                border: 'none',
-                backgroundColor: isSelected ? 'var(--sh-primary)' : 'transparent',
-                color: isSelected ? '#FFFFFF' : 'var(--sh-text-secondary)',
-                fontWeight: isSelected ? 700 : 500,
-                fontSize: '0.8125rem',
-                cursor: 'pointer',
-                transition: 'all 160ms ease',
-              }}
-            >
-              <IconComponent size={14} />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </div>
 
       {errorMessage && (
         <div
@@ -176,13 +129,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           label={t('auth.email', 'Email Address')}
           name="email"
           type="email"
-          placeholder={
-            selectedRole === 'CUSTOMER'
-              ? 'client@example.com'
-              : selectedRole === 'PROVIDER'
-              ? 'specialist@example.com'
-              : 'admin@servicehub.com'
-          }
+          placeholder={t('auth.email_placeholder', 'name@example.com')}
           value={email}
           maxLength={60}
           showCharCount={email.length > 50}
