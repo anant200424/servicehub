@@ -62,8 +62,9 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
   heroCityRef,
 }) => {
   return (
-    <section className="sh-hero-exact-container">
-      <div className="sh-hero-exact-grid">
+    <section className="sh-container" style={{ marginTop: 16 }}>
+      <div className="sh-hero-exact-container">
+        <div className="sh-hero-exact-grid">
         {/* Left Column: Breadcrumb Tag, Heading, Subtitle, Search Capsule, Trust Badges */}
         <div className="sh-hero-exact-left-col">
           {/* Top Breadcrumb Badge matching mockup */}
@@ -666,6 +667,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
           />
         </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>
+);
 };

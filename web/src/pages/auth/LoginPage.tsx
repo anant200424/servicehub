@@ -4,8 +4,9 @@ import { useToast } from '../../components/common/ToastContext.js';
 import { apiRequest } from '../../services/apiClient.js';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
 import { validateEmailFormat } from '../../utils/validation.js';
-
-import { LoginForm, SelectedRole } from '../../components/auth/LoginForm.js';
+import { ArrowLeft } from 'lucide-react';
+import { AuthShell } from '../../components/auth/AuthShell.js';
+import { LoginForm } from '../../components/auth/LoginForm.js';
 import { ForgotPasswordForms, AuthMode } from '../../components/auth/ForgotPasswordForms.js';
 
 interface LoginPageProps {
@@ -18,7 +19,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
   const { t, theme, language } = useThemeLanguage();
 
   const [authMode, setAuthMode] = useState<AuthMode>('LOGIN');
-  const [selectedRole, setSelectedRole] = useState<SelectedRole>('CUSTOMER');
 
   // Auto-redirect if already logged in
   useEffect(() => {
@@ -66,16 +66,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
   const [isResettingPass, setIsResettingPass] = useState(false);
   const [_resetFeedback, setResetFeedback] = useState<string | null>(null);
   const [debugToken, setDebugToken] = useState<string | null>(null);
-
-  // Role selector handler
-  const handleRoleSelect = (role: SelectedRole) => {
-    setSelectedRole(role);
-    setEmail('');
-    setPassword('');
-    setErrorMessage('');
-    setFieldErrors({});
-    setTouched({});
-  };
 
   const handleEmailChange = (val: string) => {
     const clean = val.replace(/\s/g, '').slice(0, 60);
@@ -195,8 +185,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
         }
       }
 
-      // Default routing based on role
-      const actualRole = res.user?.role || selectedRole;
+      // Default routing based on authenticated user's role
+      const actualRole = res.user?.role;
       if (actualRole === 'ADMIN' || actualRole === 'SUPER_ADMIN') {
         onNavigate('admin');
       } else if (actualRole === 'PROVIDER') {
@@ -286,112 +276,61 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: 'calc(100vh - 120px)',
-        padding: '40px 16px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+    <AuthShell
+      backButtonId="login-back-to-home-btn"
+      onNavigate={onNavigate}
+      maxWidth={440}
     >
-      {/* Ambient Pink Blobs */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '10%',
-          right: '8%',
-          width: 300,
-          height: 300,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(225, 29, 72, 0.08) 0%, rgba(254, 226, 234, 0.25) 50%, transparent 70%)',
-          filter: 'blur(30px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '8%',
-          left: '8%',
-          width: 260,
-          height: 260,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(225, 29, 72, 0.06) 0%, rgba(254, 226, 234, 0.2) 50%, transparent 70%)',
-          filter: 'blur(28px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-
-      <div
-        className="sh-card"
-        style={{
-          width: '100%',
-          maxWidth: 440,
-          padding: '32px 36px',
-          boxShadow: 'var(--sh-shadow-lg)',
-          borderRadius: 20,
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        {authMode === 'LOGIN' ? (
-          <LoginForm
-            selectedRole={selectedRole}
-            handleRoleSelect={handleRoleSelect}
-            errorMessage={errorMessage}
-            email={email}
-            handleEmailChange={handleEmailChange}
-            handleEmailBlur={handleEmailBlur}
-            password={password}
-            handlePasswordChange={handlePasswordChange}
-            handlePasswordBlur={handlePasswordBlur}
-            showPassword={showPassword}
-            setShowPassword={setShowPassword}
-            rememberMe={rememberMe}
-            setRememberMe={setRememberMe}
-            isLoading={isLoading}
-            handleLoginSubmit={handleLoginSubmit}
-            onForgotPasswordClick={() => {
-              setForgotEmail(email);
-              setAuthMode('FORGOT_REQUEST');
-            }}
-            onNavigate={onNavigate}
-            fieldErrors={fieldErrors}
-            touched={touched}
-            theme={theme}
-            language={language}
-            t={t}
-          />
-        ) : (
-          <ForgotPasswordForms
-            authMode={authMode}
-            setAuthMode={setAuthMode}
-            forgotEmail={forgotEmail}
-            setForgotEmail={setForgotEmail}
-            isSendingReset={isSendingReset}
-            handleSendResetEmail={handleSendResetEmail}
-            debugToken={debugToken}
-            resetToken={resetToken}
-            setResetToken={setResetToken}
-            newPassword={newPassword}
-            setNewPassword={setNewPassword}
-            confirmPassword={confirmPassword}
-            setConfirmPassword={setConfirmPassword}
-            showNewPassword={showNewPassword}
-            setShowNewPassword={setShowNewPassword}
-            isResettingPass={isResettingPass}
-            handleResetPasswordSubmit={handleResetPasswordSubmit}
-            language={language}
-            t={t}
-            showToast={showToast}
-          />
-        )}
-      </div>
-    </div>
+      {authMode === 'LOGIN' ? (
+        <LoginForm
+          errorMessage={errorMessage}
+          email={email}
+          handleEmailChange={handleEmailChange}
+          handleEmailBlur={handleEmailBlur}
+          password={password}
+          handlePasswordChange={handlePasswordChange}
+          handlePasswordBlur={handlePasswordBlur}
+          showPassword={showPassword}
+          setShowPassword={setShowPassword}
+          rememberMe={rememberMe}
+          setRememberMe={setRememberMe}
+          isLoading={isLoading}
+          handleLoginSubmit={handleLoginSubmit}
+          onForgotPasswordClick={() => {
+            setForgotEmail(email);
+            setAuthMode('FORGOT_REQUEST');
+          }}
+          onNavigate={onNavigate}
+          fieldErrors={fieldErrors}
+          touched={touched}
+          theme={theme}
+          language={language}
+          t={t}
+        />
+      ) : (
+        <ForgotPasswordForms
+          authMode={authMode}
+          setAuthMode={setAuthMode}
+          forgotEmail={forgotEmail}
+          setForgotEmail={setForgotEmail}
+          isSendingReset={isSendingReset}
+          handleSendResetEmail={handleSendResetEmail}
+          debugToken={debugToken}
+          resetToken={resetToken}
+          setResetToken={setResetToken}
+          newPassword={newPassword}
+          setNewPassword={setNewPassword}
+          confirmPassword={confirmPassword}
+          setConfirmPassword={setConfirmPassword}
+          showNewPassword={showNewPassword}
+          setShowNewPassword={setShowNewPassword}
+          isResettingPass={isResettingPass}
+          handleResetPasswordSubmit={handleResetPasswordSubmit}
+          language={language}
+          t={t}
+          showToast={showToast}
+        />
+      )}
+    </AuthShell>
   );
 };

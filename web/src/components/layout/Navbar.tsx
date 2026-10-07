@@ -22,7 +22,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentRoute }) => {
   const { user, isAuthenticated, logout } = useAuth();
-  const { theme, toggleTheme, language, setLanguage, t } = useThemeLanguage();
+  const { theme, toggleTheme, language, setLanguage, toggleLanguage, t } = useThemeLanguage();
   const [unreadCount, setUnreadCount] = useState(1);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
@@ -283,7 +283,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentRoute }) => {
                 setActiveNavSection('how-it-works');
                 onNavigate('how-it-works');
                 const el = document.getElementById('how-it-works-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                if (el) {
+                  const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                  window.scrollTo({ top, behavior: 'smooth' });
+                }
               }}
               style={{
                 background: 'none',
@@ -324,7 +327,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentRoute }) => {
                 setActiveNavSection('about');
                 onNavigate('about');
                 const el = document.getElementById('about-why-us-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                if (el) {
+                  const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                  window.scrollTo({ top, behavior: 'smooth' });
+                }
               }}
               style={{
                 background: 'none',
@@ -379,10 +385,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentRoute }) => {
               gap: 2,
             }}
             id="topbar-utility-group"
+            className="sh-topbar-utility-group"
           >
             <NavbarLanguagePopover
               language={language}
               setLanguage={setLanguage}
+              toggleLanguage={toggleLanguage}
               isLangDropdownOpen={isLangDropdownOpen}
               setIsLangDropdownOpen={setIsLangDropdownOpen}
               langDropdownRef={langDropdownRef}

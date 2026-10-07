@@ -1334,8 +1334,8 @@ export class AgentService {
         .lean();
 
       if (recentDemo) {
-        const prov = recentDemo.providerId as any;
-        const srv = recentDemo.serviceId as any;
+        const prov = recentDemo.providerId as { businessName?: string } | null;
+        const srv = recentDemo.serviceId as { name?: string } | null;
         return {
           answer: isHindi
             ? `यहाँ सिस्टम में दर्ज ताज़ा बुकिंग का संपूर्ण विवरण है:\n\n` +
@@ -1366,7 +1366,7 @@ export class AgentService {
             scheduledDate: recentDemo.scheduledDate,
             scheduledTimeSlot: recentDemo.scheduledTimeSlot,
             totalAmount: recentDemo.totalAmount,
-            completionOtp: (recentDemo as any).completionOtp,
+            completionOtp: recentDemo.completionOtp,
             status: recentDemo.status,
           },
           actions: [
@@ -2136,7 +2136,7 @@ export class AgentService {
     let providerListText = '';
     providersList.forEach((p: any, i: number) => {
       const bName = p.businessName || 'Verified Specialist Hub';
-      const u = p.userId as any;
+      const u = p.userId as { firstName?: string; lastName?: string; phone?: string } | null;
       const specialistName = u ? `${u.firstName || ''} ${u.lastName || ''}`.trim() : 'Specialist';
       const phone = u?.phone || p.phone || 'Verified';
       const rating = p.rating ? `${p.rating.toFixed(1)} ★ (${p.reviewCount || 0} reviews)` : '5.0 ★';

@@ -39,30 +39,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const cachedProviderId = localStorage.getItem('sh_provider_id');
       const token = sessionStorage.getItem('sh_token');
 
-      // Only attempt /auth/me if there is an active session or cached user
+      // Only attempt verification if there is an active session or cached user
       if (cachedUser || token) {
+        let parsedUser: User | null = null;
         if (cachedUser) {
           try {
-            setUser(JSON.parse(cachedUser));
+            parsedUser = JSON.parse(cachedUser);
+            setUser(parsedUser);
             setProviderId(cachedProviderId || null);
           } catch {}
         }
 
-        const res = await apiRequest('/auth/me');
-        if (res.success && res.data?.user) {
+        try {
           const profileRes = await apiRequest('/users/profile');
           if (profileRes.success && profileRes.data) {
             const u = profileRes.data;
             setUser(u);
             localStorage.setItem('sh_user', JSON.stringify(u));
+          } else if (!parsedUser) {
+            setUser(null);
+            setProviderId(null);
+            setAccessToken(null);
+            localStorage.removeItem('sh_user');
+            localStorage.removeItem('sh_provider_id');
           }
-        } else {
-          // Token is invalid/expired
-          setUser(null);
-          setProviderId(null);
-          setAccessToken(null);
-          localStorage.removeItem('sh_user');
-          localStorage.removeItem('sh_provider_id');
+        } catch {
+          if (!parsedUser) {
+            setUser(null);
+            setProviderId(null);
+            setAccessToken(null);
+          }
         }
       } else {
         // Pure guest mode: clean initial state without 401 error

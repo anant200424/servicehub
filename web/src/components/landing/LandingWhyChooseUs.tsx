@@ -123,7 +123,7 @@ export const LandingWhyChooseUs: React.FC<LandingWhyChooseUsProps> = ({
         </div>
 
         {/* Right Column: Enterprise Visual Showcase with High-End Architecture & Floating Badges */}
-        <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+        <div className="sh-why-us-showcase-col">
           <div className="sh-visual-showcase-wrapper">
             {/* Organic Soft Rose Glow in Background */}
             <div

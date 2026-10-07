@@ -113,7 +113,7 @@ export const ProviderSettingsTab: React.FC<ProviderSettingsTabProps> = ({
 
   const handleTestAudioChime = () => {
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
@@ -233,20 +233,20 @@ export const ProviderSettingsTab: React.FC<ProviderSettingsTabProps> = ({
                   paddingBottom: 4,
                 }}
               >
-                {[
+                {([
                   { key: 'ALL', label: language === 'hi' ? 'सभी सेटिंग्स' : 'All Settings', icon: Sliders },
                   { key: 'DUTY', label: language === 'hi' ? 'कार्यक्षेत्र व सर्ज' : 'Radius & Surge Jobs', icon: MapPin },
                   { key: 'PAYOUT', label: language === 'hi' ? 'पेआउट व बैंक खाता' : 'Bank Payouts & Tax', icon: DollarSign },
                   { key: 'NOTIFICATIONS', label: language === 'hi' ? 'अलर्ट व घंटी' : 'Dispatch & Sound Alerts', icon: Bell },
                   { key: 'REGIONAL', label: language === 'hi' ? 'भाषा व थीम' : 'Regional & Theme', icon: Globe },
-                ].map((cat) => {
+                ] as const).map((cat) => {
                   const Icon = cat.icon;
                   const isSelected = providerSettingsCategory === cat.key;
                   return (
                     <button
                       key={cat.key}
                       type="button"
-                      onClick={() => setProviderSettingsCategory(cat.key as any)}
+                      onClick={() => setProviderSettingsCategory(cat.key)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',

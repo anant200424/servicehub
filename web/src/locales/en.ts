@@ -630,4 +630,22 @@ export const en: Record<string, string> = {
     'common.save': 'Save Changes',
     'common.cancel': 'Cancel',
     'common.loading': 'Loading...',
+
+    // ==========================================
+    // 38. ENTERPRISE VIDEO & FAQ SECTIONS
+    // ==========================================
+    'help_video.tag': 'ServiceHub Video Guide',
+    'help_video.heading': 'Need Help? Watch How ServiceHub Works',
+    'help_video.subtitle': 'Learn how to book, manage and track your home service in just a few minutes.',
+    'help_video.watch': 'Watch Video',
+    'help_video.quick_help': 'Quick Help',
+    'help_video.view_all': 'View All Help Videos',
+    'faq.tag': 'Got Questions?',
+    'faq.heading': 'Frequently Asked Questions',
+    'faq.subtitle': 'Everything you need to know about booking and using ServiceHub.',
+    'faq.support_prompt': 'Still have questions or need help?',
+    'faq.contact_support': 'Contact Support',
+    'footer.follow': 'Follow ServiceHub',
+    'footer.visit_help_center': 'Visit Help Center →',
 };
+

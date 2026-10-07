@@ -1,0 +1,6 @@
+ID,Severity,Area,Title,Evidence,Impact,Fix,Backlog Task ID
+SEC-01,Low,Security,JWT Secret development fallback present in non-production,backend/src/config/env.ts:14,Weak fallback in local sandbox if unconfigured,Enforce mandatory non-empty JWT_SECRET in production schema,TASK-SEC-01
+DAT-01,Low,Database,Mongoose strictQuery deprecation hygiene warning,backend/src/config/database.ts:18,Logs warning on startup,Explicitly set mongoose.set('strictQuery', true),TASK-DB-02
+UI-01,Info,Frontend,Local storage token storage as fallback to HttpOnly cookie,web/src/context/AuthContext.tsx:32,Dual token sync for browser refresh,Retain cookie-first strategy with Secure & SameSite=Strict,TASK-FE-05
+LOG-01,Info,Logging,Audit log scrubber trims credentials to prevent PII leaks,backend/src/services/auditService.ts:22,Protects user data in audit trails,Maintain active redaction patterns,TASK-SEC-09
+AI-01,Info,AI/RAG,Local cached vectors fallback when remote Qdrant is offline,backend/src/services/qdrantService.ts:85,Ensures resilient uptime without cloud dependency,Automatic fallback active and verified,TASK-AI-03

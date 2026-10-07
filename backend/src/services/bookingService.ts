@@ -11,6 +11,26 @@ import { ROLES, UserRole } from '../constants/roles.js';
 import { ERROR_CODES } from '../constants/errorCodes.js';
 import mongoose from 'mongoose';
 
+function extractId(entity: unknown): string {
+  if (!entity) return '';
+  if (typeof entity === 'object' && '_id' in entity && (entity as { _id: unknown })._id) {
+    return String((entity as { _id: unknown })._id);
+  }
+  return String(entity);
+}
+
+function extractProviderUserId(provider: unknown): string {
+  if (!provider || typeof provider !== 'object') return '';
+  const p = provider as { userId?: unknown; _id?: unknown };
+  if (p.userId) {
+    if (typeof p.userId === 'object' && '_id' in (p.userId as object)) {
+      return String((p.userId as { _id: unknown })._id);
+    }
+    return String(p.userId);
+  }
+  return String(p._id || '');
+}
+
 export interface CreateBookingParams {
   customerId: string;
   serviceId: string;
@@ -258,9 +278,10 @@ export class BookingService {
     }
 
     if (user.role === ROLES.PROVIDER) {
-      const providerDoc = booking.providerId as any;
-      if (providerDoc._id.toString() !== user.providerId && providerDoc.userId?._id?.toString() !== user.id) {
-        const err: any = new Error('You do not have authorization to view this booking.');
+      const provId = extractId(booking.providerId);
+      const provUserId = extractProviderUserId(booking.providerId);
+      if (provId !== user.providerId && provUserId !== user.id) {
+        const err = new Error('You do not have authorization to view this booking.') as Error & { statusCode?: number; code?: string };
         err.statusCode = 403;
         err.code = ERROR_CODES.FORBIDDEN;
         throw err;
@@ -336,7 +357,7 @@ export class BookingService {
     };
 
     await NotificationService.send(
-      (booking.customerId as any)._id ? (booking.customerId as any)._id.toString() : booking.customerId.toString(),
+      extractId(booking.customerId),
       `Booking Status: ${newStatus}`,
       statusMessages[newStatus] || `Your booking #${booking.bookingNumber} is now ${newStatus}.`,
       'STATUS_UPDATE',
@@ -364,7 +385,7 @@ export class BookingService {
     const { booking } = await this.getBookingById(bookingId, user);
 
     if (booking.status === BOOKING_STATUS.COMPLETED || booking.status === BOOKING_STATUS.CANCELLED) {
-      const err: any = new Error(`Cannot cancel a booking that is already ${booking.status}.`);
+      const err = new Error(`Cannot cancel a booking that is already ${booking.status}.`) as Error & { statusCode?: number; code?: string };
       err.statusCode = 400;
       err.code = ERROR_CODES.INVALID_STATE_TRANSITION;
       throw err;
@@ -386,8 +407,8 @@ export class BookingService {
     // Notify other party
     const targetUserId =
       user.role === ROLES.CUSTOMER
-        ? ((booking.providerId as any).userId?._id || (booking.providerId as any).userId).toString()
-        : ((booking.customerId as any)._id || booking.customerId).toString();
+        ? extractProviderUserId(booking.providerId)
+        : extractId(booking.customerId);
 
     await NotificationService.send(
       targetUserId,
@@ -419,7 +440,7 @@ export class BookingService {
     const { booking } = await this.getBookingById(bookingId, user);
 
     if (booking.status === BOOKING_STATUS.COMPLETED || booking.status === BOOKING_STATUS.CANCELLED) {
-      const err: any = new Error(`Cannot reschedule a booking that is already ${booking.status}.`);
+      const err = new Error(`Cannot reschedule a booking that is already ${booking.status}.`) as Error & { statusCode?: number; code?: string };
       err.statusCode = 400;
       err.code = ERROR_CODES.INVALID_STATE_TRANSITION;
       throw err;
@@ -443,8 +464,8 @@ export class BookingService {
     // Notify assigned provider or customer
     const targetUserId =
       user.role === ROLES.CUSTOMER
-        ? ((booking.providerId as any).userId?._id || (booking.providerId as any).userId).toString()
-        : ((booking.customerId as any)._id || booking.customerId).toString();
+        ? extractProviderUserId(booking.providerId)
+        : extractId(booking.customerId);
 
     await NotificationService.send(
       targetUserId,

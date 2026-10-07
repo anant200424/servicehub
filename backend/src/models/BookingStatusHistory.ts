@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { BookingStatus } from '../constants/status.js';
+import { JsonTransformDoc } from './types.js';
 
 export interface IBookingStatusHistory extends Document {
   _id: mongoose.Types.ObjectId;
@@ -40,8 +41,8 @@ const BookingStatusHistorySchema = new Schema<IBookingStatusHistory>(
     timestamps: { createdAt: true, updatedAt: false },
     toJSON: {
       transform(_doc, ret) {
-        const r = ret as any;
-        r.id = r._id ? r._id.toString() : undefined;
+        const r = ret as JsonTransformDoc;
+        r.id = r._id ? (r._id as { toString(): string }).toString() : undefined;
         delete r._id;
         delete r.__v;
         return r;

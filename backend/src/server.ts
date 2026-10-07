@@ -1,13 +1,16 @@
 import { createApp } from './app.js';
 import { connectDB, disconnectDB } from './config/db.js';
-import { env } from './config/env.js';
+import { env, validateEnv } from './config/env.js';
 
 async function bootstrap() {
   try {
+    // 0. Enforce Environment & Secret Security Validation (Fail fast in production)
+    validateEnv();
+
     console.log('[Bootstrap] Initializing ServiceHub backend server...');
     await connectDB();
 
-    // Auto-seed if database is freshly spun up with 0 categories or missing core seed accounts
+    // Auto-seed if database is freshly spun up in non-production environments
     const { CategoryModel } = await import('./models/Category.js');
     const { UserModel } = await import('./models/User.js');
     const [categoryCount, clientUser] = await Promise.all([
@@ -15,8 +18,8 @@ async function bootstrap() {
       UserModel.findOne({ email: 'client@servicehub.com' }),
     ]);
 
-    if (categoryCount === 0 || !clientUser) {
-      console.log('[Bootstrap] Incomplete or unseeded database detected. Auto-seeding initial categories, services, and accounts...');
+    if ((categoryCount === 0 || !clientUser) && env.NODE_ENV !== 'production') {
+      console.log('[Bootstrap] Incomplete or unseeded development database detected. Auto-seeding initial categories, services, and accounts...');
       const { seedDatabase } = await import('./seeds/seed.js');
       await seedDatabase(false);
       console.log('[Bootstrap] Initial database auto-seed complete.');

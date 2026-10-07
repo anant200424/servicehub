@@ -68,7 +68,7 @@ export const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
               backgroundColor: '#F8FAFC',
               padding: 16,
               borderRadius: 12,
-              border: '1px solid #EEF2F6',
+              border: '1px solid #E2E8F0',
             }}
           >
             <div>

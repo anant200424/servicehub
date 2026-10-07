@@ -2,6 +2,7 @@ import React from 'react';
 import { Star, Clock, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Button } from './Button.js';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
+import { getServiceImageUrl, getLocalFallbackUrl } from '../../data/customerServicesData.js';
 
 export interface ServiceCardProps {
   service: {
@@ -32,14 +33,15 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   const { language, t } = useThemeLanguage();
   const serviceId = service.id || service._id;
   const categoryName =
-    typeof service.category === 'object'
-      ? service.category?.name
-      : typeof service.categoryId === 'object'
-      ? (service.categoryId as any)?.name
+    typeof service.category === 'object' && service.category !== null
+      ? (service.category as { name?: string })?.name
+      : typeof service.categoryId === 'object' && service.categoryId !== null
+      ? (service.categoryId as { name?: string })?.name
       : service.category || 'Service';
 
   const defaultImage =
     'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80';
+  const imageSrc = getServiceImageUrl(service) || service.imageUrl || defaultImage;
 
   const rating = service.rating || 4.9;
   const reviewCount = service.reviewCount || 48;
@@ -49,12 +51,12 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       {/* Thumbnail Container */}
       <div className="sh-service-card-img-container">
         <img
-          src={service.imageUrl || defaultImage}
+          src={imageSrc}
           alt={service.name}
           className="sh-service-card-img"
           loading="lazy"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = defaultImage;
+            (e.target as HTMLImageElement).src = getLocalFallbackUrl(service) || defaultImage;
           }}
         />
 

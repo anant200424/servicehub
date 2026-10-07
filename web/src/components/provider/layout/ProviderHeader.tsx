@@ -31,6 +31,8 @@ export interface ProviderHeaderProps {
   language: string;
   activeTab: string;
   setActiveTab: (tab: any) => void;
+  isSidebarCollapsed?: boolean;
+  onToggleSidebar?: () => void;
   isOnline: boolean;
   handleToggleOnline: () => void;
   isUpdating: boolean;
@@ -41,6 +43,7 @@ export interface ProviderHeaderProps {
   netProviderEarnings: number;
   inProgressBookings: any[] | number;
   bookingsCount: number;
+  bookings?: any[];
 }
 
 export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
@@ -48,6 +51,8 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
   language,
   activeTab,
   setActiveTab,
+  isSidebarCollapsed = false,
+  onToggleSidebar,
   isOnline,
   handleToggleOnline,
   isUpdating,
@@ -58,6 +63,7 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
   netProviderEarnings,
   inProgressBookings,
   bookingsCount,
+  bookings = [],
 }) => {
   const { toggleLanguage, toggleTheme } = useThemeLanguage();
   const { showToast } = useToast();
@@ -84,6 +90,56 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
     { id: 'SETTINGS', label: language === 'hi' ? 'सेटिंग्स और सुरक्षा' : 'Settings & Security', icon: Settings },
   ];
 
+  const getTimeGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour >= 4 && hour < 12) {
+      return language === 'hi' ? 'शुभ प्रभात' : 'Good morning';
+    } else if (hour >= 12 && hour < 17) {
+      return language === 'hi' ? 'शुभ दोपहर' : 'Good afternoon';
+    } else if (hour >= 17 && hour < 22) {
+      return language === 'hi' ? 'शुभ संध्या' : 'Good evening';
+    } else {
+      return language === 'hi' ? 'शुभ रात्रि' : 'Good evening';
+    }
+  };
+
+  const providerFirstName = user?.firstName || (user?.name ? user.name.split(' ')[0] : 'Partner');
+
+  const nextAppointmentBooking = React.useMemo(() => {
+    if (!bookings || !Array.isArray(bookings)) return null;
+    return bookings.find((b: any) => ['ASSIGNED', 'ACCEPTED', 'ON_THE_WAY', 'IN_PROGRESS', 'PENDING'].includes(b.status));
+  }, [bookings]);
+
+  const getOperationalSubtitle = () => {
+    if (activeTab === 'JOBS') {
+      if (nextAppointmentBooking) {
+        const slot = nextAppointmentBooking.scheduledTimeSlot || nextAppointmentBooking.timeSlot || '10:30 AM';
+        return language === 'hi'
+          ? `अगली नियुक्ति: ${slot} • आज ${bookingsCount} कार्य निर्धारित हैं`
+          : `Next appointment at ${slot} • ${bookingsCount} job${bookingsCount === 1 ? '' : 's'} scheduled today`;
+      }
+      return language === 'hi'
+        ? `आज आपके पास ${bookingsCount} कार्य निर्धारित हैं`
+        : `You have ${bookingsCount} job${bookingsCount === 1 ? '' : 's'} scheduled today`;
+    }
+    if (activeTab === 'EARNINGS') {
+      return language === 'hi' ? 'वित्तीय विवरण, कमीशन कटौती और पेआउट।' : 'Financial statement, commission deduction, and payouts.';
+    }
+    if (activeTab === 'CALENDAR') {
+      return language === 'hi' ? 'साप्ताहिक कार्य समय और स्लॉट उपलब्धता।' : 'Weekly working hours and slot availability.';
+    }
+    if (activeTab === 'SERVICES') {
+      return language === 'hi' ? 'सेवा सूची, मूल्य निर्धारण और सक्रिय स्थिति।' : 'Service offerings, pricing, and active statuses.';
+    }
+    if (activeTab === 'SHOWCASE') {
+      return language === 'hi' ? 'दुकान व स्टूडियो शोकेस, फोटो और सुविधाएं।' : 'Shop & studio photos, address, starting rates, and amenities.';
+    }
+    if (activeTab === 'REVIEWS') {
+      return language === 'hi' ? 'ग्राहक समीक्षाएं और प्रदर्शन रेटिंग।' : 'Client testimonials and performance ratings.';
+    }
+    return language === 'hi' ? 'विशेषज्ञ प्रोफ़ाइल और सरकारी केवाईसी सत्यापन।' : 'Specialist profile and government KYC verification.';
+  };
+
   return (
         <header
           className="sh-dashboard-header"
@@ -96,9 +152,19 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
             <button
               type="button"
+              id="provider-header-hamburger-btn"
               className="sh-dashboard-hamburger"
-              onClick={() => setIsMobileDrawerOpen(true)}
-              aria-label="Open partner menu"
+              onClick={() => {
+                if (window.innerWidth < 1024) {
+                  setIsMobileDrawerOpen(true);
+                } else if (onToggleSidebar) {
+                  onToggleSidebar();
+                } else {
+                  setIsMobileDrawerOpen(true);
+                }
+              }}
+              aria-label="Toggle navigation sidebar"
+              title="Toggle sidebar"
               style={{ color: textPrimary }}
             >
               <Menu size={20} />
@@ -140,36 +206,37 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
             <div>
               <h1
                 style={{
-                  fontSize: '1.15rem',
+                  fontSize: 'clamp(0.92rem, 2vw, 1.15rem)',
                   fontWeight: 800,
                   color: textPrimary,
                   margin: 0,
                   display: 'flex',
                   alignItems: 'center',
                   gap: 6,
+                  lineHeight: 1.25,
                 }}
               >
-                <span>
-                  {language === 'hi' ? 'नमस्ते' : 'Welcome back'}, {user?.firstName || 'Anant'}
+                <span className="sh-provider-title-desktop">
+                  {getTimeGreeting()}, {providerFirstName}
                 </span>
-                <span>🛠️</span>
+                <span className="sh-provider-title-mobile">
+                  {navItems.find((n) => n.id === activeTab)?.label || 'Jobs'}
+                </span>
               </h1>
-              <p style={{ fontSize: '0.78rem', color: textSecondary, margin: 0 }}>
-                {activeTab === 'JOBS'
-                  ? language === 'hi'
-                    ? 'आज की निर्धारित नियुक्तियां और लाइव डिस्पैच।'
-                    : 'Today’s scheduled appointments and live customer dispatch.'
-                  : activeTab === 'EARNINGS'
-                  ? (language === 'hi' ? 'वित्तीय विवरण, कमीशन कटौती और पेआउट।' : 'Financial statement, commission deduction, and payouts.')
-                  : activeTab === 'CALENDAR'
-                  ? (language === 'hi' ? 'साप्ताहिक कार्य समय और स्लॉट उपलब्धता।' : 'Weekly working hours and slot availability.')
-                  : activeTab === 'SERVICES'
-                  ? (language === 'hi' ? 'सेवा सूची, मूल्य निर्धारण और सक्रिय स्थिति।' : 'Service offerings, pricing, and active statuses.')
-                  : activeTab === 'SHOWCASE'
-                  ? (language === 'hi' ? 'दुकान व स्टूडियो शोकेस, फोटो और सुविधाएं।' : 'Shop & studio photos, address, starting rates, and amenities.')
-                  : activeTab === 'REVIEWS'
-                  ? (language === 'hi' ? 'ग्राहक समीक्षाएं और प्रदर्शन रेटिंग।' : 'Client testimonials and performance ratings.')
-                  : (language === 'hi' ? 'विशेषज्ञ प्रोफ़ाइल और सरकारी केवाईसी सत्यापन।' : 'Specialist profile and government KYC verification.')}
+              <p
+                className="sh-provider-header-subtitle"
+                style={{
+                  fontSize: '0.76rem',
+                  color: textSecondary,
+                  margin: '2px 0 0 0',
+                  lineHeight: 1.3,
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  maxWidth: 'min(520px, 50vw)',
+                }}
+              >
+                {getOperationalSubtitle()}
               </p>
             </div>
           </div>
@@ -206,11 +273,12 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
                   boxShadow: isOnline ? '0 0 8px #10B981' : 'none',
                 }}
               />
-              <span>{isOnline ? (language === 'hi' ? 'ऑनलाइन (Online)' : 'Online for Dispatch') : (language === 'hi' ? 'ऑफ़लाइन (Offline)' : 'Offline')}</span>
+              <span className="sh-provider-online-text">{isOnline ? (language === 'hi' ? 'ऑनलाइन' : 'Online for Dispatch') : (language === 'hi' ? 'ऑफ़लाइन' : 'Offline')}</span>
             </button>
 
             {/* Language & Theme Controls */}
             <div
+              className="sh-provider-quick-lang-theme"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -243,6 +311,7 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
               </button>
               <button
                 type="button"
+                id="provider-theme-toggle-btn"
                 onClick={toggleTheme}
                 style={{
                   background: 'none',
@@ -298,7 +367,7 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
                 >
                   {user?.firstName ? user.firstName.charAt(0).toUpperCase() : 'A'}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                <div className="sh-provider-profile-name" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                     <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: textPrimary, lineHeight: 1.2 }}>
                       {user?.firstName || 'Anant'} {user?.lastName || 'Kumar'}

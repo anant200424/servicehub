@@ -1,0 +1,24 @@
+Route Path,Component,Lazy Loaded?,Route Guard,Roles Allowed,APIs Called on Load
+/,LandingPage,false,Public,All,/api/categories, /api/services?featured=true
+/how-it-works,LandingPage,false,Public,All,None
+/about,LandingPage,false,Public,All,None
+/services,ServiceCatalogPage,false,Public,All,/api/services, /api/categories
+/service-detail,ServiceDetailPage,false,Public,All,/api/services/:id, /api/providers?serviceId=:id
+/login,LoginPage,false,Public (Redirects if authed),Guest,None
+/register,RegisterPage,false,Public (Redirects if authed),Guest,None
+/book,BookingFlowPage,false,Client Authenticated,CUSTOMER,/api/services/:id, /api/addresses
+/customer-dashboard,CustomerDashboardPage,false,Client Authenticated,CUSTOMER,/api/bookings, /api/users/profile
+/customer-bookings,CustomerDashboardPage,false,Client Authenticated,CUSTOMER,/api/bookings
+/customer-addresses,CustomerDashboardPage,false,Client Authenticated,CUSTOMER,/api/addresses
+/customer-notifications,CustomerDashboardPage,false,Client Authenticated,CUSTOMER,/api/notifications
+/customer-settings,CustomerDashboardPage,false,Client Authenticated,CUSTOMER,/api/users/profile
+/provider-dashboard,ProviderDashboardPage,false,Client Authenticated,PROVIDER,/api/providers/profile, /api/bookings
+/provider-earnings,ProviderDashboardPage,false,Client Authenticated,PROVIDER,/api/providers/earnings
+/provider-services,ProviderDashboardPage,false,Client Authenticated,PROVIDER,/api/providers/services
+/provider-performance,ProviderDashboardPage,false,Client Authenticated,PROVIDER,/api/providers/my-performance
+/admin-dashboard,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/admin/stats, /api/admin/operational-alerts/summary
+/admin-operations,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/admin/operations, /api/admin/jobs/overview
+/admin-alerts,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/admin/operational-alerts
+/admin-refunds,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/refunds/admin/list, /api/refunds/admin/summary
+/admin-performance,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/admin/provider-performance/overview
+/admin-analytics,AdminDashboardPage,false,Client Authenticated,ADMIN, SUPER_ADMIN,/api/admin/analytics/overview

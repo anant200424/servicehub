@@ -54,8 +54,8 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       <div
         style={{
           position: 'fixed',
-          top: 24,
-          right: 24,
+          top: 70,
+          right: 20,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-end',

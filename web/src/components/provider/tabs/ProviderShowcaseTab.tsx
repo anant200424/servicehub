@@ -206,7 +206,7 @@ export const ProviderShowcaseTab: React.FC<ProviderShowcaseTabProps> = ({
                           </label>
                           <select
                             value={shopData.serviceMode}
-                            onChange={(e) => setShopData({ ...shopData, serviceMode: e.target.value as any })}
+                            onChange={(e) => setShopData({ ...shopData, serviceMode: e.target.value as 'HYBRID' | 'STUDIO' | 'DOORSTEP' })}
                             style={{
                               width: '100%',
                               padding: '10px 12px',

@@ -41,48 +41,44 @@ export const RegisterOtpVerification: React.FC<RegisterOtpVerificationProps> = (
 }) => {
   return (
     <div>
-      <button
-        onClick={onBackToForm}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          background: 'none',
-          border: 'none',
-          color: 'var(--sh-text-secondary)',
-          fontSize: '0.8125rem',
-          cursor: 'pointer',
-          marginBottom: 16,
-          fontWeight: 600,
-        }}
-      >
-        <ArrowLeft size={16} /> {t('auth.edit_reg_details', 'Edit Registration Details')}
-      </button>
-
-      <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <div
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <button
+          type="button"
+          onClick={onBackToForm}
           style={{
-            width: 52,
-            height: 52,
-            borderRadius: 'var(--sh-radius-full)',
-            backgroundColor: 'var(--sh-primary-light)',
-            color: 'var(--sh-primary)',
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 12px auto',
-            border: '2px solid var(--sh-primary-border)',
+            gap: 6,
+            background: 'none',
+            border: 'none',
+            color: 'var(--sh-text-secondary)',
+            fontSize: '0.8125rem',
+            cursor: 'pointer',
+            padding: 0,
+            fontWeight: 600,
           }}
         >
-          <ShieldCheck size={28} />
-        </div>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: 6 }}>
-          {t('auth.verify_your_account', 'Verify Your Account')}
-        </h2>
-        <p style={{ color: 'var(--sh-text-secondary)', fontSize: '0.875rem', lineHeight: 1.5 }}>
-          {t('auth.otp_sent_to', 'Enter the 6-digit verification code sent to:')}
-          <br />
-          <strong style={{ color: 'var(--sh-text-primary)' }}>+91-{phone}</strong> &bull; <strong style={{ color: 'var(--sh-text-primary)' }}>{getMaskedEmail(email)}</strong>
+          <ArrowLeft size={15} /> <span>{t('auth.edit_reg_details', 'Edit details')}</span>
+        </button>
+      </div>
+
+      <div
+        style={{
+          backgroundColor: 'var(--sh-bg-canvas)',
+          border: '1px solid var(--sh-border)',
+          borderRadius: 'var(--sh-radius-md)',
+          padding: '12px 14px',
+          marginBottom: 20,
+          textAlign: 'center',
+        }}
+      >
+        <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--sh-text-secondary)', lineHeight: 1.5 }}>
+          {t('auth.otp_sent_to', 'Verification code sent to:')}
+        </p>
+        <p style={{ margin: '4px 0 0 0', fontSize: '0.875rem', fontWeight: 700, color: 'var(--sh-text-primary)' }}>
+          <span>+91-{phone}</span>
+          <span style={{ margin: '0 8px', color: 'var(--sh-text-muted)' }}>&bull;</span>
+          <span>{getMaskedEmail(email)}</span>
         </p>
       </div>
 

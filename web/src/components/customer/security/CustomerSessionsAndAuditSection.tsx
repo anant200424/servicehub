@@ -18,6 +18,7 @@ export interface CustomerSessionsAndAuditSectionProps {
   subtleBg: string;
   borderColor: string;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
+  filterSection?: 'all' | 'sessions' | 'audit';
 }
 
 export const CustomerSessionsAndAuditSection: React.FC<CustomerSessionsAndAuditSectionProps> = ({
@@ -29,6 +30,7 @@ export const CustomerSessionsAndAuditSection: React.FC<CustomerSessionsAndAuditS
   subtleBg,
   borderColor,
   showToast,
+  filterSection = 'all',
 }) => {
   const [activeSessions, setActiveSessions] = useState([
     {
@@ -125,141 +127,144 @@ export const CustomerSessionsAndAuditSection: React.FC<CustomerSessionsAndAuditS
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* 4. ACTIVE SESSIONS & DEVICE MANAGEMENT */}
-      <div
-        style={{
-          backgroundColor: cardBg,
-          borderRadius: 20,
-          border: `1px solid ${borderColor}`,
-          padding: '24px 26px',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
-          <div>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: textPrimary, margin: '0 0 3px 0' }}>
-              {language === 'hi' ? 'सक्रिय सत्र और अधिकृत उपकरण' : 'Active Sessions & Authorized Devices'}
-            </h3>
-            <span style={{ fontSize: '0.78rem', color: textSecondary }}>
-              {language === 'hi'
-                ? 'अपने खाते से प्रमाणित उपकरणों की समीक्षा करें और अपरिचित सत्रों को समाप्त करें'
-                : 'Review devices authenticated with your account and revoke unfamiliar sessions'}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={handleRevokeAllOtherSessions}
-            style={{
-              padding: '6px 14px',
-              borderRadius: 8,
-              border: isDark ? '1px solid rgba(239,68,68,0.3)' : '1px solid #FECDD3',
-              backgroundColor: isDark ? 'rgba(239,68,68,0.1)' : '#FFF1F2',
-              color: '#EF4444',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
-          >
-            <ShieldAlert size={14} />
-            <span>Sign Out All Other Devices</span>
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {activeSessions.map((sess) => (
-            <div
-              key={sess.id}
+      {(filterSection === 'all' || filterSection === 'sessions') && (
+        <div
+          style={{
+            backgroundColor: cardBg,
+            borderRadius: 20,
+            border: `1px solid ${borderColor}`,
+            padding: '24px 26px',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
+            <div>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: textPrimary, margin: '0 0 3px 0' }}>
+                {language === 'hi' ? 'सक्रिय सत्र और अधिकृत उपकरण' : 'Active Sessions & Authorized Devices'}
+              </h3>
+              <span style={{ fontSize: '0.78rem', color: textSecondary }}>
+                {language === 'hi'
+                  ? 'अपने खाते से प्रमाणित उपकरणों की समीक्षा करें और अपरिचित सत्रों को समाप्त करें'
+                  : 'Review devices authenticated with your account and revoke unfamiliar sessions'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleRevokeAllOtherSessions}
               style={{
-                padding: '14px 16px',
-                borderRadius: 14,
-                backgroundColor: subtleBg,
-                border: sess.current ? '1.5px solid #10B981' : `1px solid ${borderColor}`,
+                padding: '6px 14px',
+                borderRadius: 8,
+                border: isDark ? '1px solid rgba(239,68,68,0.3)' : '1px solid #FECDD3',
+                backgroundColor: isDark ? 'rgba(239,68,68,0.1)' : '#FFF1F2',
+                color: '#EF4444',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 12,
+                gap: 6,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 10,
-                    backgroundColor: sess.current ? (isDark ? 'rgba(16,185,129,0.2)' : '#ECFDF5') : (isDark ? '#334155' : '#E2E8F0'),
-                    color: sess.current ? '#10B981' : textSecondary,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  {sess.type === 'desktop' ? <Laptop size={20} /> : <Smartphone size={20} />}
-                </div>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: '0.86rem', fontWeight: 700, color: textPrimary }}>
-                      {sess.device}
-                    </span>
-                    {sess.current && (
-                      <span
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 800,
-                          padding: '2px 7px',
-                          borderRadius: 9999,
-                          backgroundColor: '#10B981',
-                          color: '#FFFFFF',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        This Device
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontSize: '0.74rem', color: textSecondary, marginTop: 2 }}>
-                    {sess.location} • IP: {sess.ip} • <span style={{ color: sess.current ? '#10B981' : textSecondary, fontWeight: 600 }}>{sess.lastActive}</span>
-                  </div>
-                </div>
-              </div>
+              <ShieldAlert size={14} />
+              <span>Sign Out All Other Devices</span>
+            </button>
+          </div>
 
-              {!sess.current && (
-                <button
-                  type="button"
-                  onClick={() => handleRevokeSession(sess.id)}
-                  style={{
-                    padding: '5px 12px',
-                    borderRadius: 7,
-                    border: `1px solid ${borderColor}`,
-                    backgroundColor: cardBg,
-                    color: '#EF4444',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Revoke Session
-                </button>
-              )}
-            </div>
-          ))}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))', gap: 12 }}>
+            {activeSessions.map((sess) => (
+              <div
+                key={sess.id}
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: 14,
+                  backgroundColor: subtleBg,
+                  border: sess.current ? '1.5px solid #10B981' : `1px solid ${borderColor}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 12,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <div
+                    style={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 10,
+                      backgroundColor: sess.current ? (isDark ? 'rgba(16,185,129,0.2)' : '#ECFDF5') : (isDark ? '#334155' : '#E2E8F0'),
+                      color: sess.current ? '#10B981' : textSecondary,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {sess.type === 'desktop' ? <Laptop size={20} /> : <Smartphone size={20} />}
+                  </div>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: '0.86rem', fontWeight: 700, color: textPrimary }}>
+                        {sess.device}
+                      </span>
+                      {sess.current && (
+                        <span
+                          style={{
+                            fontSize: '0.65rem',
+                            fontWeight: 800,
+                            padding: '2px 7px',
+                            borderRadius: 9999,
+                            backgroundColor: '#10B981',
+                            color: '#FFFFFF',
+                            textTransform: 'uppercase',
+                          }}
+                        >
+                          This Device
+                        </span>
+                      )}
+                    </div>
+                    <div style={{ fontSize: '0.74rem', color: textSecondary, marginTop: 2 }}>
+                      {sess.location} • IP: {sess.ip} • <span style={{ color: sess.current ? '#10B981' : textSecondary, fontWeight: 600 }}>{sess.lastActive}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {!sess.current && (
+                  <button
+                    type="button"
+                    onClick={() => handleRevokeSession(sess.id)}
+                    style={{
+                      padding: '5px 12px',
+                      borderRadius: 7,
+                      border: `1px solid ${borderColor}`,
+                      backgroundColor: cardBg,
+                      color: '#EF4444',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Revoke Session
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 5. SECURITY ACTIVITY LOG & AUDIT TRAIL */}
-      <div
-        style={{
-          backgroundColor: cardBg,
-          borderRadius: 20,
-          border: `1px solid ${borderColor}`,
-          padding: '24px 26px',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+      {(filterSection === 'all' || filterSection === 'audit') && (
+        <div
+          style={{
+            backgroundColor: cardBg,
+            borderRadius: 20,
+            border: `1px solid ${borderColor}`,
+            padding: '24px 26px',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: textPrimary, margin: '0 0 3px 0' }}>
               {language === 'hi' ? 'हाल की सुरक्षा घटनाएं और ऑडिट ट्रेल' : 'Recent Security Events & Audit Trail'}
@@ -341,6 +346,7 @@ export const CustomerSessionsAndAuditSection: React.FC<CustomerSessionsAndAuditS
           ))}
         </div>
       </div>
+      )}
 
       {/* 6. ENTERPRISE THREAT ESCALATION & SECURITY CONCIERGE */}
       <div

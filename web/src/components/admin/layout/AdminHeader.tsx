@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AdminHeaderSearch } from './AdminHeaderSearch';
 import { AdminHeaderProfilePopover } from './AdminHeaderProfilePopover';
+import { EnterpriseNotificationDropdown } from './EnterpriseNotificationDropdown.js';
 
 export interface AdminHeaderProps {
   activeTab: string;
@@ -116,15 +117,22 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   }, [setSearchDropdownOpen, setIsNotificationOpen]);
 
   return (
-        <header className="sh-dashboard-header" style={{ backgroundColor: isDark ? 'rgba(11, 17, 32, 0.95)' : 'rgba(255, 255, 255, 0.95)' }}>
+        <header className="sh-dashboard-header" style={{ backgroundColor: isDark ? '#0B1120' : '#FFFFFF', borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1', height: 48 }}>
           {/* Left Title & Back Navigation */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-            {/* Mobile hamburger */}
+            {/* 3-Line Menu / Sidebar Toggle (Desktop & Mobile) */}
             <button
               type="button"
               className="sh-dashboard-hamburger"
-              onClick={() => setIsMobileDrawerOpen(true)}
-              aria-label="Open navigation menu"
+              onClick={() => {
+                if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                  setIsMobileDrawerOpen(true);
+                } else {
+                  setIsSidebarCollapsed((prev) => !prev);
+                }
+              }}
+              aria-label={isSidebarCollapsed ? (language === 'hi' ? 'साइडबार विस्तृत करें' : 'Expand navigation sidebar') : (language === 'hi' ? 'साइडबार संक्षिप्त करें' : 'Collapse navigation sidebar')}
+              title={isSidebarCollapsed ? (language === 'hi' ? 'साइडबार विस्तृत करें' : 'Expand navigation sidebar') : (language === 'hi' ? 'साइडबार संक्षिप्त करें' : 'Collapse navigation sidebar')}
             >
               <Menu size={20} />
             </button>
@@ -138,10 +146,10 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                   alignItems: 'center',
                   gap: 8,
                   padding: '7px 12px',
-                  borderRadius: 10,
-                  border: '1px solid #E2E8F0',
-                  backgroundColor: '#F8FAFC',
-                  color: '#1E293B',
+                  borderRadius: 8,
+                  border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid #E9ECF1',
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#F8FAFC',
+                  color: isDark ? '#F1F5F9' : '#172033',
                   fontWeight: 700,
                   fontSize: '0.8125rem',
                   cursor: 'pointer',
@@ -149,14 +157,14 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                   flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#FFF1F2';
-                  e.currentTarget.style.color = '#E11D48';
-                  e.currentTarget.style.borderColor = '#FECDD3';
+                  e.currentTarget.style.backgroundColor = isDark ? 'rgba(233, 30, 99, 0.2)' : '#FFF1F5';
+                  e.currentTarget.style.color = isDark ? '#F48FB1' : '#E91E63';
+                  e.currentTarget.style.borderColor = isDark ? 'rgba(233, 30, 99, 0.4)' : '#F8BBD0';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#F8FAFC';
-                  e.currentTarget.style.color = '#1E293B';
-                  e.currentTarget.style.borderColor = '#E2E8F0';
+                  e.currentTarget.style.backgroundColor = isDark ? 'rgba(255, 255, 255, 0.06)' : '#F8FAFC';
+                  e.currentTarget.style.color = isDark ? '#F1F5F9' : '#172033';
+                  e.currentTarget.style.borderColor = isDark ? 'rgba(255, 255, 255, 0.12)' : '#E9ECF1';
                 }}
               >
                 <ArrowLeft size={15} />
@@ -164,26 +172,19 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               </button>
             )}
 
-            <div style={{ minWidth: 0 }}>
-              <h1
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <span
+                className="sh-admin-console-title"
                 style={{
-                  fontSize: '1rem',
-                  fontWeight: 800,
-                  color: '#1E293B',
-                  margin: 0,
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  color: isDark ? '#F8FAFC' : '#0F172A',
+                  letterSpacing: '-0.02em',
                   whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
                 }}
               >
                 {getTabTitle()}
-              </h1>
-              <p
-                className="sh-admin-header-subtitle"
-                style={{ fontSize: '0.72rem', color: '#94A3B8', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-              >
-                ServiceHub Enterprise Governance & Platform Operations
-              </p>
+              </span>
             </div>
           </div>
 
@@ -205,51 +206,79 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               setProvidersPage={setProvidersPage}
               setServicesPage={setServicesPage}
               setAuditPage={setAuditPage}
+              setActiveTab={setActiveTab}
             />
 
-            {/* Notification Bell */}
+            {/* Notification Bell with Enterprise Dropdown */}
             <div
-              style={{ position: 'relative', cursor: 'pointer' }}
-              onClick={() => setActiveTab('AUDIT')}
-              title="System Audit Trail & Notifications"
+              ref={notificationContainerRef}
+              style={{ position: 'relative' }}
             >
               <div
+                onClick={() => setIsNotificationOpen(!isNotificationOpen)}
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: '50%',
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
                   border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: activeTab === 'AUDIT' ? '#E11D48' : (isDark ? '#94A3B8' : '#64748B'),
-                  backgroundColor: activeTab === 'AUDIT' ? (isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2') : (isDark ? '#0F172A' : '#FFFFFF'),
+                  color: isNotificationOpen ? '#E11D48' : (isDark ? '#94A3B8' : '#64748B'),
+                  backgroundColor: isNotificationOpen ? (isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2') : (isDark ? '#0F172A' : '#FFFFFF'),
+                  cursor: 'pointer',
+                  position: 'relative',
+                  transition: 'all 0.15s ease',
                 }}
+                title="Enterprise Notification Center"
               >
                 <Bell size={18} />
+                {unreadNotificationsCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: -2,
+                      right: -2,
+                      minWidth: 16,
+                      height: 16,
+                      borderRadius: 8,
+                      backgroundColor: '#E11D48',
+                      color: '#FFFFFF',
+                      fontSize: '0.625rem',
+                      fontWeight: 800,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: '0 3px',
+                      border: isDark ? '2px solid #0B1120' : '2px solid #FFFFFF',
+                    }}
+                  >
+                    {unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount}
+                  </span>
+                )}
               </div>
-              <span
-                style={{
-                  position: 'absolute',
-                  top: 2,
-                  right: 2,
-                  width: 8,
-                  height: 8,
-                  borderRadius: '50%',
-                  backgroundColor: '#E11D48',
-                  border: isDark ? '2px solid #0B1120' : '2px solid #FFFFFF',
-                }}
+
+              <EnterpriseNotificationDropdown
+                isOpen={isNotificationOpen}
+                onClose={() => setIsNotificationOpen(false)}
+                isDark={isDark}
+                language={language}
+                notifications={notifications}
+                unreadCount={unreadNotificationsCount}
+                onMarkAllRead={handleMarkAllNotificationsRead}
+                onNavigateTab={(tab: string) => setActiveTab(tab)}
               />
             </div>
 
             {/* Language & Theme Controls */}
             <div
+              className="sh-admin-quick-lang-theme"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
                 border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
-                borderRadius: 20,
+                borderRadius: 8,
                 padding: '2px 4px',
               }}
             >
@@ -261,7 +290,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                   border: 'none',
                   padding: '4px 8px',
                   cursor: 'pointer',
-                  borderRadius: 16,
+                  borderRadius: 6,
                   display: 'flex',
                   alignItems: 'center',
                   gap: 4,
@@ -282,7 +311,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                   border: 'none',
                   padding: '4px 8px',
                   cursor: 'pointer',
-                  borderRadius: 16,
+                  borderRadius: 6,
                   color: isDark ? '#94A3B8' : '#64748B',
                 }}
                 title="Toggle Theme"
@@ -300,9 +329,9 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: 10,
-                  padding: '4px 12px 4px 6px',
-                  borderRadius: 9999,
-                  backgroundColor: isAdminProfileMenuOpen ? (isDark ? '#1E293B' : '#FFF1F2') : (isDark ? '#0F172A' : '#F8FAFC'),
+                  padding: '4px 10px 4px 6px',
+                  borderRadius: 8,
+                  backgroundColor: isAdminProfileMenuOpen ? (isDark ? '#1E293B' : '#FFF1F2') : (isDark ? '#0F172A' : '#FFFFFF'),
                   border: isAdminProfileMenuOpen ? '1px solid #E11D48' : (isDark ? '1px solid #1E293B' : '1px solid #E2E8F0'),
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',

@@ -24,6 +24,7 @@ interface InvoiceDownloadMenuProps {
   buttonLabel?: string;
   variant?: 'button' | 'icon' | 'badge' | 'transaction-id';
   align?: 'left' | 'right';
+  compact?: boolean;
   isDark?: boolean;
 }
 
@@ -52,6 +53,7 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
   buttonLabel = 'Invoice',
   variant = 'button',
   align = 'right',
+  compact = false,
   isDark = false,
 }) => {
   const invoiceData: InvoiceData = passedInvoiceData || {
@@ -73,7 +75,22 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { showToast } = useToast();
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    setIsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => {
+      setIsOpen(false);
+    }, 280);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -86,6 +103,7 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, [isOpen]);
 
@@ -292,8 +310,8 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
       <div
         ref={menuRef}
         style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}
-        onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <span
           style={{
@@ -312,11 +330,18 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             gap: 6,
             letterSpacing: '0.02em',
           }}
-          onClick={handleCopyId}
-          title={`Click to copy full ID (${rawId}) or hover for formats`}
+          onClick={() => setIsOpen((prev) => !prev)}
+          title={`Click to open receipt formats or copy ID`}
         >
           <span>{cleanDisplayId}</span>
-          {copied ? <Check size={12} color="#10B981" /> : <Copy size={11} style={{ opacity: 0.55 }} />}
+          <span
+            onClick={handleCopyId}
+            title="Click to copy ID"
+            style={{ display: 'inline-flex', alignItems: 'center', padding: '1px 2px', borderRadius: 4, cursor: 'pointer' }}
+          >
+            {copied ? <Check size={12} color="#10B981" /> : <Copy size={11} style={{ opacity: 0.65 }} />}
+          </span>
+          <ChevronDown size={11} style={{ opacity: 0.6 }} />
         </span>
 
         {isOpen && (
@@ -326,108 +351,115 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
               top: '100%',
               left: 0,
               zIndex: 9999,
-              marginTop: 6,
-              minWidth: 200,
-              backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
-              border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
-              borderRadius: 12,
-              padding: '6px',
-              boxShadow: isDark
-                ? '0 10px 25px -5px rgba(0, 0, 0, 0.7)'
-                : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+              paddingTop: 6, // zero-gap bridge
             }}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
           >
             <div
               style={{
-                fontSize: '0.6875rem',
-                fontWeight: 700,
-                color: isDark ? '#94A3B8' : '#64748B',
-                padding: '4px 8px 6px 8px',
-                borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9',
-                display: 'flex',
-                justifyContent: 'space-between',
+                minWidth: 200,
+                backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+                border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
+                borderRadius: 12,
+                padding: '6px',
+                boxShadow: isDark
+                  ? '0 10px 25px -5px rgba(0, 0, 0, 0.7)'
+                  : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
               }}
             >
-              <span>RECEIPT FORMATS</span>
-              <span style={{ color: '#E11D48', cursor: 'pointer' }} onClick={handleCopyId}>
-                {copied ? '✓ Copied' : 'Copy ID'}
-              </span>
+              <div
+                style={{
+                  fontSize: '0.6875rem',
+                  fontWeight: 700,
+                  color: isDark ? '#94A3B8' : '#64748B',
+                  padding: '4px 8px 6px 8px',
+                  borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span>RECEIPT FORMATS</span>
+                <span style={{ color: '#E11D48', cursor: 'pointer' }} onClick={handleCopyId}>
+                  {copied ? '✓ Copied' : 'Copy ID'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 10px',
+                  borderRadius: 8,
+                  border: 'none',
+                  background: 'transparent',
+                  color: isDark ? '#F8FAFC' : '#1E293B',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
+              >
+                <FileText size={14} color="#E11D48" />
+                <span>Tax Invoice (PDF)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadCsv}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 10px',
+                  borderRadius: 8,
+                  border: 'none',
+                  background: 'transparent',
+                  color: isDark ? '#F8FAFC' : '#1E293B',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
+              >
+                <FileSpreadsheet size={14} color="#10B981" />
+                <span>Excel / CSV Record</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadJson}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 10px',
+                  borderRadius: 8,
+                  border: 'none',
+                  background: 'transparent',
+                  color: isDark ? '#F8FAFC' : '#1E293B',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
+              >
+                <Code2 size={14} color="#0284C7" />
+                <span>Audit Payload (JSON)</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 10px',
-                borderRadius: 8,
-                border: 'none',
-                background: 'transparent',
-                color: isDark ? '#F8FAFC' : '#1E293B',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              <FileText size={14} color="#E11D48" />
-              <span>Tax Invoice (PDF)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleDownloadCsv}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 10px',
-                borderRadius: 8,
-                border: 'none',
-                background: 'transparent',
-                color: isDark ? '#F8FAFC' : '#1E293B',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              <FileSpreadsheet size={14} color="#10B981" />
-              <span>Excel / CSV Record</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleDownloadJson}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 10px',
-                borderRadius: 8,
-                border: 'none',
-                background: 'transparent',
-                color: isDark ? '#F8FAFC' : '#1E293B',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              <Code2 size={14} color="#0284C7" />
-              <span>Audit Payload (JSON)</span>
-            </button>
           </div>
         )}
       </div>
@@ -439,25 +471,27 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
     <div
       ref={menuRef}
       style={{ position: 'relative', display: 'inline-block' }}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         style={{
-          padding: '8px 14px',
-          borderRadius: 10,
+          padding: compact ? '5px 9px' : '8px 14px',
+          borderRadius: compact ? 7 : 10,
           border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
           backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
           color: isDark ? '#F8FAFC' : '#334155',
           fontWeight: 600,
-          fontSize: '0.8125rem',
+          fontSize: compact ? '0.75rem' : '0.8125rem',
           cursor: 'pointer',
-          display: 'flex',
+          display: 'inline-flex',
           alignItems: 'center',
-          gap: 6,
+          gap: compact ? 4 : 6,
           transition: 'all 0.15s ease',
+          whiteSpace: 'nowrap',
+          height: compact ? 28 : undefined,
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.borderColor = '#E11D48';
@@ -481,17 +515,23 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             top: '100%',
             [align === 'right' ? 'right' : 'left']: 0,
             zIndex: 9999,
-            marginTop: 6,
-            minWidth: 210,
-            backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
-            border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
-            borderRadius: 12,
-            padding: '6px',
-            boxShadow: isDark
-              ? '0 10px 25px -5px rgba(0, 0, 0, 0.7)'
-              : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+            paddingTop: 6, // zero-gap bridge
           }}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         >
+          <div
+            style={{
+              minWidth: 210,
+              backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+              border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
+              borderRadius: 12,
+              padding: '6px',
+              boxShadow: isDark
+                ? '0 10px 25px -5px rgba(0, 0, 0, 0.7)'
+                : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+            }}
+          >
           <div
             style={{
               fontSize: '0.6875rem',
@@ -625,7 +665,8 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             <span>Thermal / Quick Print</span>
           </button>
         </div>
-      )}
-    </div>
-  );
+      </div>
+    )}
+  </div>
+);
 };

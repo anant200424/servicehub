@@ -1,5 +1,17 @@
 import React, { useState } from 'react';
-import { Download, Award, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import {
+  Download,
+  Award,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronRight,
+  Globe,
+  Bell,
+  Shield,
+  CreditCard,
+  Headphones,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { CustomerRegionalPreferences } from '../settings/CustomerRegionalPreferences';
 import { CustomerNotificationMatrix } from '../settings/CustomerNotificationMatrix';
 import { CustomerDoorstepPrivacySettings } from '../settings/CustomerDoorstepPrivacySettings';
@@ -24,6 +36,8 @@ export interface CustomerSettingsTabProps {
   borderColor: string;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
+
+type SettingsFilterKey = 'ALL' | 'REGIONAL' | 'ALERTS' | 'PRIVACY' | 'BILLING' | 'MEMBERSHIP';
 
 export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
   language,
@@ -55,14 +69,20 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
   const [gstinNumber, setGstinNumber] = useState('29AABCU9603R1ZM');
   const [businessLegalName, setBusinessLegalName] = useState('Apex Tech Enterprises Pvt Ltd');
   const [paymentPreference, setPaymentPreference] = useState<'WALLET' | 'UPI' | 'CARD'>('WALLET');
-  const [settingsFilterTab, setSettingsFilterTab] = useState<'ALL' | 'REGIONAL' | 'ALERTS' | 'PRIVACY' | 'BILLING'>('ALL');
+  const [settingsFilterTab, setSettingsFilterTab] = useState<SettingsFilterKey>('ALL');
+
+  const displayName = `${user?.firstName || 'Alex'} ${user?.lastName || 'Morgan'}`.trim();
+  const displayEmail = user?.email || 'alex.morgan@servicehub.com';
+  const displayPhone = user?.phone || '+91 98765 43210';
+  const initials = `${(user?.firstName || 'Alex')[0]}${(user?.lastName || 'Morgan')[0]}`.toUpperCase();
+  const defaultAddr = savedAddresses.find((a) => a.isDefault) || savedAddresses[0];
 
   const handleExportClientData = () => {
     const exportData = {
       user: {
-        name: (user as any)?.name || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || 'Valued Customer',
-        email: user?.email,
-        phone: user?.phone,
+        name: displayName,
+        email: displayEmail,
+        phone: displayPhone,
       },
       addresses: savedAddresses,
       preferences: {
@@ -95,113 +115,217 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
     a.download = `servicehub-account-data-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Your complete account profile & preferences downloaded as JSON!', 'success');
+    showToast(language === 'hi' ? 'संपूर्ण खाता प्राथमिकताएं JSON के रूप में डाउनलोड हुईं!' : 'Your complete account profile & preferences downloaded as JSON!', 'success');
   };
+
+  const navTabs: Array<{ id: SettingsFilterKey; label: string; icon: React.ReactNode }> = [
+    { id: 'ALL', label: language === 'hi' ? 'सभी सेटिंग्स' : 'All Settings', icon: <SlidersHorizontal size={14} /> },
+    { id: 'REGIONAL', label: language === 'hi' ? 'भाषा व थीम' : 'Regional & Theme', icon: <Globe size={14} /> },
+    { id: 'ALERTS', label: language === 'hi' ? 'संचार मैट्रिक्स' : 'Alert Matrix', icon: <Bell size={14} /> },
+    { id: 'PRIVACY', label: language === 'hi' ? 'डोरस्टेप प्राइवेसी' : 'Doorstep Privacy', icon: <Shield size={14} /> },
+    { id: 'BILLING', label: language === 'hi' ? 'जीएसटी बिलिंग' : 'GST & Invoicing', icon: <CreditCard size={14} /> },
+    { id: 'MEMBERSHIP', label: language === 'hi' ? 'मेंबरशिप व कंसीयर्ज' : 'Membership & Concierge', icon: <Award size={14} /> },
+  ];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }}>
-      {/* Header Title & Subtitle */}
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14 }}>
+      {/* 1. Amazon-Style Breadcrumb Navigation */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', color: textSecondary }}>
+        <span>{language === 'hi' ? 'आपका खाता' : 'Your Account'}</span>
+        <ChevronRight size={13} />
+        <span style={{ fontWeight: 700, color: textPrimary }}>
+          {language === 'hi' ? 'खाता प्राथमिकताएं एवं सिस्टम सेटिंग्स' : 'Account Preferences & System Settings'}
+        </span>
+      </div>
+
+      {/* 2. Amazon / Flipkart Executive Account Overview Strip */}
+      <div
+        style={{
+          backgroundColor: cardBg,
+          borderRadius: 20,
+          border: `1px solid ${borderColor}`,
+          padding: '20px 24px',
+          boxShadow: isDark ? '0 4px 20px rgba(0,0,0,0.3)' : '0 2px 10px rgba(0,0,0,0.02)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 16,
+        }}
+      >
+        {/* Left: User Identity */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #E91E63 0%, #BE185D 100%)',
+              color: '#FFFFFF',
+              fontWeight: 900,
+              fontSize: '1.25rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 3px 10px rgba(233, 30, 99, 0.3)',
+              flexShrink: 0,
+            }}
+          >
+            {initials}
+          </div>
+
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-              <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: textPrimary, margin: 0, letterSpacing: '-0.02em' }}>
-                {language === 'hi' ? 'सिस्टम सेटिंग्स एवं प्राथमिकताएं' : 'System Preferences & Settings'}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: textPrimary, margin: 0 }}>
+                {displayName}
               </h2>
               <span
                 style={{
+                  fontSize: '0.6875rem',
+                  fontWeight: 800,
+                  padding: '2px 7px',
+                  borderRadius: 6,
                   backgroundColor: '#FEF3C7',
                   color: '#B45309',
                   border: '1px solid #FDE68A',
-                  fontSize: '0.6875rem',
-                  fontWeight: 800,
-                  padding: '2px 8px',
-                  borderRadius: 999,
-                  letterSpacing: '0.04em',
                 }}
               >
-                ENTERPRISE TIER
+                GOLD ENTERPRISE
               </span>
             </div>
-            <p style={{ fontSize: '0.84rem', color: textSecondary, margin: 0 }}>
-              {language === 'hi'
-                ? 'भाषा, थीम, बहु-चैनल सूचनाएं, डोरस्टेप गोपनीयता एवं जीएसटी बिलिंग'
-                : 'Manage regional localization, communication matrix, doorstep privacy, and GST invoicing'}
-            </p>
-          </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              type="button"
-              onClick={handleExportClientData}
-              style={{
-                padding: '8px 16px',
-                borderRadius: 10,
-                border: `1px solid ${borderColor}`,
-                backgroundColor: subtleBg,
-                color: textPrimary,
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              <Download size={14} />
-              <span>{language === 'hi' ? 'खाता डेटा डाउनलोड (JSON)' : 'Export Account Data'}</span>
-            </button>
+            <div style={{ fontSize: '0.78rem', color: textSecondary, marginTop: 2, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span>{displayEmail}</span>
+              <span>•</span>
+              <span>{displayPhone}</span>
+              {defaultAddr && (
+                <>
+                  <span>•</span>
+                  <span>{defaultAddr.street}, {defaultAddr.city}</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Section Pill Nav */}
-        <div style={{ display: 'flex', gap: 8, marginTop: 16, overflowX: 'auto', paddingBottom: 4 }}>
-          {[
-            { id: 'ALL', label: language === 'hi' ? 'सभी सेटिंग्स' : 'All Settings' },
-            { id: 'REGIONAL', label: language === 'hi' ? 'भाषा व थीम' : 'Regional & Theme' },
-            { id: 'ALERTS', label: language === 'hi' ? 'सूचनाएं' : 'Alert Matrix' },
-            { id: 'PRIVACY', label: language === 'hi' ? 'डोरस्टेप प्राइवेसी' : 'Doorstep Privacy' },
-            { id: 'BILLING', label: language === 'hi' ? 'जीएसटी बिलिंग' : 'GST & Invoicing' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setSettingsFilterTab(tab.id as any)}
-              style={{
-                padding: '7px 16px',
-                borderRadius: 20,
-                border: settingsFilterTab === tab.id ? '1px solid #E11D48' : `1px solid ${borderColor}`,
-                backgroundColor: settingsFilterTab === tab.id ? '#E11D48' : cardBg,
-                color: settingsFilterTab === tab.id ? '#FFFFFF' : textSecondary,
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Right: Key Summary Pills & Export JSON Button */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <span
+            style={{
+              padding: '6px 12px',
+              borderRadius: 8,
+              backgroundColor: isDark ? 'rgba(16,185,129,0.15)' : '#DCFCE7',
+              color: '#15803D',
+              border: isDark ? '1px solid rgba(16,185,129,0.25)' : '1px solid #BBF7D0',
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <span>₹{walletBalance.toLocaleString('en-IN')} Wallet</span>
+          </span>
+
+          <span
+            style={{
+              padding: '6px 12px',
+              borderRadius: 8,
+              backgroundColor: isDark ? 'rgba(59,130,246,0.15)' : '#EFF6FF',
+              color: '#1D4ED8',
+              border: isDark ? '1px solid rgba(59,130,246,0.25)' : '1px solid #DBEAFE',
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <ShieldCheck size={13} />
+            <span>98/100 Optimal</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={handleExportClientData}
+            style={{
+              padding: '8px 16px',
+              borderRadius: 10,
+              border: `1px solid ${borderColor}`,
+              backgroundColor: subtleBg,
+              color: textPrimary,
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <Download size={14} color="#E91E63" />
+            <span>{language === 'hi' ? 'खाता डेटा (.JSON)' : 'Export Account Data'}</span>
+          </button>
         </div>
       </div>
 
-      {/* 2-Column Responsive Layout (Main Controls + Side Section) */}
+      {/* 3. Section Category Filter Nav (Amazon / Flipkart Style Tabs) */}
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
-          gap: 24,
-          alignItems: 'start',
-          width: '100%',
+          display: 'flex',
+          gap: 8,
+          overflowX: 'auto',
+          paddingBottom: 4,
+          borderBottom: `1px solid ${borderColor}`,
+          scrollbarWidth: 'none',
         }}
       >
-        {/* LEFT COLUMN: Main Configuration Suites */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, minWidth: 0 }}>
-          {/* 1. REGIONAL & LOCALIZATION CARD */}
-          {(settingsFilterTab === 'ALL' || settingsFilterTab === 'REGIONAL') && (
+        {navTabs.map((tab) => {
+          const isActive = settingsFilterTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSettingsFilterTab(tab.id)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '8px 16px',
+                borderRadius: 10,
+                fontSize: '0.8125rem',
+                fontWeight: isActive ? 700 : 600,
+                backgroundColor: isActive ? '#E91E63' : 'transparent',
+                color: isActive ? '#FFFFFF' : textSecondary,
+                border: isActive ? '1px solid #E91E63' : `1px solid transparent`,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'all 0.15s ease',
+                flexShrink: 0,
+              }}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 4. Balanced Production Layout Matrix */}
+      {/* CASE A: ALL SETTINGS (Full 2-Column Responsive Layout) */}
+      {settingsFilterTab === 'ALL' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
+          {/* LEFT COLUMN: Main Preferences Suites */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24, minWidth: 0 }}>
             <CustomerRegionalPreferences
               language={language}
               toggleLanguage={toggleLanguage}
@@ -218,10 +342,7 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
               borderColor={borderColor}
               showToast={showToast}
             />
-          )}
 
-          {/* 2. NOTIFICATION MATRIX CARD */}
-          {(settingsFilterTab === 'ALL' || settingsFilterTab === 'ALERTS') && (
             <CustomerNotificationMatrix
               language={language}
               isDark={isDark}
@@ -242,10 +363,7 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
               borderColor={borderColor}
               showToast={showToast}
             />
-          )}
 
-          {/* 3. DOORSTEP PRIVACY & IDENTITY MASKING */}
-          {(settingsFilterTab === 'ALL' || settingsFilterTab === 'PRIVACY') && (
             <CustomerDoorstepPrivacySettings
               language={language}
               isDark={isDark}
@@ -263,10 +381,7 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
               inputBg={isDark ? '#0F172A' : '#FFFFFF'}
               showToast={showToast}
             />
-          )}
 
-          {/* 4. GST INVOICING & DEFAULT SETTLEMENT */}
-          {(settingsFilterTab === 'ALL' || settingsFilterTab === 'BILLING') && (
             <CustomerBillingInvoicingSettings
               language={language}
               isDark={isDark}
@@ -287,12 +402,230 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
               inputBg={isDark ? '#0F172A' : '#FFFFFF'}
               showToast={showToast}
             />
-          )}
-        </div>
+          </div>
 
-        {/* RIGHT COLUMN (SIDE SECTION): Membership, Data Tools, VIP Concierge */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, minWidth: 0 }}>
-          {/* 1. Membership Tier & Privileges Card */}
+          {/* RIGHT COLUMN: Membership, VIP Concierge & Quick Tools */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24, minWidth: 0 }}>
+            <CustomerMembershipTierCard
+              language={language}
+              isDark={isDark}
+              walletBalance={walletBalance}
+              textPrimary={textPrimary}
+              textSecondary={textSecondary}
+              cardBg={cardBg}
+              subtleBg={subtleBg}
+              borderColor={borderColor}
+              showToast={showToast}
+            />
+
+            <CustomerDedicatedConciergeCard
+              language={language}
+              isDark={isDark}
+              textPrimary={textPrimary}
+              textSecondary={textSecondary}
+              cardBg={cardBg}
+              subtleBg={subtleBg}
+              borderColor={borderColor}
+              showToast={showToast}
+            />
+
+            <CustomerSettingsQuickActionsCard
+              language={language}
+              isDark={isDark}
+              textPrimary={textPrimary}
+              textSecondary={textSecondary}
+              cardBg={cardBg}
+              subtleBg={subtleBg}
+              borderColor={borderColor}
+              onExportData={handleExportClientData}
+              showToast={showToast}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* CASE B: FOCUSED CATEGORY VIEWS (Harmoniously paired with matching side companion - ZERO BLANK SPACES) */}
+      {settingsFilterTab === 'REGIONAL' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
+          <CustomerRegionalPreferences
+            language={language}
+            toggleLanguage={toggleLanguage}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            currency={currency}
+            setCurrency={setCurrency}
+            dateFormat={dateFormat}
+            setDateFormat={setDateFormat}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            showToast={showToast}
+          />
+
+          <CustomerSettingsQuickActionsCard
+            language={language}
+            isDark={isDark}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            onExportData={handleExportClientData}
+            showToast={showToast}
+          />
+        </div>
+      )}
+
+      {settingsFilterTab === 'ALERTS' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
+          <CustomerNotificationMatrix
+            language={language}
+            isDark={isDark}
+            emailAlerts={emailAlerts}
+            setEmailAlerts={setEmailAlerts}
+            smsAlerts={smsAlerts}
+            setSmsAlerts={setSmsAlerts}
+            whatsappAlerts={whatsappAlerts}
+            setWhatsappAlerts={setWhatsappAlerts}
+            pushAlerts={pushAlerts}
+            setPushAlerts={setPushAlerts}
+            promotionalAlerts={promotionalAlerts}
+            setPromotionalAlerts={setPromotionalAlerts}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            showToast={showToast}
+          />
+
+          <CustomerDedicatedConciergeCard
+            language={language}
+            isDark={isDark}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            showToast={showToast}
+          />
+        </div>
+      )}
+
+      {settingsFilterTab === 'PRIVACY' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
+          <CustomerDoorstepPrivacySettings
+            language={language}
+            isDark={isDark}
+            liveLocationSharing={liveLocationSharing}
+            setLiveLocationSharing={setLiveLocationSharing}
+            phoneMasking={phoneMasking}
+            setPhoneMasking={setPhoneMasking}
+            doorstepNotes={doorstepNotes}
+            setDoorstepNotes={setDoorstepNotes}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            inputBg={isDark ? '#0F172A' : '#FFFFFF'}
+            showToast={showToast}
+          />
+
+          <CustomerDedicatedConciergeCard
+            language={language}
+            isDark={isDark}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            showToast={showToast}
+          />
+        </div>
+      )}
+
+      {settingsFilterTab === 'BILLING' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
+          <CustomerBillingInvoicingSettings
+            language={language}
+            isDark={isDark}
+            gstType={gstType}
+            setGstType={setGstType}
+            gstinNumber={gstinNumber}
+            setGstinNumber={setGstinNumber}
+            businessLegalName={businessLegalName}
+            setBusinessLegalName={setBusinessLegalName}
+            paymentPreference={paymentPreference}
+            setPaymentPreference={setPaymentPreference}
+            walletBalance={walletBalance}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            inputBg={isDark ? '#0F172A' : '#FFFFFF'}
+            showToast={showToast}
+          />
+
+          <CustomerMembershipTierCard
+            language={language}
+            isDark={isDark}
+            walletBalance={walletBalance}
+            textPrimary={textPrimary}
+            textSecondary={textSecondary}
+            cardBg={cardBg}
+            subtleBg={subtleBg}
+            borderColor={borderColor}
+            showToast={showToast}
+          />
+        </div>
+      )}
+
+      {settingsFilterTab === 'MEMBERSHIP' && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: 24,
+            alignItems: 'start',
+            width: '100%',
+          }}
+        >
           <CustomerMembershipTierCard
             language={language}
             isDark={isDark}
@@ -305,20 +638,6 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
             showToast={showToast}
           />
 
-          {/* 2. Quick Settings Actions & Data Controls */}
-          <CustomerSettingsQuickActionsCard
-            language={language}
-            isDark={isDark}
-            textPrimary={textPrimary}
-            textSecondary={textSecondary}
-            cardBg={cardBg}
-            subtleBg={subtleBg}
-            borderColor={borderColor}
-            onExportData={handleExportClientData}
-            showToast={showToast}
-          />
-
-          {/* 3. Dedicated Enterprise Support Concierge */}
           <CustomerDedicatedConciergeCard
             language={language}
             isDark={isDark}
@@ -330,7 +649,7 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
             showToast={showToast}
           />
         </div>
-      </div>
+      )}
     </div>
   );
 };

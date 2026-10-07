@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Search, CheckCircle2 } from 'lucide-react';
 import { AnalyticsClientItem } from './types';
+import { DataTable, ColumnDef } from '../../common/DataTable.js';
 
 export interface AnalyticsClientsTableProps {
   isDark: boolean;
@@ -15,14 +16,100 @@ export const AnalyticsClientsTable: React.FC<AnalyticsClientsTableProps> = ({
   clientSearch,
   setClientSearch,
 }) => {
+  const columns: ColumnDef<AnalyticsClientItem>[] = useMemo(() => [
+    {
+      header: 'Client / Customer',
+      render: (client) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <img
+            src={client.avatar}
+            alt={client.name}
+            style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }}
+          />
+          <div>
+            <div style={{ fontWeight: 700, color: isDark ? '#F8FAFC' : '#0F172A', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span>{client.name}</span>
+              {client.verified && (
+                <span title="Verified Customer">
+                  <CheckCircle2 size={13} color="#10B981" />
+                </span>
+              )}
+            </div>
+            <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#64748B' }}>{client.email}</div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      header: 'Contact Phone',
+      render: (client) => (
+        <span style={{ color: isDark ? '#CBD5E1' : '#475569', fontWeight: 500 }}>
+          {client.phone}
+        </span>
+      ),
+    },
+    {
+      header: 'Total Orders',
+      render: (client) => (
+        <span
+          style={{
+            padding: '3px 8px',
+            borderRadius: 6,
+            backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
+            fontWeight: 700,
+            color: isDark ? '#F8FAFC' : '#0F172A',
+            border: isDark ? '1px solid #334155' : 'none',
+          }}
+        >
+          {client.totalOrders} Bookings
+        </span>
+      ),
+    },
+    {
+      header: 'Lifetime Buy (Spend)',
+      render: (client) => (
+        <span style={{ fontWeight: 800, color: '#E11D48' }}>
+          ₹{client.totalSpend.toLocaleString('en-IN')}
+        </span>
+      ),
+    },
+    {
+      header: 'Preferred Category',
+      render: (client) => (
+        <span style={{ color: isDark ? '#CBD5E1' : '#475569', fontWeight: 600 }}>
+          {client.favoriteCategory}
+        </span>
+      ),
+    },
+    {
+      header: 'Status',
+      render: (client) => (
+        <span
+          style={{
+            padding: '4px 10px',
+            borderRadius: 9999,
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            backgroundColor: client.status === 'VIP Customer' ? (isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2') : (isDark ? 'rgba(16, 185, 129, 0.2)' : '#ECFDF5'),
+            color: client.status === 'VIP Customer' ? (isDark ? '#FB7185' : '#E11D48') : (isDark ? '#34D399' : '#059669'),
+            border: client.status === 'VIP Customer' ? (isDark ? '1px solid rgba(225, 29, 72, 0.4)' : '1px solid #FECDD3') : (isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid #A7F3D0'),
+          }}
+        >
+          {client.status}
+        </span>
+      ),
+    },
+  ], [isDark]);
+
   return (
     <div
+      className="sh-admin-card"
       style={{
-        backgroundColor: isDark ? '#162032' : '#FFFFFF',
-        borderRadius: 16,
-        padding: '24px',
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-        boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+        backgroundColor: isDark ? '#111827' : '#FFFFFF',
+        borderRadius: 14,
+        padding: '22px 24px',
+        border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+        boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 18 }}>
@@ -37,9 +124,9 @@ export const AnalyticsClientsTable: React.FC<AnalyticsClientsTableProps> = ({
                 fontWeight: 700,
                 color: isDark ? '#38BDF8' : '#0284C7',
                 backgroundColor: isDark ? 'rgba(2, 132, 199, 0.2)' : '#E0F2FE',
-                border: isDark ? '1px solid rgba(56, 189, 248, 0.3)' : 'none',
+                border: isDark ? '1px solid rgba(56, 189, 248, 0.3)' : '1px solid #BAE6FD',
                 padding: '2px 8px',
-                borderRadius: 9999,
+                borderRadius: 6,
               }}
             >
               {filteredClients.length} Featured Clients
@@ -71,92 +158,15 @@ export const AnalyticsClientsTable: React.FC<AnalyticsClientsTableProps> = ({
         </div>
       </div>
 
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8125rem' }}>
-          <thead>
-            <tr style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6', backgroundColor: isDark ? '#0F172A' : '#F8FAFC', textAlign: 'left' }}>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Client / Customer</th>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Contact Phone</th>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Total Orders</th>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Lifetime Buy (Spend)</th>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Preferred Category</th>
-              <th style={{ padding: '12px 16px', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredClients.map((client) => (
-              <tr
-                key={client.id}
-                style={{
-                  borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9',
-                  transition: 'background-color 0.15s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#FFF5F7')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-              >
-                <td style={{ padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <img
-                      src={client.avatar}
-                      alt={client.name}
-                      style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 700, color: isDark ? '#F8FAFC' : '#0F172A', display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span>{client.name}</span>
-                        {client.verified && (
-                          <span title="Verified Customer">
-                            <CheckCircle2 size={13} color="#10B981" />
-                          </span>
-                        )}
-                      </div>
-                      <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#64748B' }}>{client.email}</div>
-                    </div>
-                  </div>
-                </td>
-                <td style={{ padding: '14px 16px', color: isDark ? '#CBD5E1' : '#475569', fontWeight: 500 }}>
-                  {client.phone}
-                </td>
-                <td style={{ padding: '14px 16px' }}>
-                  <span
-                    style={{
-                      padding: '3px 8px',
-                      borderRadius: 6,
-                      backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
-                      fontWeight: 700,
-                      color: isDark ? '#F8FAFC' : '#0F172A',
-                      border: isDark ? '1px solid #334155' : 'none',
-                    }}
-                  >
-                    {client.totalOrders} Bookings
-                  </span>
-                </td>
-                <td style={{ padding: '14px 16px', fontWeight: 800, color: '#E11D48' }}>
-                  ₹{client.totalSpend.toLocaleString('en-IN')}
-                </td>
-                <td style={{ padding: '14px 16px', color: isDark ? '#CBD5E1' : '#475569', fontWeight: 600 }}>
-                  {client.favoriteCategory}
-                </td>
-                <td style={{ padding: '14px 16px' }}>
-                  <span
-                    style={{
-                      padding: '4px 10px',
-                      borderRadius: 9999,
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      backgroundColor: client.status === 'VIP Customer' ? (isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2') : (isDark ? 'rgba(16, 185, 129, 0.2)' : '#ECFDF5'),
-                      color: client.status === 'VIP Customer' ? (isDark ? '#FB7185' : '#E11D48') : (isDark ? '#34D399' : '#059669'),
-                      border: client.status === 'VIP Customer' ? (isDark ? '1px solid rgba(225, 29, 72, 0.4)' : '1px solid #FECDD3') : (isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid #A7F3D0'),
-                    }}
-                  >
-                    {client.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable<AnalyticsClientItem>
+        columns={columns}
+        data={filteredClients}
+        isDark={isDark}
+        rowKey={(client: AnalyticsClientItem) => client.id}
+        emptyMessage="No matching clients found."
+        cellPadding="14px 16px"
+        headerPadding="12px 16px"
+      />
     </div>
   );
 };

@@ -84,17 +84,18 @@ export const Input: React.FC<InputProps> = ({
         )}
         <input
           id={inputId}
+          {...props}
           className={`sh-input ${error ? 'error' : ''} ${className}`}
           style={{
-            paddingLeft: iconLeft ? 38 : 14,
-            paddingRight: iconRight ? 38 : 14,
+            ...props.style,
+            paddingLeft: iconLeft ? 38 : (props.style?.paddingLeft ?? 14),
+            paddingRight: iconRight ? 38 : (props.style?.paddingRight ?? 14),
           }}
           aria-invalid={!!error}
           aria-describedby={error ? `${inputId}-error` : undefined}
           maxLength={maxLength}
           value={value}
           required={required}
-          {...props}
         />
         {iconRight && (
           <span

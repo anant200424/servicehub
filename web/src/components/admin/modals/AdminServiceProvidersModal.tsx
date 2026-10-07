@@ -144,7 +144,7 @@ export const AdminServiceProvidersModal: React.FC<AdminServiceProvidersModalProp
                     justifyContent: 'space-between',
                     padding: '12px 16px',
                     borderRadius: 12,
-                    border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                    border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                     backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
                     gap: 12,
                     flexWrap: 'wrap',
@@ -297,7 +297,7 @@ export const AdminServiceProvidersModal: React.FC<AdminServiceProvidersModalProp
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 12, borderTop: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 12, borderTop: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0' }}>
           <Button variant="secondary" onClick={onClose}>
             Close
           </Button>

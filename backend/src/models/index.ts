@@ -15,3 +15,7 @@ export * from './Notification.js';
 export * from './Session.js';
 export * from './AuditLog.js';
 export * from './KycDocument.js';
+export * from './OperationalAlert.js';
+export * from './SupportTicket.js';
+export * from './RefundRequest.js';
+export * from './types.js';

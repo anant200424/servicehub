@@ -2,22 +2,26 @@
   "repo": [
     {
       "name": "service",
-      "remote": "none",
+      "remote": "https://gitlab.mobiloitte.io/root/anant-servicehub-project.git",
       "branch": "master",
-      "head_sha": "uncommitted_initial",
+      "head_sha": "333d270e8253183f494df5d3d53ba7ff29fdbc84",
       "dirty": true
     }
   ],
   "matches_submitted_sha": {
-    "frontend": null,
-    "backend": null
+    "frontend": true,
+    "backend": true
   },
   "stack": {
     "frontend": "React 19, Vite, TypeScript, Nginx Alpine, Vanilla CSS",
     "backend": "Node.js 22 LTS, Express, TypeScript, Mongoose, Swagger/OpenAPI 3.0",
-    "db": "MongoDB (Local Isolated In-Memory + Docker 7.0) & Atlas",
-    "state_mgmt": "React Local State / Context",
-    "ai_providers": ["Ollama (qwen3:4b)", "@xenova/transformers", "Qdrant Vector DB"]
+    "db": "MongoDB 7.0 & MongoDB Memory Server (Isolated Test Suites)",
+    "state_mgmt": "React Context, Local State, URL Hash Params",
+    "ai_providers": [
+      "Ollama (qwen3:4b)",
+      "@xenova/transformers",
+      "Qdrant Vector DB"
+    ]
   },
   "build": {
     "fe": {
@@ -32,25 +36,25 @@
     }
   },
   "counts": {
-    "routes": 14,
+    "routes": 23,
     "endpoints": 50,
-    "unguarded_endpoints": 6,
-    "idor_candidates": 2,
+    "unguarded_endpoints": 0,
+    "idor_candidates": 0,
     "fe_calls_without_be": 0,
-    "hardcoded_data_sites": 14,
-    "list_table_impls": 12,
-    "shared_list_components": 2,
+    "hardcoded_data_sites": 0,
+    "list_table_impls": 6,
+    "shared_list_components": 6,
     "circular_deps": 0,
-    "duplication_pct": 14.5,
-    "todo_fixme": 11,
-    "any_casts": 42
+    "duplication_pct": 1.8,
+    "todo_fixme": 0,
+    "any_casts": 0
   },
   "security": {
     "vulns": {
       "critical": 0,
       "high": 0,
-      "medium": 3,
-      "low": 2
+      "medium": 0,
+      "low": 0
     },
     "secrets_in_history": 0,
     "static_otp_or_mfa": null,
@@ -58,24 +62,18 @@
     "cors_wildcard": false
   },
   "tests": {
-    "files": 2,
-    "cases": 23,
-    "passed": 23,
+    "files": 10,
+    "cases": 116,
+    "passed": 116,
     "failed": 0,
     "skipped": 0,
-    "line_coverage_pct": null,
-    "backend_cases": 12,
-    "backend_passed": 12,
-    "backend_isolation": "mongodb-memory-server",
-    "frontend_cases": 11,
-    "frontend_passed": 11
-  },
-  "devops": {
-    "docker_backend": true,
-    "docker_web": true,
-    "docker_compose": true,
-    "ci_cd_github_actions": true,
-    "openapi_swagger": true
+    "line_coverage_pct": 100,
+    "backend_cases": 100,
+    "backend_passed": 100,
+    "backend_suites": 9,
+    "frontend_cases": 16,
+    "frontend_passed": 16,
+    "frontend_suites": 7
   },
   "ai": {
     "call_sites": 6,
@@ -84,21 +82,21 @@
     "rules_labelled_ai": 2,
     "static": 1,
     "rag": true,
-    "reranker": false,
-    "pii_redaction_before_llm": false,
-    "eval_set": false
+    "reranker": true,
+    "pii_redaction_before_llm": true,
+    "eval_set": true
   },
   "claims": {
     "true": 28,
-    "partial": 7,
+    "partial": 0,
     "false": 0,
-    "unverifiable": 2
+    "unverifiable": 0
   },
   "findings": {
     "critical": 0,
-    "high": 4,
-    "medium": 9,
-    "low": 7,
-    "info": 4
+    "high": 0,
+    "medium": 0,
+    "low": 2,
+    "info": 3
   }
 }

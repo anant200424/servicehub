@@ -301,7 +301,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
       desc: 'Authoritative formatted report with cover header, KPI metrics, and structured ledger table.',
       ext: '.pdf',
       icon: FileText,
-      color: '#E11D48',
+      color: '#E91E63',
     },
     {
       id: 'DOC',
@@ -317,7 +317,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
       desc: 'Machine-readable raw data payload with metadata, schema definitions, and array records.',
       ext: '.json',
       icon: Table,
-      color: '#10B981',
+      color: '#16A34A',
     },
     {
       id: 'CSV',
@@ -325,7 +325,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
       desc: 'Comma-separated standard format optimized for Microsoft Excel, PowerBI, and Google Sheets.',
       ext: '.csv',
       icon: FileSpreadsheet,
-      color: '#F59E0B',
+      color: '#D97706',
     },
   ];
 
@@ -337,7 +337,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
       maxWidth="580px"
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <p style={{ fontSize: '0.8125rem', color: '#64748B', margin: '-10px 0 0 0' }}>
+        <p style={{ fontSize: '0.8125rem', color: '#5F6878', margin: '-10px 0 0 0' }}>
           Choose your desired enterprise document format for "{datasetName}"
         </p>
         {/* Record Scope Banner */}
@@ -346,19 +346,19 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
             padding: '12px 16px',
             backgroundColor: '#F8FAFC',
             borderRadius: 12,
-            border: '1px solid #E2E8F0',
+            border: '1px solid #E9ECF1',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Layers size={18} color="#E11D48" />
+            <Layers size={18} color="#E91E63" />
             <div>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#1E293B' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#172033' }}>
                 {datasetName}
               </span>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>
+              <div style={{ fontSize: '0.72rem', color: '#5F6878' }}>
                 Active dataset scope ready for compilation
               </div>
             </div>
@@ -379,7 +379,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
 
         {/* Format Selector Radio Cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#5F6878', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Select Output Format
           </div>
 
@@ -396,11 +396,11 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
                   gap: 14,
                   padding: '14px 16px',
                   borderRadius: 12,
-                  border: isSelected ? `2px solid ${opt.color}` : '1.5px solid #E2E8F0',
+                  border: isSelected ? `2px solid ${opt.color}` : '1px solid #E9ECF1',
                   backgroundColor: isSelected ? '#FFFFFF' : '#F8FAFC',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
-                  boxShadow: isSelected ? `0 2px 8px ${opt.color}25` : 'none',
+                  boxShadow: isSelected ? `0 2px 8px ${opt.color}20` : 'none',
                 }}
               >
                 <div
@@ -421,15 +421,15 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 800, color: '#0F172A' }}>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 800, color: '#172033' }}>
                       {opt.title}
                     </span>
                     <span
                       style={{
                         fontSize: '0.6875rem',
                         fontWeight: 700,
-                        backgroundColor: '#E2E8F0',
-                        color: '#475569',
+                        backgroundColor: '#E9ECF1',
+                        color: '#5F6878',
                         padding: '1px 6px',
                         borderRadius: 4,
                       }}
@@ -437,7 +437,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
                       {opt.ext}
                     </span>
                   </div>
-                  <p style={{ margin: '3px 0 0 0', fontSize: '0.72rem', color: '#64748B', lineHeight: 1.35 }}>
+                  <p style={{ margin: '3px 0 0 0', fontSize: '0.72rem', color: '#5F6878', lineHeight: 1.35 }}>
                     {opt.desc}
                   </p>
                 </div>
@@ -459,8 +459,8 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
         </div>
 
         {/* Security & Integrity Note */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.7rem', color: '#64748B', paddingTop: 6 }}>
-          <ShieldCheck size={14} color="#10B981" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.7rem', color: '#5F6878', paddingTop: 6 }}>
+          <ShieldCheck size={14} color="#16A34A" />
           <span>Automated cryptographic check. Data sanitized according to ServiceHub Enterprise Governance.</span>
         </div>
 
@@ -471,7 +471,7 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
             alignItems: 'center',
             justifyContent: 'flex-end',
             gap: 12,
-            borderTop: '1px solid #EEF2F6',
+            borderTop: '1px solid #E9ECF1',
             paddingTop: 16,
             marginTop: 6,
           }}
@@ -486,9 +486,9 @@ export const EnterpriseExportModal: React.FC<EnterpriseExportModalProps> = ({
             isLoading={isExporting}
             onClick={handleExport}
             style={{
-              background: 'linear-gradient(135deg, #E11D48 0%, #BE123C 100%)',
+              background: 'linear-gradient(135deg, #E91E63 0%, #C2185B 100%)',
               border: 'none',
-              boxShadow: '0 4px 14px rgba(225, 29, 72, 0.3)',
+              boxShadow: '0 4px 14px rgba(233, 30, 99, 0.25)',
             }}
           >
             Export & Download {selectedFormat}

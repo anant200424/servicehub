@@ -284,7 +284,7 @@ export const EnterpriseCalendarPicker: React.FC<EnterpriseCalendarPickerProps> =
                   color: isChipSelected ? '#FFFFFF' : 'var(--sh-text-primary)',
                   cursor: 'pointer',
                   transition: 'all 0.18s ease',
-                  boxShadow: isChipSelected ? '0 2px 8px rgba(225, 29, 72, 0.28)' : 'none',
+                  boxShadow: isChipSelected ? '0 2px 8px rgba(233, 30, 99, 0.22)' : 'none',
                 }}
               >
                 <span>{chip.icon}</span>
@@ -393,7 +393,7 @@ export const EnterpriseCalendarPicker: React.FC<EnterpriseCalendarPickerProps> =
                   position: 'relative',
                   transition: 'all 0.15s ease',
                   boxShadow: isSelected
-                    ? '0 4px 12px rgba(225, 29, 72, 0.35)'
+                    ? '0 3px 10px rgba(233, 30, 99, 0.25)'
                     : 'none',
                 }}
               >

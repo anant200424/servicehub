@@ -29,11 +29,13 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
   return (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: 20 }}>
                   <div
+                    className="sh-admin-card"
                     style={{
-                      backgroundColor: isDark ? '#162032' : '#FFFFFF',
-                      borderRadius: 18,
+                      backgroundColor: isDark ? '#111827' : '#FFFFFF',
+                      borderRadius: 14,
                       padding: 24,
-                      border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                      border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+                      boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 20,
@@ -68,9 +70,9 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
                     <div
                       style={{
                         padding: 16,
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -107,14 +109,14 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
                         Specialist Match Algorithm
                       </label>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                        {[
+                        {([
                           { id: 'PROXIMITY_RATING', title: 'Smart Hybrid (Proximity + 4.8★ Rating)', desc: 'Prioritizes highest rated nearby specialists with zero recent complaints' },
                           { id: 'FASTEST_ETA', title: 'Fastest Estimated Arrival (ETA First)', desc: 'Optimizes for minimum client doorstep arrival wait time' },
                           { id: 'ROUND_ROBIN', title: 'Fair Load Balancing (Round Robin)', desc: 'Evenly distributes incoming orders among all active certified partners' },
-                        ].map((algo) => (
+                        ] as const).map((algo) => (
                           <div
                             key={algo.id}
-                            onClick={() => setMatchAlgorithm(algo.id as any)}
+                            onClick={() => setMatchAlgorithm(algo.id)}
                             style={{
                               padding: '12px 14px',
                               borderRadius: 12,
@@ -138,7 +140,7 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
                               type="radio"
                               name="matchAlgo"
                               checked={matchAlgorithm === algo.id}
-                              onChange={() => setMatchAlgorithm(algo.id as any)}
+                              onChange={() => setMatchAlgorithm(algo.id)}
                               style={{ accentColor: '#10B981', cursor: 'pointer' }}
                             />
                           </div>
@@ -149,11 +151,13 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
 
                   {/* Auto-Dispatch & DigiLocker OCR */}
                   <div
+                    className="sh-admin-card"
                     style={{
-                      backgroundColor: isDark ? '#162032' : '#FFFFFF',
-                      borderRadius: 18,
+                      backgroundColor: isDark ? '#111827' : '#FFFFFF',
+                      borderRadius: 14,
                       padding: 24,
-                      border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                      border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+                      boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 16,
@@ -191,9 +195,9 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '14px 16px',
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ flex: 1, paddingRight: 16 }}>
@@ -219,9 +223,9 @@ export const AdminSettingsDispatch: React.FC<AdminSettingsDispatchProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '14px 16px',
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ flex: 1, paddingRight: 16 }}>

@@ -36,6 +36,7 @@ export const PROVIDER_STATUS = {
 } as const;
 
 export type ProviderStatus = (typeof PROVIDER_STATUS)[keyof typeof PROVIDER_STATUS];
+export type ProviderApprovalStatus = ProviderStatus;
 
 export const USER_STATUS = {
   ACTIVE: 'ACTIVE',

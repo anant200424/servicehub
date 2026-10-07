@@ -40,6 +40,15 @@ const parseRouteAndParams = (hashOrPath: string) => {
   if (finalRoute === 'customer/dashboard' || finalRoute === 'customer') finalRoute = 'customer-dashboard';
   if (finalRoute === 'provider/dashboard' || finalRoute === 'provider') finalRoute = 'provider-dashboard';
   if (finalRoute === 'admin/dashboard' || finalRoute === 'admin') finalRoute = 'admin-dashboard';
+  if (finalRoute === 'admin/operations' || finalRoute === 'admin-operations' || finalRoute === 'operations') finalRoute = 'admin-operations';
+  if (finalRoute === 'admin/bookings' || finalRoute === 'admin-bookings') finalRoute = 'admin-bookings';
+  if (finalRoute === 'admin/users' || finalRoute === 'admin-users') finalRoute = 'admin-users';
+  if (finalRoute === 'admin/providers' || finalRoute === 'admin-providers') finalRoute = 'admin-providers';
+  if (finalRoute === 'admin/alerts' || finalRoute === 'admin-alerts' || finalRoute === 'alerts') finalRoute = 'admin-alerts';
+  if (finalRoute === 'admin/refunds' || finalRoute === 'admin-refunds' || finalRoute === 'refunds' || finalRoute === 'disputes') finalRoute = 'admin-refunds';
+  if (finalRoute === 'admin/performance' || finalRoute === 'admin-performance' || finalRoute === 'performance') finalRoute = 'admin-performance';
+  if (finalRoute === 'admin/analytics' || finalRoute === 'admin-analytics' || finalRoute === 'analytics') finalRoute = 'admin-analytics';
+  if (finalRoute === 'provider/performance' || finalRoute === 'provider-performance') finalRoute = 'provider-performance';
   if (finalRoute === 'services/search' || finalRoute === 'search') finalRoute = 'services';
 
   return { route: finalRoute, params };
@@ -98,7 +107,7 @@ const AppContent: React.FC = () => {
   };
 
   React.useEffect(() => {
-    (window as any).__navigate = handleNavigate;
+    window.__navigate = handleNavigate;
     const handleHash = () => {
       const parsed = parseRouteAndParams(window.location.hash);
       setCurrentRoute(parsed.route);
@@ -237,6 +246,10 @@ const AppContent: React.FC = () => {
         if (!isAuthenticated || user?.role !== 'PROVIDER') return <LoginPage onNavigate={handleNavigate} />;
         return <ProviderDashboardPage onNavigate={handleNavigate} initialTab="PROFILE" />;
 
+      case 'provider-performance':
+        if (!isAuthenticated || user?.role !== 'PROVIDER') return <LoginPage onNavigate={handleNavigate} />;
+        return <ProviderDashboardPage onNavigate={handleNavigate} initialTab="PERFORMANCE" />;
+
       // Admin Routes & Sub-views
       case 'admin-dashboard':
       case 'admin':
@@ -245,6 +258,16 @@ const AppContent: React.FC = () => {
           return <LoginPage onNavigate={handleNavigate} />;
         }
         return <AdminDashboardPage onNavigate={handleNavigate} initialTab="METRICS" />;
+
+      case 'admin-operations':
+      case 'operations':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="OPERATIONS" />;
+
+      case 'admin-analytics':
+      case 'analytics':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="ANALYTICS" />;
 
       case 'admin-bookings':
         if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
@@ -266,9 +289,30 @@ const AppContent: React.FC = () => {
         if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
         return <AdminDashboardPage onNavigate={handleNavigate} initialTab="AUDIT" />;
 
+      case 'admin-alerts':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="ALERTS" />;
+
+      case 'admin-support':
+      case 'support':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="SUPPORT" />;
+
+      case 'admin-refunds':
+      case 'refunds':
+      case 'disputes':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="REFUNDS" />;
+
+      case 'admin-performance':
+      case 'performance':
+        if (!isAuthenticated || (user?.role !== 'ADMIN' && user?.role !== 'SUPER_ADMIN')) return <LoginPage onNavigate={handleNavigate} />;
+        return <AdminDashboardPage onNavigate={handleNavigate} initialTab="PERFORMANCE" />;
+
       case 'login':
         return <LoginPage onNavigate={handleNavigate} />;
 
+      case 'signup':
       case 'register':
         return <RegisterPage onNavigate={handleNavigate} />;
 
@@ -326,6 +370,8 @@ const AppContent: React.FC = () => {
     currentRoute.startsWith('admin-') ||
     ((currentRoute === 'booking-flow' || currentRoute === 'book') && isAuthenticated && user?.role === 'CUSTOMER');
 
+  const isAuthRoute = currentRoute === 'login' || currentRoute === 'register' || currentRoute === 'signup';
+
   return (
     <div
       style={{
@@ -337,11 +383,11 @@ const AppContent: React.FC = () => {
         marginRight: isDocked ? '420px' : '0',
         transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), margin-right 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         maxWidth: isDocked ? 'calc(100vw - 420px)' : '100vw',
-        overflowX: 'hidden',
-        overflowY: isStandaloneDashboard ? 'hidden' : 'auto',
+        overflowX: isDocked ? 'hidden' : 'clip',
+        overflowY: isStandaloneDashboard ? 'hidden' : 'visible',
       }}
     >
-      {!isStandaloneDashboard && <Navbar onNavigate={handleNavigate} currentRoute={currentRoute} />}
+      {!isStandaloneDashboard && !isAuthRoute && <Navbar onNavigate={handleNavigate} currentRoute={currentRoute} />}
       <main
         style={{
           flex: 1,
@@ -349,14 +395,14 @@ const AppContent: React.FC = () => {
           maxWidth: '100%',
           height: isStandaloneDashboard ? '100vh' : 'auto',
           maxHeight: isStandaloneDashboard ? '100vh' : 'none',
-          overflowX: 'hidden',
-          overflowY: isStandaloneDashboard ? 'hidden' : 'auto',
-          paddingTop: !isStandaloneDashboard ? 100 : 0,
+          overflowX: isStandaloneDashboard ? 'hidden' : 'clip',
+          overflowY: isStandaloneDashboard ? 'hidden' : 'visible',
+          paddingTop: (!isStandaloneDashboard && !isAuthRoute) ? 100 : 0,
         }}
       >
         {renderCurrentPage()}
       </main>
-      {!isStandaloneDashboard && <Footer onNavigate={handleNavigate} />}
+      {!isStandaloneDashboard && !isAuthRoute && <Footer onNavigate={handleNavigate} />}
       <ChatbotWidget
         onNavigate={handleNavigate}
         isDocked={isDocked}

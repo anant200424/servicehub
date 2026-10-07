@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +11,8 @@ import {
   List,
   AlertCircle,
 } from 'lucide-react';
+import { DataTable, ColumnDef } from '../../common/DataTable.js';
+import { DataGrid } from '../../common/DataGrid.js';
 
 export interface CustomerServiceProvidersViewProps {
   theme: string;
@@ -64,6 +66,111 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
       }
       return (b.rating || 5) - (a.rating || 5);
     });
+
+  const tableColumns: ColumnDef<any>[] = useMemo(() => [
+    {
+      header: language === 'hi' ? 'सर्विस पार्टनर / दुकान' : 'Specialist & Business',
+      render: (p) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#E11D48', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            {p.businessName?.charAt(0) || 'S'}
+          </div>
+          <div>
+            <div style={{ fontWeight: 800, color: theme === 'dark' ? '#F8FAFC' : '#1E293B' }}>{p.businessName}</div>
+            <div style={{ fontSize: '0.74rem', color: '#94A3B8' }}>
+              Specialist: {p.userId?.firstName} {p.userId?.lastName} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified</span>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      header: language === 'hi' ? 'स्थान व दूरी' : 'City & Radius',
+      render: (p) => (
+        <span style={{ color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
+          📍 {p.city || 'Bengaluru'} ({p.serviceAreaRadiusKm || 20} km)
+        </span>
+      ),
+    },
+    {
+      header: language === 'hi' ? 'रेटिंग' : 'Rating',
+      render: (p) => (
+        <span style={{ fontWeight: 700, color: '#D97706' }}>
+          ★ {p.rating?.toFixed(1) || '4.9'} ({p.reviewCount || 48})
+        </span>
+      ),
+    },
+    {
+      header: language === 'hi' ? 'अनुभव' : 'Experience',
+      render: (p) => (
+        <span style={{ color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
+          {p.experienceYears || 4}+ Years
+        </span>
+      ),
+    },
+    {
+      header: language === 'hi' ? 'शुल्क' : 'Price',
+      render: () => (
+        <span style={{ fontWeight: 800, color: '#E11D48', fontSize: '0.95rem' }}>
+          ₹{selectedService.price}
+        </span>
+      ),
+    },
+    {
+      header: language === 'hi' ? 'कार्रवाई' : 'Action',
+      align: 'right',
+      render: (p) => {
+        const id = p.id || p._id;
+        return (
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedProviderPreview(p);
+                setIsProviderPreviewOpen(true);
+              }}
+              style={{
+                padding: '6px 12px',
+                borderRadius: 8,
+                border: theme === 'dark' ? '1px solid #334155' : '1px solid #CBD5E1',
+                background: theme === 'dark' ? '#0F172A' : '#FFFFFF',
+                color: theme === 'dark' ? '#F1F5F9' : '#1E293B',
+                fontWeight: 700,
+                fontSize: '0.75rem',
+                cursor: 'pointer',
+              }}
+            >
+              {language === 'hi' ? 'प्रोफ़ाइल' : 'Profile'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCheckoutServiceId(selectedService.id || selectedService._id);
+                setCheckoutProviderId(id);
+                setActiveNav('checkout');
+              }}
+              style={{
+                padding: '6px 14px',
+                borderRadius: 8,
+                border: 'none',
+                backgroundColor: '#E11D48',
+                color: '#FFFFFF',
+                fontWeight: 800,
+                fontSize: '0.75rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+              }}
+            >
+              <span>{language === 'hi' ? 'बुक करें' : 'Book Specialist'}</span>
+              <ArrowRight size={12} />
+            </button>
+          </div>
+        );
+      },
+    },
+  ], [language, theme, selectedService, setSelectedProviderPreview, setIsProviderPreviewOpen, setCheckoutServiceId, setCheckoutProviderId, setActiveNav]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -212,7 +319,7 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
 
           <select
             value={providerSortBy}
-            onChange={(e) => setProviderSortBy(e.target.value as any)}
+            onChange={(e) => setProviderSortBy(e.target.value as 'RATING' | 'PRICE_LOW' | 'EXPERIENCE')}
             style={{
               padding: '8px 12px',
               borderRadius: 10,
@@ -312,13 +419,16 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
           </p>
         </div>
       ) : providerViewMode === 'GRID' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-          {filtered.map((p: any) => {
+        <DataGrid<any>
+          items={filtered}
+          minItemWidth={280}
+          gap={20}
+          keyExtractor={(p: any) => p.id || p._id}
+          renderItem={(p: any) => {
             const id = p.id || p._id;
             const cover = p.coverImage || 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80';
             return (
               <div
-                key={id}
                 style={{
                   backgroundColor: theme === 'dark' ? '#162032' : '#FFFFFF',
                   borderRadius: 18,
@@ -329,6 +439,7 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
                   justifyContent: 'space-between',
                   boxShadow: theme === 'dark' ? '0 4px 14px rgba(0,0,0,0.3)' : '0 2px 10px rgba(0,0,0,0.03)',
                   transition: 'all 0.2s ease',
+                  height: '100%',
                 }}
               >
                 <div>
@@ -442,103 +553,19 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
                 </div>
               </div>
             );
-          })}
-        </div>
+          }}
+        />
       ) : (
-        <div style={{ backgroundColor: theme === 'dark' ? '#162032' : '#FFFFFF', borderRadius: 16, border: theme === 'dark' ? '1px solid #1E293B' : '1px solid #EEF2F6', overflowX: 'auto' }}>
-          <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
-            <thead>
-              <tr style={{ borderBottom: theme === 'dark' ? '1px solid #1E293B' : '1px solid #EEF2F6', color: theme === 'dark' ? '#94A3B8' : '#64748B' }}>
-                <th style={{ padding: '14px 16px', fontWeight: 700 }}>{language === 'hi' ? 'सर्विस पार्टनर / दुकान' : 'Specialist & Business'}</th>
-                <th style={{ padding: '14px 16px', fontWeight: 700 }}>{language === 'hi' ? 'स्थान व दूरी' : 'City & Radius'}</th>
-                <th style={{ padding: '14px 16px', fontWeight: 700 }}>{language === 'hi' ? 'रेटिंग' : 'Rating'}</th>
-                <th style={{ padding: '14px 16px', fontWeight: 700 }}>{language === 'hi' ? 'अनुभव' : 'Experience'}</th>
-                <th style={{ padding: '14px 16px', fontWeight: 700 }}>{language === 'hi' ? 'शुल्क' : 'Price'}</th>
-                <th style={{ padding: '14px 16px', fontWeight: 700, textAlign: 'right' }}>{language === 'hi' ? 'कार्रवाई' : 'Action'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((p: any) => {
-                const id = p.id || p._id;
-                return (
-                  <tr key={id} style={{ borderBottom: theme === 'dark' ? '1px solid #1E293B' : '1px solid #F8FAFC' }}>
-                    <td style={{ padding: '14px 16px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#E11D48', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
-                          {p.businessName?.charAt(0) || 'S'}
-                        </div>
-                        <div>
-                          <div style={{ fontWeight: 800, color: theme === 'dark' ? '#F8FAFC' : '#1E293B' }}>{p.businessName}</div>
-                          <div style={{ fontSize: '0.74rem', color: '#94A3B8' }}>
-                            Specialist: {p.userId?.firstName} {p.userId?.lastName} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified</span>
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td style={{ padding: '14px 16px', color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
-                      📍 {p.city || 'Bengaluru'} ({p.serviceAreaRadiusKm || 20} km)
-                    </td>
-                    <td style={{ padding: '14px 16px', fontWeight: 700, color: '#D97706' }}>
-                      ★ {p.rating?.toFixed(1) || '4.9'} ({p.reviewCount || 48})
-                    </td>
-                    <td style={{ padding: '14px 16px', color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
-                      {p.experienceYears || 4}+ Years
-                    </td>
-                    <td style={{ padding: '14px 16px', fontWeight: 800, color: '#E11D48', fontSize: '0.95rem' }}>
-                      ₹{selectedService.price}
-                    </td>
-                    <td style={{ padding: '14px 16px', textAlign: 'right' }}>
-                      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedProviderPreview(p);
-                            setIsProviderPreviewOpen(true);
-                          }}
-                          style={{
-                            padding: '6px 12px',
-                            borderRadius: 8,
-                            border: theme === 'dark' ? '1px solid #334155' : '1px solid #CBD5E1',
-                            background: theme === 'dark' ? '#0F172A' : '#FFFFFF',
-                            color: theme === 'dark' ? '#F1F5F9' : '#1E293B',
-                            fontWeight: 700,
-                            fontSize: '0.75rem',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {language === 'hi' ? 'प्रोफ़ाइल' : 'Profile'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCheckoutServiceId(selectedService.id || selectedService._id);
-                            setCheckoutProviderId(id);
-                            setActiveNav('checkout');
-                          }}
-                          style={{
-                            padding: '6px 14px',
-                            borderRadius: 8,
-                            border: 'none',
-                            backgroundColor: '#E11D48',
-                            color: '#FFFFFF',
-                            fontWeight: 800,
-                            fontSize: '0.75rem',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 4,
-                          }}
-                        >
-                          <span>{language === 'hi' ? 'बुक करें' : 'Book Specialist'}</span>
-                          <ArrowRight size={12} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div style={{ backgroundColor: theme === 'dark' ? '#162032' : '#FFFFFF', borderRadius: 16, border: theme === 'dark' ? '1px solid #1E293B' : '1px solid #EEF2F6', overflow: 'hidden' }}>
+          <DataTable<any>
+            columns={tableColumns}
+            data={filtered}
+            isDark={theme === 'dark'}
+            rowKey={(p: any) => p.id || p._id}
+            emptyMessage={language === 'hi' ? 'कोई विशेषज्ञ नहीं मिला' : 'No specialists found.'}
+            cellPadding="14px 16px"
+            headerPadding="14px 16px"
+          />
         </div>
       )}
     </div>

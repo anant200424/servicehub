@@ -140,7 +140,7 @@ export class FAQService {
         hit: true,
         matchType: 'CACHE',
         answer: cachedItem.answer,
-        actions: cachedItem.actions as any,
+        actions: (cachedItem.actions as IFAQAction[]) || [],
         intent: cachedItem.intent,
         confidence: 0.98,
       };

@@ -31,10 +31,10 @@ export const AnalyticsFunnelAndExportModal: React.FC<AnalyticsFunnelAndExportMod
       <div
         style={{
           backgroundColor: isDark ? '#162032' : '#FFFFFF',
-          borderRadius: 16,
+          borderRadius: 14,
           padding: '24px',
-          border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+          border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
+          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
@@ -65,7 +65,7 @@ export const AnalyticsFunnelAndExportModal: React.FC<AnalyticsFunnelAndExportMod
                 backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
                 borderRadius: 12,
                 padding: '16px 18px',
-                border: isDark ? '1px solid #334155' : '1px solid #EEF2F6',
+                border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
                 position: 'relative',
               }}
             >

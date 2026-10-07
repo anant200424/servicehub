@@ -103,50 +103,21 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexShrink: 1, minWidth: 0, overflow: 'hidden' }}>
               <ServiceHubAgentLogo size={34} showStatusBadge status="online" />
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0 }}>
-                <div style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em', display: 'flex', alignItems: 'center', gap: 5, lineHeight: 1.2 }}>
-                  <span style={{ whiteSpace: 'nowrap' }}>Nova</span>
-                  <span
-                    style={{
-                      fontSize: '0.6rem',
-                      fontWeight: 700,
-                      backgroundColor: 'rgba(225, 29, 72, 0.35)',
-                      color: '#FDA4AF',
-                      border: '1px solid rgba(225, 29, 72, 0.5)',
-                      padding: '1px 5px',
-                      borderRadius: 4,
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    AI
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.55rem',
-                      fontWeight: 700,
-                      backgroundColor: 'rgba(59, 130, 246, 0.25)',
-                      color: '#93C5FD',
-                      border: '1px solid rgba(59, 130, 246, 0.4)',
-                      padding: '1px 5px',
-                      borderRadius: 4,
-                      letterSpacing: '0.4px',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    Enterprise
-                  </span>
+                <div style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em', lineHeight: 1.2 }}>
+                  <span style={{ whiteSpace: 'nowrap' }}>{isHindi ? 'ServiceHub सपोर्ट' : 'ServiceHub Support'}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: '0.67rem', color: '#10B981', marginTop: 2, whiteSpace: 'nowrap' }}>
                   <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#10B981', boxShadow: '0 0 6px #10B981', flexShrink: 0 }} />
                   <span style={{ color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {isHindi ? 'ऑनलाइन सहायक' : 'Verified Assistant • Online'}
+                    {isHindi ? 'Nova • 24/7 कस्टमर केयर' : 'Nova • 24/7 Customer Care'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Tools & Dedicated Enterprise Window Control Cluster */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0, marginLeft: 'auto', position: 'relative' }}>
-              {/* Sleek Compact Assistant Language Selector */}
+            {/* Right: Focused Streamlined Control Cluster */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexShrink: 0, marginLeft: 'auto', position: 'relative' }}>
+              {/* Compact Language Mode Switcher */}
               <button
                 type="button"
                 onClick={(e) => {
@@ -162,83 +133,24 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: 3,
-                  backgroundColor: novaLangMode === 'auto' ? 'rgba(79, 70, 229, 0.25)' : novaLangMode === 'hi' ? 'rgba(225, 29, 72, 0.25)' : 'rgba(37, 99, 235, 0.25)',
-                  border: `1px solid ${novaLangMode === 'auto' ? '#6366F1' : novaLangMode === 'hi' ? '#E11D48' : '#3B82F6'}`,
+                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
                   borderRadius: 12,
                   padding: '2px 7px',
                   color: '#FFFFFF',
-                  fontSize: '0.65rem',
+                  fontSize: '0.66rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   transition: 'all 140ms ease',
                   flexShrink: 0,
-                  height: 26,
+                  height: 24,
                 }}
-                title={`Language: ${novaLangMode === 'auto' ? 'Auto-Detect' : novaLangMode === 'hi' ? 'Hindi Mode' : 'English Mode'} (Click to cycle)`}
+                title={`Language: ${novaLangMode === 'auto' ? 'Auto-Detect' : novaLangMode === 'hi' ? 'Hindi' : 'English'}`}
                 aria-label="Toggle Language Mode"
               >
                 <Globe size={11} color="#38BDF8" />
                 <span>{novaLangMode === 'auto' ? 'Auto' : novaLangMode === 'hi' ? 'हिन्दी' : 'EN'}</span>
               </button>
-
-              {/* Voice Mode Toggle (Audio Output) */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleVoiceMode();
-                }}
-                style={{
-                  background: isVoiceMode ? 'rgba(225, 29, 72, 0.35)' : 'rgba(255,255,255,0.08)',
-                  border: isVoiceMode ? '1px solid #E11D48' : '1px solid rgba(255,255,255,0.1)',
-                  color: isVoiceMode ? '#FDA4AF' : '#94A3B8',
-                  cursor: 'pointer',
-                  width: 26,
-                  height: 26,
-                  padding: 0,
-                  borderRadius: 6,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 150ms ease',
-                  flexShrink: 0,
-                }}
-                title={isVoiceMode ? 'Voice Mode Active (Audio Output)' : 'Enable Voice Mode (Audio Output)'}
-                aria-label="Voice Mode Toggle"
-              >
-                {isVoiceMode ? <Volume2 size={13} /> : <VolumeX size={13} />}
-              </button>
-
-              {/* Co-Pilot Dock / Float Toggle Button */}
-              {onToggleDocked && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleDocked();
-                  }}
-                  style={{
-                    background: isDocked ? 'rgba(59, 130, 246, 0.35)' : 'rgba(255, 255, 255, 0.08)',
-                    border: isDocked ? '1px solid #3B82F6' : '1px solid rgba(255, 255, 255, 0.1)',
-                    color: isDocked ? '#93C5FD' : '#94A3B8',
-                    cursor: 'pointer',
-                    width: 26,
-                    height: 26,
-                    padding: 0,
-                    borderRadius: 6,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transition: 'all 150ms ease',
-                    flexShrink: 0,
-                  }}
-                  title={isDocked ? 'Switch to Floating Window' : 'Dock Co-Pilot to Side (Split-Screen)'}
-                  aria-label="Toggle Docked Co-Pilot Mode"
-                  id="sh-chatbot-dock-toggle-btn"
-                >
-                  <Columns size={13} />
-                </button>
-              )}
 
               {/* More Actions Popover (Upload, History, Reset, Resize) */}
               <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -324,6 +236,62 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
                         ))}
                       </div>
                     </div>
+
+                    {/* Voice Mode Toggle in Menu */}
+                    <button
+                      onClick={() => {
+                        setIsMoreMenuOpen(false);
+                        toggleVoiceMode();
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: isVoiceMode ? '#FDA4AF' : '#E2E8F0',
+                        padding: '7px 10px',
+                        borderRadius: 6,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        fontSize: '0.78rem',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        width: '100%',
+                      }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.08)')}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = 'transparent')}
+                    >
+                      {isVoiceMode ? <Volume2 size={14} style={{ color: '#FDA4AF' }} /> : <VolumeX size={14} style={{ color: '#94A3B8' }} />}
+                      <span>{isVoiceMode ? (isHindi ? 'ध्वनि मोड (सक्रिय)' : 'Voice Mode: On') : (isHindi ? 'ध्वनि मोड चालू करें' : 'Voice Mode: Off')}</span>
+                    </button>
+
+                    {/* Split-screen Dock Toggle in Menu */}
+                    {onToggleDocked && (
+                      <button
+                        onClick={() => {
+                          setIsMoreMenuOpen(false);
+                          onToggleDocked();
+                        }}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: isDocked ? '#93C5FD' : '#E2E8F0',
+                          padding: '7px 10px',
+                          borderRadius: 6,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          fontSize: '0.78rem',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          width: '100%',
+                        }}
+                        onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.08)')}
+                        onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = 'transparent')}
+                      >
+                        <Columns size={14} style={{ color: isDocked ? '#3B82F6' : '#94A3B8' }} />
+                        <span>{isDocked ? (isHindi ? 'फ्लोटिंग मोड में बदलें' : 'Undock to Window') : (isHindi ? 'स्प्लिट-स्क्रीन डॉक करें' : 'Dock to Side')}</span>
+                      </button>
+                    )}
 
                     {/* Quick Window Size Toggle in Menu */}
                     <button

@@ -57,19 +57,19 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
 
   return (
     <div
+      className="sh-customer-messages-layout"
       style={{
         backgroundColor: cardBg,
-        borderRadius: 20,
+        borderRadius: 14,
         border: `1px solid ${borderColor}`,
-        height: 'calc(100vh - 160px)',
-        display: 'grid',
-        gridTemplateColumns: '300px 1fr',
-        overflow: 'hidden',
         boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
       }}
     >
       {/* Left Contacts List */}
-      <div style={{ borderRight: `1px solid ${borderColor}`, display: 'flex', flexDirection: 'column' }}>
+      <div
+        className="sh-customer-messages-contacts"
+        style={{ borderRight: `1px solid ${borderColor}`, display: 'flex', flexDirection: 'column' }}
+      >
         <div style={{ padding: '18px 20px', borderBottom: `1px solid ${borderColor}` }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 800, color: textPrimary, margin: '0 0 4px 0' }}>
             Conversations
@@ -78,7 +78,7 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto' }}>
-          {[
+          {([
             {
               id: 'vikram',
               name: 'Vikram Patel',
@@ -106,10 +106,10 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
               time: '10:06',
               online: true,
             },
-          ].map((contact) => (
+          ] as const).map((contact) => (
             <div
               key={contact.id}
-              onClick={() => setActiveChatContact(contact.id as any)}
+              onClick={() => setActiveChatContact(contact.id)}
               style={{
                 padding: '14px 18px',
                 borderBottom: `1px solid ${borderColor}`,
@@ -117,7 +117,7 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
                 alignItems: 'center',
                 gap: 12,
                 cursor: 'pointer',
-                backgroundColor: activeChatContact === contact.id ? (isDark ? 'rgba(225,29,72,0.15)' : '#FFF1F2') : 'transparent',
+                backgroundColor: activeChatContact === contact.id ? (isDark ? 'rgba(233,30,99,0.15)' : '#FFF5F8') : 'transparent',
                 transition: 'background-color 0.15s ease',
               }}
             >
@@ -127,20 +127,6 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
                   alt=""
                   style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }}
                 />
-                {contact.online && (
-                  <span
-                    style={{
-                      position: 'absolute',
-                      bottom: 0,
-                      right: 0,
-                      width: 10,
-                      height: 10,
-                      borderRadius: '50%',
-                      backgroundColor: '#16A34A',
-                      border: `2px solid ${cardBg}`,
-                    }}
-                  />
-                )}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -159,15 +145,19 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
       </div>
 
       {/* Right Chat Thread */}
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div
+        className="sh-customer-messages-thread"
+        style={{ display: 'flex', flexDirection: 'column', height: '100%' }}
+      >
         <div style={{ padding: '16px 24px', borderBottom: `1px solid ${borderColor}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#16A34A' }} />
             <span style={{ fontSize: '0.9rem', fontWeight: 800, color: textPrimary }}>
               {activeChatContact === 'vikram' ? 'Vikram Patel (Assigned Specialist)' : activeChatContact === 'rajesh' ? 'Rajesh Kumar (AC Specialist)' : 'ServiceHub 24/7 Support'}
             </span>
           </div>
-          <span style={{ fontSize: '0.75rem', color: '#16A34A', fontWeight: 600 }}>Active Online</span>
+          <span style={{ fontSize: '0.75rem', color: '#16A34A', fontWeight: 700, backgroundColor: isDark ? 'rgba(22,163,74,0.15)' : '#DCFCE7', padding: '2px 8px', borderRadius: 6 }}>
+            Online
+          </span>
         </div>
 
         <div style={{ flex: 1, padding: '20px 24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -177,7 +167,7 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
               style={{
                 alignSelf: msg.sender === 'me' ? 'flex-end' : 'flex-start',
                 maxWidth: '70%',
-                backgroundColor: msg.sender === 'me' ? '#E11D48' : subtleBg,
+                backgroundColor: msg.sender === 'me' ? '#E91E63' : subtleBg,
                 color: msg.sender === 'me' ? '#FFFFFF' : textPrimary,
                 padding: '10px 16px',
                 borderRadius: 16,
@@ -216,7 +206,7 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
             style={{
               flex: 1,
               padding: '12px 18px',
-              borderRadius: 12,
+              borderRadius: 8,
               border: `1px solid ${borderColor}`,
               backgroundColor: inputBg,
               outline: 'none',
@@ -228,15 +218,16 @@ export const CustomerMessagesTab: React.FC<CustomerMessagesTabProps> = ({
             onClick={handleSendMessage}
             style={{
               padding: '12px 20px',
-              borderRadius: 12,
+              borderRadius: 8,
               border: 'none',
-              backgroundColor: '#E11D48',
+              backgroundColor: '#E91E63',
               color: '#FFFFFF',
               fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
+              boxShadow: '0 2px 8px rgba(233,30,99,0.22)',
             }}
           >
             <span>Send</span>

@@ -53,6 +53,7 @@ export class QdrantService {
     
     const clientOptions: Record<string, any> = {
       url: env.QDRANT_URL || 'http://localhost:6333',
+      checkCompatibility: false,
     };
 
     if (env.QDRANT_API_KEY && env.QDRANT_API_KEY.trim() !== '') {
@@ -60,6 +61,7 @@ export class QdrantService {
     }
 
     this.client = new QdrantClient(clientOptions);
+
     this.loadLocalCache();
   }
 
@@ -252,9 +254,9 @@ export class QdrantService {
       }
 
       const response = await this.client.query(this.collectionName, queryParams);
-      const points = (response.points || []) as any[];
+      const points = (response.points || []) as Array<{ id: string | number; score: number; payload?: unknown }>;
 
-      const mapped = points.map((r: any) => ({
+      const mapped = points.map((r) => ({
         id: String(r.id),
         score: r.score,
         payload: (r.payload as IQdrantPointPayload) || {

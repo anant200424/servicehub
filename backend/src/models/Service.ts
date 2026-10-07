@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { JsonTransformDoc } from './types.js';
 
 export interface IService extends Document {
   _id: mongoose.Types.ObjectId;
@@ -68,8 +69,8 @@ const ServiceSchema = new Schema<IService>(
     timestamps: true,
     toJSON: {
       transform(_doc, ret) {
-        const r = ret as any;
-        r.id = r._id ? r._id.toString() : undefined;
+        const r = ret as JsonTransformDoc;
+        r.id = r._id ? (r._id as { toString(): string }).toString() : undefined;
         delete r._id;
         delete r.__v;
         return r;

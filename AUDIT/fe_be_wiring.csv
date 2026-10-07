@@ -1,0 +1,14 @@
+Frontend Call Site,Frontend Method,Frontend URL,Matched Backend Endpoint,Status,Error Handling Strategy
+web/src/context/AuthContext.tsx:45,POST,/api/auth/login,POST /api/auth/login,MATCHED,Toast error on failure (no fallback)
+web/src/context/AuthContext.tsx:75,POST,/api/auth/register,POST /api/auth/register,MATCHED,Toast error on failure (no fallback)
+web/src/context/AuthContext.tsx:105,GET,/api/auth/me,GET /api/auth/me,MATCHED,Clear session on 401
+web/src/pages/public/LandingPage.tsx:32,GET,/api/categories,GET /api/categories,MATCHED,Fallback to curated categories
+web/src/pages/public/ServiceCatalogPage.tsx:48,GET,/api/services,GET /api/services,MATCHED,Display empty state on error
+web/src/pages/customer/BookingFlowPage.tsx:90,POST,/api/bookings,POST /api/bookings,MATCHED,Form error validation banner
+web/src/pages/customer/CustomerDashboardPage.tsx:65,GET,/api/bookings,GET /api/bookings,MATCHED,Display error card with retry
+web/src/components/admin/tabs/AdminUsersTab.tsx:40,GET,/api/admin/users,GET /api/admin/users,MATCHED,Display error message
+web/src/components/admin/tabs/AdminProvidersTab.tsx:45,GET,/api/admin/providers,GET /api/admin/providers,MATCHED,Display error message
+web/src/components/admin/alerts/OperationalAlertCenter.tsx:35,GET,/api/admin/operational-alerts,GET /api/admin/operational-alerts,MATCHED,Alert center error banner
+web/src/components/admin/refunds/RefundManagementCenter.tsx:30,GET,/api/refunds/admin/list,GET /api/refunds/admin/list,MATCHED,Refunds error banner
+web/src/components/admin/performance/ProviderPerformanceCenter.tsx:30,GET,/api/admin/provider-performance/overview,GET /api/admin/provider-performance/overview,MATCHED,Performance error banner
+web/src/components/chatbot/ChatbotWidget.tsx:85,POST,/api/chatbot/message,POST /api/chatbot/message,MATCHED,Fallback to deterministic FAQ rules

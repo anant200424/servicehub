@@ -68,14 +68,14 @@ export const ProviderServicesTab: React.FC<ProviderServicesTabProps> = ({
                     key={srv.id}
                     style={{
                       backgroundColor: cardBg,
-                      borderRadius: 20,
+                      borderRadius: 14,
                       border: srv.isActive ? `1px solid ${borderColor}` : `1px dashed ${isDark ? '#475569' : '#CBD5E1'}`,
-                      padding: 24,
+                      padding: '20px 22px',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
                       opacity: srv.isActive ? 1 : 0.65,
-                      boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.3)' : '0 2px 6px rgba(0,0,0,0.02)',
+                      boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                       transition: 'all 0.2s ease',
                     }}
                   >

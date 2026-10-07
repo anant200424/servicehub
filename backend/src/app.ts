@@ -7,6 +7,7 @@ import { apiRouter } from './routes/index.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { apiLimiter } from './middlewares/rateLimiter.js';
 import { aesPayloadMiddleware } from './middlewares/aesPayload.js';
+import { noSqlSanitizer } from './middlewares/validate.js';
 
 export function createApp(): Express {
   const app = express();
@@ -41,7 +42,7 @@ export function createApp(): Express {
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Bypass-Tunnel-Reminder', 'x-client-type', 'x-request-id'],
     })
   );
 
@@ -50,9 +51,14 @@ export function createApp(): Express {
   app.use(express.urlencoded({ extended: true, limit: '5mb' }));
   app.use(cookieParser());
   app.use(aesPayloadMiddleware);
+  app.use(noSqlSanitizer);
 
-  // 4. Global API Rate Limiter
-  app.use(env.API_PREFIX, apiLimiter);
+  // 4. Global API Rate Limiter (Enforced on /api and env.API_PREFIX)
+  app.use('/api', apiLimiter);
+  if (env.API_PREFIX !== '/api') {
+    app.use(env.API_PREFIX, apiLimiter);
+  }
+
 
   // 5. Health Check Endpoint (Both Root and API Prefix)
   const healthHandler = (_req: Request, res: Response) => {

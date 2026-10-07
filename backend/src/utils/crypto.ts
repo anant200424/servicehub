@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
+import { env } from '../config/env.js';
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = await bcrypt.genSalt(12);
@@ -28,7 +29,7 @@ export function timingSafeCompare(a: string, b: string): boolean {
 // Enterprise AES-256-GCM Payload Encryption (Single-line safe format)
 const AES_KEY = crypto
   .createHash('sha256')
-  .update(process.env.JWT_SECRET || 'servicehub-enterprise-aes-key-2026')
+  .update(env.PAYLOAD_ENCRYPTION_KEY)
   .digest();
 
 export function encryptAES(plainText: string): string {

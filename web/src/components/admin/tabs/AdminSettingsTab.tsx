@@ -167,43 +167,46 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ isDark, lang
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
               {/* Settings Header Card */}
               <div
+                className="sh-admin-card"
                 style={{
-                  backgroundColor: isDark ? '#162032' : '#FFFFFF',
-                  borderRadius: 20,
-                  padding: '24px 28px',
-                  border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                  backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+                  borderRadius: 12,
+                  padding: '20px 24px',
+                  border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   flexWrap: 'wrap',
                   gap: 16,
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
+                  boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                 }}
               >
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                     <div
                       style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 10,
-                        backgroundColor: isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2',
-                        color: '#E11D48',
+                        width: 36,
+                        height: 36,
+                        borderRadius: 8,
+                        backgroundColor: isDark ? 'rgba(233, 30, 99, 0.12)' : '#FFF1F5',
+                        color: '#E91E63',
+                        border: isDark ? '1px solid rgba(233, 30, 99, 0.25)' : '1px solid #FCE4EC',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        flexShrink: 0,
                       }}
                     >
-                      <Settings size={20} />
+                      <Settings size={18} />
                     </div>
-                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0, color: isDark ? '#F8FAFC' : '#1E293B' }}>
-                      {language === 'hi' ? 'ग्लोबल प्लेटफ़ॉर्म सेटिंग्स एवं इंफ्रास्ट्रक्चर नियंत्रण' : 'Platform Settings & Master Governance'}
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: isDark ? '#F8FAFC' : '#172033', letterSpacing: '-0.02em' }}>
+                      {language === 'hi' ? 'ग्लोबल सेटिंग्स' : 'Platform Settings'}
                     </h2>
                   </div>
-                  <p style={{ margin: 0, fontSize: '0.875rem', color: isDark ? '#94A3B8' : '#64748B' }}>
+                  <p style={{ margin: 0, fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#5F6878' }}>
                     {language === 'hi'
-                      ? 'मार्केटप्लेस अर्थशास्त्र, स्वचालित प्रेषण मैच इंजन, पेमेंट गेटवे और सुरक्षा नियमों को नियंत्रित करें।'
-                      : 'Configure platform revenue commissions, auto-dispatch radii, multi-gateway escrow holding, and critical safeguards.'}
+                      ? 'मार्केटप्लेस कमीशन, प्रेषण इंजन, पेमेंट गेटवे और सुरक्षा नियमों को प्रबंधित करें।'
+                      : 'Manage marketplace commissions, dispatch matching, payments, and platform security.'}
                   </p>
                 </div>
 
@@ -214,7 +217,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ isDark, lang
                     isLoading={isFlushingCache}
                     iconLeft={<RefreshCw size={15} />}
                   >
-                    {language === 'hi' ? 'कैश खाली करें' : 'Flush Redis Cache'}
+                    {language === 'hi' ? 'कैश खाली करें' : 'Clear Cache'}
                   </Button>
 
                   <Button
@@ -222,7 +225,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ isDark, lang
                     onClick={handleDownloadConfigSnapshot}
                     iconLeft={<Download size={15} />}
                   >
-                    {language === 'hi' ? 'कॉन्फ़िग बैकअप' : 'Export JSON'}
+                    {language === 'hi' ? 'कॉन्फ़िग बैकअप' : 'Export Config'}
                   </Button>
 
                   <Button
@@ -231,7 +234,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ isDark, lang
                     isLoading={isSavingAdminSettings}
                     iconLeft={<Save size={16} />}
                   >
-                    {language === 'hi' ? 'सभी सेटिंग्स लागू करें' : 'Apply Platform Settings'}
+                    {language === 'hi' ? 'सेव करें' : 'Save Settings'}
                   </Button>
                 </div>
               </div>
@@ -245,35 +248,35 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ isDark, lang
                   paddingBottom: 4,
                 }}
               >
-                {[
+                {([
                   { key: 'ECONOMICS', label: language === 'hi' ? 'राजस्व व कमीशन अर्थशास्त्र' : 'Marketplace Economics', icon: DollarSign },
                   { key: 'DISPATCH', label: language === 'hi' ? 'स्वचालित प्रेषण इंजन' : 'Auto-Dispatch Engine', icon: MapPin },
                   { key: 'PAYMENTS', label: language === 'hi' ? 'गेटवे व एस्क्रो नियम' : 'Payment Gateways & Escrow', icon: CreditCard },
                   { key: 'SECURITY', label: language === 'hi' ? 'सुरक्षा व टेलीफोनी नियम' : 'Safety & Telephony', icon: ShieldCheck },
                   { key: 'MAINTENANCE', label: language === 'hi' ? 'सिस्टम व डाउनटाइम नियंत्रण' : 'Infrastructure & Cluster', icon: Server },
-                ].map((tab) => {
+                ] as const).map((tab) => {
                   const Icon = tab.icon;
                   const isSelected = adminSettingsTab === tab.key;
                   return (
                     <button
                       key={tab.key}
                       type="button"
-                      onClick={() => setAdminSettingsTab(tab.key as any)}
+                      onClick={() => setAdminSettingsTab(tab.key)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: 8,
-                        padding: '9px 16px',
-                        borderRadius: 12,
+                        padding: '8px 14px',
+                        borderRadius: 8,
                         border: isSelected
-                          ? '1.5px solid #E11D48'
-                          : (isDark ? '1px solid #1E293B' : '1px solid #EEF2F6'),
+                          ? '1px solid #E91E63'
+                          : (isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1'),
                         backgroundColor: isSelected
-                          ? (isDark ? 'rgba(225, 29, 72, 0.16)' : '#FFF1F4')
-                          : (isDark ? '#162032' : '#FFFFFF'),
-                        color: isSelected ? (isDark ? '#FDA4AF' : '#E11D48') : (isDark ? '#94A3B8' : '#64748B'),
+                          ? (isDark ? 'rgba(233, 30, 99, 0.12)' : '#FFF1F5')
+                          : (isDark ? '#111827' : '#FFFFFF'),
+                        color: isSelected ? (isDark ? '#F48FB1' : '#E91E63') : (isDark ? '#94A3B8' : '#5F6878'),
                         fontSize: '0.8125rem',
-                        fontWeight: isSelected ? 800 : 600,
+                        fontWeight: isSelected ? 700 : 500,
                         cursor: 'pointer',
                         whiteSpace: 'nowrap',
                         transition: 'all 0.15s ease',

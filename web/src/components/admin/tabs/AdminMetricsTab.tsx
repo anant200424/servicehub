@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download } from 'lucide-react';
+import { useThemeLanguage } from '../../../context/ThemeLanguageContext.js';
 import { DashboardFullPageSkeleton } from '../../common/CardSkeletons.js';
 import { AdminKpiCards } from '../metrics/AdminKpiCards.js';
 import { AdminVelocityConsole } from '../metrics/AdminVelocityConsole.js';
@@ -38,7 +39,7 @@ export interface AdminMetricsTabProps {
 }
 
 export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
-  isDark = false,
+  isDark: propIsDark,
   language = 'en',
   user,
   stats,
@@ -63,8 +64,11 @@ export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
   onOpenBookingDetail,
   onOpenExportModal,
 }) => {
+  const { theme } = useThemeLanguage();
+  const isDark = propIsDark !== undefined ? propIsDark : theme === 'dark';
+
   const [internalTimeframe, setInternalTimeframe] = useState<'TODAY' | '1_WEEK' | '1_MONTH' | '1_YEAR' | 'ALL'>('1_MONTH');
-  const [internalChartMode, setInternalChartMode] = useState<'STATISTICS' | 'REVENUE' | 'COMMISSION' | 'VOLUME'>('REVENUE');
+  const [internalChartMode, setInternalChartMode] = useState<'STATISTICS' | 'REVENUE' | 'COMMISSION' | 'VOLUME'>('STATISTICS');
   const [internalKpiHover, setInternalKpiHover] = useState<number | null>(null);
   const [internalStatHover, setInternalStatHover] = useState<number | null>(null);
   const [internalSelectedMonth, setInternalSelectedMonth] = useState<number>(new Date().getMonth());
@@ -140,37 +144,39 @@ export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      {/* Top Controls Bar */}
+      {/* Consistent Enterprise Page Header with Integrated Timeframe & Export */}
       <div
-        className="sh-admin-timeframe-bar"
+        className="sh-admin-page-header"
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: 12,
-          backgroundColor: isDark ? 'rgba(15, 23, 42, 0.65)' : '#FFFFFF',
-          border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #EEF2F6',
-          borderRadius: 14,
-          padding: '10px 16px',
-          boxShadow: isDark ? '0 4px 20px rgba(0,0,0,0.3)' : '0 2px 10px rgba(0,0,0,0.03)',
+          gap: 16,
+          marginBottom: 0,
         }}
       >
-        <div className="sh-admin-timeframe-container" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
-          <span className="sh-admin-timeframe-label" style={{ fontSize: '0.8125rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B', whiteSpace: 'nowrap' }}>
-            {language === 'hi' ? 'समय सीमा:' : 'Analysis Window:'}
-          </span>
+        <div>
+          <h1 className="sh-admin-page-title">
+            {language === 'hi' ? 'डैशबोर्ड अवलोकन' : 'Overview'}
+          </h1>
+          <p className="sh-admin-page-subtitle">
+            {language === 'hi' ? 'प्लेटफ़ॉर्म प्रदर्शन, राजस्व वृद्धि और हालिया बुकिंग गतिविधि।' : 'Platform performance, booking trends, and revenue overview.'}
+          </p>
+        </div>
+
+        {/* Right Action Cluster: Timeframe Selector & Export */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <div
             className="sh-admin-timeframe-pills"
             style={{
               display: 'flex',
-              backgroundColor: isDark ? 'rgba(0, 0, 0, 0.25)' : '#F1F5F9',
+              backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
               borderRadius: 8,
+              border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',
               padding: 3,
               gap: 2,
-              overflowX: 'auto',
-              maxWidth: '100%',
-              WebkitOverflowScrolling: 'touch',
+              boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
             }}
           >
             {(['TODAY', '1_WEEK', '1_MONTH', '1_YEAR', 'ALL'] as const).map((tf) => (
@@ -184,10 +190,9 @@ export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
                   border: 'none',
                   fontSize: '0.75rem',
                   fontWeight: adminTimeframe === tf ? 700 : 500,
-                  backgroundColor: adminTimeframe === tf ? (isDark ? '#E11D48' : '#FFFFFF') : 'transparent',
-                  color: adminTimeframe === tf ? (isDark ? '#FFFFFF' : '#E11D48') : (isDark ? '#94A3B8' : '#64748B'),
+                  backgroundColor: adminTimeframe === tf ? (isDark ? '#E91E63' : '#172033') : 'transparent',
+                  color: adminTimeframe === tf ? '#FFFFFF' : (isDark ? '#94A3B8' : '#5F6878'),
                   cursor: 'pointer',
-                  boxShadow: adminTimeframe === tf ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                   transition: 'all 0.15s ease',
                   flexShrink: 0,
                   whiteSpace: 'nowrap',
@@ -201,46 +206,48 @@ export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
               </button>
             ))}
           </div>
-        </div>
 
-        {onOpenExportModal && (
-          <button
-            type="button"
-            onClick={() =>
-              onOpenExportModal(
-                'Platform Overview Metrics Dossier',
-                'servicehub_kpi_metrics',
-                [
-                  { Metric: 'Gross Revenue', Value: `₹${curRev.toLocaleString('en-IN')}`, Window: curLabel },
-                  { Metric: 'Bookings Dispatched', Value: curBookings, Window: curLabel },
-                  { Metric: 'Active Providers', Value: curProviders, Window: curLabel },
-                  { Metric: 'Total Registered Clients', Value: curUsers, Window: curLabel },
-                ],
-                [
-                  { header: 'Key Metric', key: 'Metric' },
-                  { header: 'Recorded Value', key: 'Value' },
-                  { header: 'Analysis Window', key: 'Window' },
-                ]
-              )
-            }
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '7px 14px',
-              borderRadius: 8,
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid #E2E8F0',
-              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#F8FAFC',
-              color: isDark ? '#F1F5F9' : '#1E293B',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <Download size={14} />
-            <span>{language === 'hi' ? 'मीट्रिक्स एक्सपोर्ट' : 'Export Metrics Dossier'}</span>
-          </button>
-        )}
+          {onOpenExportModal && (
+            <button
+              type="button"
+              onClick={() =>
+                onOpenExportModal(
+                  'Platform Overview Report',
+                  'servicehub_kpi_metrics',
+                  [
+                    { Metric: 'Gross Revenue', Value: `₹${curRev.toLocaleString('en-IN')}`, Window: curLabel },
+                    { Metric: 'Bookings Dispatched', Value: curBookings, Window: curLabel },
+                    { Metric: 'Active Providers', Value: curProviders, Window: curLabel },
+                    { Metric: 'Total Registered Clients', Value: curUsers, Window: curLabel },
+                  ],
+                  [
+                    { header: 'Key Metric', key: 'Metric' },
+                    { header: 'Recorded Value', key: 'Value' },
+                    { header: 'Analysis Window', key: 'Window' },
+                  ]
+                )
+              }
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 12px',
+                borderRadius: 8,
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid #E9ECF1',
+                backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+                color: isDark ? '#F1F5F9' : '#172033',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <Download size={14} />
+              <span>{language === 'hi' ? 'रिपोर्ट निर्यात करें' : 'Export Report'}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Interactive 4-KPI Overview Cards */}
@@ -281,6 +288,7 @@ export const AdminMetricsTab: React.FC<AdminMetricsTabProps> = ({
         bookingsList={bookingsList}
         setActiveTab={handleNavigate}
         onOpenBookingDetail={onOpenBookingDetail || (() => {})}
+        onOpenExportModal={handleExport}
       />
     </div>
   );

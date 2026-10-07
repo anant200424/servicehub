@@ -138,7 +138,7 @@ export const CatalogSearchFilterBar: React.FC<CatalogSearchFilterBarProps> = ({
             <ArrowUpDown size={15} color={isDark ? '#94A3B8' : '#64748B'} />
             <select
               value={filters.sortBy}
-              onChange={(e) => setFilters((prev) => ({ ...prev, sortBy: e.target.value as any }))}
+              onChange={(e) => setFilters((prev) => ({ ...prev, sortBy: e.target.value }))}
               className="sh-select"
               style={{
                 width: 'auto',

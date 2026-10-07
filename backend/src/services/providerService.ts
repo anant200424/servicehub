@@ -2,7 +2,8 @@ import { ProviderModel } from '../models/Provider.js';
 import { AvailabilityModel } from '../models/Availability.js';
 import { BookingModel } from '../models/Booking.js';
 import { ReviewModel } from '../models/Review.js';
-import { KycDocumentModel } from '../models/KycDocument.js';
+import { KycDocumentModel, KycDocumentType } from '../models/KycDocument.js';
+import { IUser } from '../models/User.js';
 import { providerEligibilityService } from './providerEligibilityService.js';
 import { realtimeService } from './realtimeService.js';
 import { BOOKING_STATUS, PROVIDER_STATUS } from '../constants/status.js';
@@ -204,17 +205,19 @@ export class ProviderService {
   public static async getNearbyProviders(params: {
     lat: number;
     lng: number;
+    latitude?: number;
+    longitude?: number;
     serviceId?: string;
     radiusKm?: number;
     limit?: number;
   }) {
-    const lat = Number(params.lat ?? (params as any).latitude);
-    const lng = Number(params.lng ?? (params as any).longitude);
+    const lat = Number(params.lat ?? params.latitude);
+    const lng = Number(params.lng ?? params.longitude);
     const radiusKm = Math.min(Math.max(Number(params.radiusKm) || 20, 1), 100);
     const limit = Math.min(Number(params.limit) || 15, 50);
 
     if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-      const err: any = new Error('Valid geographic coordinates (latitude [-90,90] and longitude [-180,180]) are required.');
+      const err = new Error('Valid geographic coordinates (latitude [-90,90] and longitude [-180,180]) are required.') as Error & { statusCode?: number; code?: string };
       err.statusCode = 400;
       err.code = ERROR_CODES.VALIDATION_ERROR;
       throw err;
@@ -275,12 +278,13 @@ export class ProviderService {
         const coords = p.location?.coordinates || [77.5946, 12.9716];
         const distanceKm = evaluation.distanceKm ?? providerEligibilityService.calculateDistanceKm(customerLocation, coords);
 
+        const userDoc = p.userId && typeof p.userId === 'object' && 'firstName' in p.userId ? (p.userId as unknown as IUser) : null;
         // Sanitize provider response: NEVER expose Aadhaar, PAN, internal address, or private documents!
         eligibleProviders.push({
           id: p._id.toString(),
           businessName: p.businessName,
-          specialistName: p.userId ? `${(p.userId as any).firstName || ''} ${(p.userId as any).lastName || ''}`.trim() : p.businessName,
-          avatarUrl: (p.userId as any)?.avatarUrl,
+          specialistName: userDoc ? `${userDoc.firstName || ''} ${userDoc.lastName || ''}`.trim() : p.businessName,
+          avatarUrl: userDoc?.avatarUrl,
           bio: p.bio,
           rating: p.rating,
           reviewCount: p.reviewCount,
@@ -455,9 +459,9 @@ export class ProviderService {
 
     const documents = await KycDocumentModel.find({ providerId: provider._id }).sort({ createdAt: -1 });
 
-    const requiredTypes = ['AADHAAR', 'PAN', 'TRADE_CERTIFICATE'];
+    const requiredTypes: KycDocumentType[] = ['AADHAAR', 'PAN', 'TRADE_CERTIFICATE'];
     const uploadedTypes = new Set(documents.map((d) => d.documentType));
-    const missingDocuments = requiredTypes.filter((t) => !uploadedTypes.has(t as any));
+    const missingDocuments = requiredTypes.filter((t) => !uploadedTypes.has(t));
 
     return {
       providerId: provider._id.toString(),

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Plus,
   Clock,
@@ -6,9 +6,13 @@ import {
   Star,
   CreditCard,
   ShieldCheck,
+  RotateCcw,
 } from 'lucide-react';
 import { ActiveBookingTrackerCard } from '../ActiveBookingTrackerCard.js';
 import { InvoiceDownloadMenu } from '../../common/InvoiceDownloadMenu.js';
+import { DataTable, ColumnDef } from '../../common/DataTable.js';
+import { RequestRefundModal } from '../modals/RequestRefundModal.js';
+import { getServiceImageUrl } from '../../../data/customerServicesData.js';
 
 interface CustomerBookingsTabProps {
   language: 'en' | 'hi';
@@ -51,6 +55,9 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
   isLoadingTransactions,
   showToast,
 }) => {
+  const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
+  const [selectedBookingForRefund, setSelectedBookingForRefund] = useState<any>(null);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -68,7 +75,7 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
             padding: '10px 18px',
             borderRadius: 12,
             border: 'none',
-            backgroundColor: '#E11D48',
+            backgroundColor: '#E91E63',
             color: '#FFFFFF',
             fontWeight: 700,
             fontSize: '0.84rem',
@@ -76,6 +83,8 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
             display: 'flex',
             alignItems: 'center',
             gap: 6,
+            boxShadow: '0 2px 8px rgba(233, 30, 99, 0.22)',
+            transition: 'opacity 0.15s ease',
           }}
         >
           <Plus size={16} />
@@ -87,9 +96,9 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
       {activeBooking && (
         <div style={{ marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#E11D48', display: 'inline-block', boxShadow: '0 0 8px #E11D48' }} />
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: 0 }}>
-              {language === 'hi' ? 'सक्रिय अपॉइंटमेंट ट्रैकिंग' : 'Live Active Appointment Tracking'}
+            <Clock size={16} color="#E91E63" />
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', margin: 0 }}>
+              {language === 'hi' ? 'सक्रिय अपॉइंटमेंट ट्रैकिंग' : 'Active Appointment Tracking'}
             </h3>
           </div>
           <ActiveBookingTrackerCard
@@ -116,14 +125,15 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
             key={st}
             onClick={() => setBookingStatusFilter(st)}
             style={{
-              padding: '8px 16px',
-              borderRadius: 10,
+              padding: '7px 15px',
+              borderRadius: 8,
               border: 'none',
-              backgroundColor: bookingStatusFilter === st ? (isDark ? '#334155' : '#1E293B') : subtleBg,
+              backgroundColor: bookingStatusFilter === st ? (isDark ? '#E91E63' : '#172033') : (isDark ? '#162032' : '#F1F5F9'),
               color: bookingStatusFilter === st ? '#FFFFFF' : textSecondary,
               fontSize: '0.8125rem',
               fontWeight: bookingStatusFilter === st ? 700 : 500,
               cursor: 'pointer',
+              transition: 'all 0.15s ease',
             }}
           >
             {st.replace('_', ' ')}
@@ -135,157 +145,213 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {bookings
           .filter((b) => bookingStatusFilter === 'ALL' || b.status === bookingStatusFilter)
-          .map((booking) => (
-            <div
-              key={booking.id}
-              style={{
-                backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
-                borderRadius: 18,
-                border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-                padding: '20px 24px',
-                boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.3)' : '0 2px 6px rgba(0,0,0,0.02)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 16,
-              }}
-            >
-              {/* Top Bar of Booking Card */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9', paddingBottom: 12 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <InvoiceDownloadMenu
-                    variant="transaction-id"
-                    isDark={isDark}
-                    invoiceData={{
-                      invoiceId: `INV-${String(booking.id).slice(-8).toUpperCase()}`,
-                      orderId: booking.id,
-                      transactionId: booking.id,
-                      date: new Date(booking.createdAt).toLocaleDateString(),
-                      customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
-                      customerEmail: user?.email,
-                      customerPhone: user?.phone,
-                      serviceName: booking.serviceName,
-                      providerName: booking.providerName,
-                      amount: booking.totalAmount || booking.price || 742,
-                      status: booking.status === 'COMPLETED' ? 'PAID' : booking.paymentStatus || 'PAID',
-                      paymentMethod: booking.paymentMethod || 'Razorpay / UPI',
-                      address: booking.address,
-                    }}
-                  />
-                  <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>•</span>
-                  <span style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#64748B' }}>
-                    Booked on {new Date(booking.createdAt).toLocaleDateString()}
-                  </span>
+          .map((booking) => {
+            const displayAmount = booking.amount ?? booking.price ?? booking.totalAmount ?? 699;
+            const bookingImage = booking.image || getServiceImageUrl(booking);
+            let bookingDateStr = 'Recent Appointment';
+            if (booking.createdAt && !isNaN(new Date(booking.createdAt).getTime())) {
+              bookingDateStr = new Date(booking.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            } else if (booking.date) {
+              const d = new Date(booking.date);
+              bookingDateStr = !isNaN(d.getTime()) ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : booking.date;
+            }
+
+            return (
+              <div
+                key={booking.id}
+                style={{
+                  backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+                  borderRadius: 14,
+                  border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
+                  padding: '18px 22px',
+                  boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.3)' : '0 2px 6px rgba(0,0,0,0.03)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 14,
+                }}
+              >
+                {/* Top Bar of Booking Card */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9', paddingBottom: 12 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <InvoiceDownloadMenu
+                      variant="transaction-id"
+                      isDark={isDark}
+                      invoiceData={{
+                        invoiceId: `INV-${String(booking.id).slice(-8).toUpperCase()}`,
+                        orderId: booking.id,
+                        transactionId: booking.id,
+                        date: bookingDateStr,
+                        customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
+                        customerEmail: user?.email,
+                        customerPhone: user?.phone,
+                        serviceName: booking.serviceName,
+                        providerName: booking.providerName,
+                        amount: displayAmount,
+                        status: booking.status === 'COMPLETED' ? 'PAID' : booking.paymentStatus || 'PAID',
+                        paymentMethod: booking.paymentMethod || 'Razorpay / UPI',
+                        address: booking.address,
+                      }}
+                    />
+                    <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>•</span>
+                    <span style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#5F6878' }}>
+                      Booked on {bookingDateStr}
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {booking.otp && ['ASSIGNED', 'IN_PROGRESS', 'ON_THE_WAY', 'CONFIRMED'].includes(booking.status) && (
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          padding: '3px 8px',
+                          borderRadius: 6,
+                          backgroundColor: isDark ? 'rgba(233, 30, 99, 0.15)' : '#FFF0F5',
+                          color: '#E91E63',
+                          border: isDark ? '1px solid rgba(233, 30, 99, 0.3)' : '1px solid #FCE4EC',
+                          letterSpacing: '0.04em',
+                        }}
+                      >
+                        OTP: {booking.otp}
+                      </span>
+                    )}
+
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        padding: '4px 10px',
+                        borderRadius: 6,
+                        backgroundColor:
+                          booking.status === 'COMPLETED'
+                            ? (isDark ? 'rgba(22, 163, 74, 0.15)' : '#DCFCE7')
+                            : ['IN_PROGRESS', 'ON_THE_WAY'].includes(booking.status)
+                            ? (isDark ? 'rgba(37, 99, 235, 0.15)' : '#EFF6FF')
+                            : booking.status === 'CANCELLED'
+                            ? (isDark ? 'rgba(220, 38, 38, 0.15)' : '#FEE2E2')
+                            : (isDark ? 'rgba(217, 119, 6, 0.15)' : '#FEF3C7'),
+                        color:
+                          booking.status === 'COMPLETED'
+                            ? '#16A34A'
+                            : ['IN_PROGRESS', 'ON_THE_WAY'].includes(booking.status)
+                            ? '#2563EB'
+                            : booking.status === 'CANCELLED'
+                            ? '#DC2626'
+                            : '#D97706',
+                      }}
+                    >
+                      {booking.status}
+                    </span>
+
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        padding: '4px 10px',
+                        borderRadius: 6,
+                        backgroundColor: booking.paymentStatus === 'PAID'
+                          ? (isDark ? 'rgba(22, 163, 74, 0.15)' : '#DCFCE7')
+                          : (isDark ? 'rgba(220, 38, 38, 0.15)' : '#FEE2E2'),
+                        color: booking.paymentStatus === 'PAID' ? '#16A34A' : '#DC2626',
+                      }}
+                    >
+                      {booking.paymentStatus === 'PAID' ? 'PAID' : 'PAYMENT PENDING'}
+                    </span>
+                  </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: 20,
-                      backgroundColor:
-                        booking.status === 'COMPLETED'
-                          ? (isDark ? 'rgba(16, 185, 129, 0.2)' : '#DCFCE7')
-                          : booking.status === 'IN_PROGRESS'
-                          ? (isDark ? 'rgba(245, 158, 11, 0.2)' : '#FEF3C7')
-                          : (isDark ? 'rgba(37, 99, 235, 0.2)' : '#EFF6FF'),
-                      color:
-                        booking.status === 'COMPLETED'
-                          ? '#10B981'
-                          : booking.status === 'IN_PROGRESS'
-                          ? '#F59E0B'
-                          : '#3B82F6',
-                    }}
-                  >
-                    {booking.status}
-                  </span>
-
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: 20,
-                      backgroundColor: booking.paymentStatus === 'PAID'
-                        ? (isDark ? 'rgba(16, 185, 129, 0.2)' : '#DCFCE7')
-                        : (isDark ? 'rgba(239, 68, 68, 0.2)' : '#FEE2E2'),
-                      color: booking.paymentStatus === 'PAID' ? '#10B981' : '#EF4444',
-                    }}
-                  >
-                    {booking.paymentStatus === 'PAID' ? 'PAID' : 'PAYMENT PENDING'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Middle Details Grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: 20, alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <img
-                    src={booking.image}
-                    alt=""
-                    style={{ width: 64, height: 64, borderRadius: 14, objectFit: 'cover' }}
-                  />
-                  <div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: '0 0 4px 0' }}>
-                      {booking.serviceName}
-                    </h4>
-                    <div style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#64748B', display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <Clock size={13} />
-                      <span>{booking.date} • {booking.timeSlot}</span>
+                {/* Middle Details Grid - Balanced 3-Column Layout */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 1.8fr) minmax(200px, 1.2fr) minmax(160px, 1fr)', gap: 16, alignItems: 'center' }}>
+                  {/* Col 1: Service info */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                    <img
+                      src={bookingImage}
+                      alt={booking.serviceName}
+                      style={{ width: 68, height: 68, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }}
+                    />
+                    <div style={{ minWidth: 0 }}>
+                      <h4 style={{ fontSize: '0.94rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033', margin: '0 0 4px 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {booking.serviceName}
+                      </h4>
+                      <div style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#5F6878', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
+                        <Clock size={13} style={{ flexShrink: 0 }} />
+                        <span>{booking.date} • {booking.timeSlot}</span>
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: isDark ? '#64748B' : '#8A93A3', display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <MapPin size={12} style={{ flexShrink: 0 }} />
+                        <span style={{ maxWidth: 320, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {booking.address}
+                        </span>
+                      </div>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: isDark ? '#64748B' : '#94A3B8', marginTop: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <MapPin size={12} />
-                      <span style={{ maxWidth: 260, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {booking.address}
+                  </div>
+
+                  {/* Col 2: Specialist */}
+                  <div style={{ borderLeft: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0', paddingLeft: 18 }}>
+                    <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: isDark ? '#64748B' : '#8A93A3', fontWeight: 700, letterSpacing: '0.04em' }}>
+                      Assigned Specialist
+                    </div>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033', marginTop: 2 }}>
+                      {booking.providerName}
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: isDark ? '#94A3B8' : '#5F6878', display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 3, color: '#D97706', fontWeight: 700 }}>
+                        <Star size={12} fill="#D97706" /> {booking.providerRating || 4.9}
+                      </span>
+                      <span>•</span>
+                      <span style={{ color: '#E91E63', cursor: 'pointer', fontWeight: 600 }} onClick={() => setActiveNav('messages')}>
+                        Chat Specialist
                       </span>
                     </div>
                   </div>
-                </div>
 
-                <div style={{ borderLeft: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6', paddingLeft: 18 }}>
-                  <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: isDark ? '#64748B' : '#94A3B8', fontWeight: 700 }}>
-                    Assigned Specialist
-                  </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#1E293B', marginTop: 2 }}>
-                    {booking.providerName}
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#64748B', display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 3, color: '#D97706', fontWeight: 700 }}>
-                      <Star size={12} fill="#D97706" /> {booking.providerRating}
-                    </span>
-                    <span>•</span>
-                    <span style={{ color: '#E11D48', cursor: 'pointer', fontWeight: 600 }} onClick={() => setActiveNav('messages')}>
-                      Chat Specialist
-                    </span>
+                  {/* Col 3: Price */}
+                  <div style={{ borderLeft: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0', paddingLeft: 18, textAlign: 'right' }}>
+                    <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: isDark ? '#64748B' : '#8A93A3', fontWeight: 700, letterSpacing: '0.04em' }}>
+                      Total Amount
+                    </div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#E91E63', margin: '2px 0 2px 0' }}>
+                      ₹{displayAmount.toLocaleString('en-IN')}
+                    </div>
+                    <div style={{ fontSize: '0.7rem', color: isDark ? '#64748B' : '#94A3B8' }}>
+                      {booking.paymentMethod || 'Razorpay / UPI'}
+                    </div>
                   </div>
                 </div>
 
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: isDark ? '#64748B' : '#94A3B8', fontWeight: 700 }}>
-                    Total Price
-                  </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: '2px 0 10px 0' }}>
-                    ₹{booking.price}
+                {/* Bottom Action Bar Row */}
+                <div
+                  style={{
+                    borderTop: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9',
+                    paddingTop: 12,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: isDark ? '#94A3B8' : '#5F6878' }}>
+                    <ShieldCheck size={14} color="#10B981" />
+                    <span>ServiceHub 30-Day Workmanship Warranty Included</span>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     {booking.paymentStatus !== 'PAID' ? (
                       <button
                         onClick={() => handleOpenPayment(booking)}
                         style={{
-                          padding: '8px 16px',
-                          borderRadius: 10,
+                          padding: '7px 14px',
+                          borderRadius: 8,
                           border: 'none',
-                          backgroundColor: '#E11D48',
+                          backgroundColor: '#E91E63',
                           color: '#FFFFFF',
-                          fontWeight: 800,
-                          fontSize: '0.8125rem',
+                          fontWeight: 700,
+                          fontSize: '0.8rem',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
                           gap: 6,
-                          boxShadow: '0 4px 10px rgba(225,29,72,0.25)',
                         }}
                       >
                         <CreditCard size={14} />
@@ -299,18 +365,44 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
                           invoiceId: `INV-${String(booking.id).slice(-8).toUpperCase()}`,
                           orderId: booking.id,
                           transactionId: booking.id,
-                          date: new Date(booking.createdAt).toLocaleDateString(),
+                          date: bookingDateStr,
                           customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
                           customerEmail: user?.email,
                           customerPhone: user?.phone,
                           serviceName: booking.serviceName,
                           providerName: booking.providerName,
-                          amount: booking.totalAmount || booking.price || 742,
+                          amount: displayAmount,
                           status: booking.status === 'COMPLETED' ? 'PAID' : booking.paymentStatus || 'PAID',
                           paymentMethod: booking.paymentMethod || 'Razorpay / UPI',
                           address: booking.address,
                         }}
                       />
+                    )}
+
+                    {booking.paymentStatus === 'PAID' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBookingForRefund(booking);
+                          setIsRefundModalOpen(true);
+                        }}
+                        style={{
+                          padding: '7px 12px',
+                          borderRadius: 8,
+                          border: isDark ? '1px solid #334155' : '1px solid #E8EBF0',
+                          backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+                          color: '#E91E63',
+                          fontWeight: 700,
+                          fontSize: '0.8rem',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 4,
+                        }}
+                      >
+                        <RotateCcw size={13} />
+                        <span>Request Refund</span>
+                      </button>
                     )}
 
                     <button
@@ -319,13 +411,13 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
                         showToast('Opening service catalog for re-booking', 'info');
                       }}
                       style={{
-                        padding: '8px 14px',
-                        borderRadius: 10,
-                        border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
+                        padding: '7px 14px',
+                        borderRadius: 8,
+                        border: isDark ? '1px solid #334155' : '1px solid #E8EBF0',
                         backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
-                        color: isDark ? '#F8FAFC' : '#1E293B',
+                        color: isDark ? '#F8FAFC' : '#172033',
                         fontWeight: 700,
-                        fontSize: '0.8125rem',
+                        fontSize: '0.8rem',
                         cursor: 'pointer',
                       }}
                     >
@@ -334,36 +426,15 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
                   </div>
                 </div>
               </div>
-
-              {['ASSIGNED', 'IN_PROGRESS', 'ON_THE_WAY'].includes(booking.status) && (
-                <div
-                  style={{
-                    backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
-                    borderRadius: 12,
-                    padding: '10px 16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8125rem', color: isDark ? '#CBD5E1' : '#475569' }}>
-                    <ShieldCheck size={16} color="#16A34A" />
-                    <span>Share this Doorstep Security OTP with specialist only when service is completed to your satisfaction:</span>
-                  </div>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', letterSpacing: '0.15em', fontFamily: 'monospace' }}>
-                    {booking.otp}
-                  </span>
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
       </div>
 
       {/* Verified Payment Transactions & Invoices History */}
       <div
         style={{
           backgroundColor: cardBg,
-          borderRadius: 20,
+          borderRadius: 14,
           border: `1px solid ${borderColor}`,
           padding: '24px',
           boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
@@ -373,7 +444,7 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: textPrimary, margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CreditCard size={18} color="#E11D48" />
+              <CreditCard size={18} color="#E91E63" />
               <span>{language === 'hi' ? 'भुगतान रसीदें एवं सुरक्षित लेनदेन' : 'Payment Transactions & Invoices'}</span>
             </h3>
             <p style={{ fontSize: '0.8125rem', color: textSecondary, margin: 0 }}>
@@ -397,92 +468,116 @@ export const CustomerBookingsTab: React.FC<CustomerBookingsTabProps> = ({
           </button>
         </div>
 
-        {transactions.length === 0 ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#94A3B8', fontSize: '0.84rem' }}>
-            No recorded transactions yet. Once you complete a payment, it appears here in real-time.
-          </div>
-        ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
-              <thead>
-                <tr style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6', color: isDark ? '#94A3B8' : '#64748B' }}>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Transaction ID</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Service</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Specialist</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Amount</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Gateway</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Status</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Receipt</th>
-                </tr>
-              </thead>
-              <tbody>
-                {transactions.map((t, idx) => (
-                  <tr key={t.id || idx} style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F8FAFC' }}>
-                    <td style={{ padding: '12px' }}>
-                      <InvoiceDownloadMenu
-                        variant="transaction-id"
-                        isDark={isDark}
-                        invoiceData={{
-                          invoiceId: `RCP-${String(t.transactionId).slice(-8).toUpperCase()}`,
-                          orderId: t.orderId,
-                          transactionId: t.transactionId,
-                          date: new Date(t.createdAt).toLocaleDateString(),
-                          customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
-                          customerEmail: user?.email,
-                          serviceName: t.serviceName,
-                          providerName: t.providerName,
-                          amount: t.amount,
-                          status: t.status || 'PAID',
-                          paymentMethod: t.gateway || 'RAZORPAY',
-                        }}
-                      />
-                    </td>
-                    <td style={{ padding: '12px', fontWeight: 600, color: isDark ? '#F8FAFC' : '#1E293B' }}>
-                      {t.serviceName}
-                    </td>
-                    <td style={{ padding: '12px', color: isDark ? '#94A3B8' : '#64748B' }}>
-                      {t.providerName}
-                    </td>
-                    <td style={{ padding: '12px', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B' }}>
-                      ₹{t.amount}
-                    </td>
-                    <td style={{ padding: '12px' }}>
-                      <span style={{ padding: '3px 8px', borderRadius: 6, backgroundColor: isDark ? 'rgba(37,99,235,0.2)' : '#EFF6FF', color: isDark ? '#60A5FA' : '#2563EB', fontWeight: 700, fontSize: '0.72rem' }}>
-                        {t.gateway || 'RAZORPAY'}
-                      </span>
-                    </td>
-                    <td style={{ padding: '12px' }}>
-                      <span style={{ padding: '3px 8px', borderRadius: 6, backgroundColor: isDark ? 'rgba(16,185,129,0.2)' : '#DCFCE7', color: isDark ? '#34D399' : '#16A34A', fontWeight: 700, fontSize: '0.72rem' }}>
-                        {t.status || 'PAID'}
-                      </span>
-                    </td>
-                    <td style={{ padding: '12px', textAlign: 'right' }}>
-                      <InvoiceDownloadMenu
-                        buttonLabel="Receipt"
-                        isDark={isDark}
-                        align="right"
-                        invoiceData={{
-                          invoiceId: `RCP-${String(t.transactionId).slice(-8).toUpperCase()}`,
-                          orderId: t.orderId,
-                          transactionId: t.transactionId,
-                          date: new Date(t.createdAt).toLocaleDateString(),
-                          customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
-                          customerEmail: user?.email,
-                          serviceName: t.serviceName,
-                          providerName: t.providerName,
-                          amount: t.amount,
-                          status: t.status || 'PAID',
-                          paymentMethod: t.gateway || 'RAZORPAY',
-                        }}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <DataTable<any>
+          columns={[
+            {
+              header: 'Transaction ID',
+              render: (t: any) => (
+                <InvoiceDownloadMenu
+                  variant="transaction-id"
+                  isDark={isDark}
+                  invoiceData={{
+                    invoiceId: `RCP-${String(t.transactionId).slice(-8).toUpperCase()}`,
+                    orderId: t.orderId,
+                    transactionId: t.transactionId,
+                    date: new Date(t.createdAt).toLocaleDateString(),
+                    customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
+                    customerEmail: user?.email,
+                    serviceName: t.serviceName,
+                    providerName: t.providerName,
+                    amount: t.amount,
+                    status: t.status || 'PAID',
+                    paymentMethod: t.gateway || 'RAZORPAY',
+                  }}
+                />
+              ),
+            },
+            {
+              header: 'Service',
+              render: (t: any) => (
+                <span style={{ fontWeight: 600, color: isDark ? '#F8FAFC' : '#1E293B' }}>
+                  {t.serviceName}
+                </span>
+              ),
+            },
+            {
+              header: 'Specialist',
+              render: (t: any) => (
+                <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>
+                  {t.providerName}
+                </span>
+              ),
+            },
+            {
+              header: 'Amount',
+              render: (t: any) => (
+                <span style={{ fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B' }}>
+                  ₹{t.amount}
+                </span>
+              ),
+            },
+            {
+              header: 'Gateway',
+              render: (t: any) => (
+                <span style={{ padding: '3px 8px', borderRadius: 6, backgroundColor: isDark ? 'rgba(37,99,235,0.2)' : '#EFF6FF', color: isDark ? '#60A5FA' : '#2563EB', fontWeight: 700, fontSize: '0.72rem' }}>
+                  {t.gateway || 'RAZORPAY'}
+                </span>
+              ),
+            },
+            {
+              header: 'Status',
+              render: (t: any) => (
+                <span style={{ padding: '3px 8px', borderRadius: 6, backgroundColor: isDark ? 'rgba(16,185,129,0.2)' : '#DCFCE7', color: isDark ? '#34D399' : '#16A34A', fontWeight: 700, fontSize: '0.72rem' }}>
+                  {t.status || 'PAID'}
+                </span>
+              ),
+            },
+            {
+              header: 'Receipt',
+              align: 'right',
+              render: (t: any) => (
+                <InvoiceDownloadMenu
+                  buttonLabel="Receipt"
+                  isDark={isDark}
+                  align="right"
+                  invoiceData={{
+                    invoiceId: `RCP-${String(t.transactionId).slice(-8).toUpperCase()}`,
+                    orderId: t.orderId,
+                    transactionId: t.transactionId,
+                    date: new Date(t.createdAt).toLocaleDateString(),
+                    customerName: user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson',
+                    customerEmail: user?.email,
+                    serviceName: t.serviceName,
+                    providerName: t.providerName,
+                    amount: t.amount,
+                    status: t.status || 'PAID',
+                    paymentMethod: t.gateway || 'RAZORPAY',
+                  }}
+                />
+              ),
+            },
+          ]}
+          data={transactions}
+          isDark={isDark}
+          rowKey={(t: any, idx: number) => t.id || t.transactionId || String(idx)}
+          emptyMessage="No recorded transactions yet. Once you complete a payment, it appears here in real-time."
+          cellPadding="12px"
+          headerPadding="10px 12px"
+        />
       </div>
+
+      <RequestRefundModal
+        isOpen={isRefundModalOpen}
+        onClose={() => {
+          setIsRefundModalOpen(false);
+          setSelectedBookingForRefund(null);
+        }}
+        booking={selectedBookingForRefund}
+        isDark={isDark}
+        onSuccess={() => {
+          fetchTransactions();
+        }}
+      />
     </div>
   );
 };

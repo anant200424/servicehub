@@ -101,20 +101,21 @@ export interface ChatMessage {
 }
 
 export const HINDI_SUGGESTIONS = [
-  'Service कैसे Book करें?',
-  'मेरी Booking कहां है?',
-  'Payment कैसे करें?',
-  'Booking Cancel कैसे करें?',
-  'Refund कब मिलेगा?',
+  '📦 ट्रैकिंग',
+  '💰 दरें व मूल्य',
+  '❓ कैसे बुक करें?',
+  '🔄 समय बदलें',
+  '💳 रिफंड स्थिति',
+  '🎧 सपोर्ट टीम',
 ];
 
 export const ENGLISH_SUGGESTIONS = [
-  'Book Plumber',
-  'Electrician',
-  'AC Cleaning',
-  'Deep Cleaning',
-  'How to Book a Service?',
-  'Where is My Booking?',
+  '📦 Track Booking',
+  '💰 Rates & Pricing',
+  '❓ How to Book',
+  '🔄 Reschedule',
+  '💳 Refund Status',
+  '🎧 Contact Support',
 ];
 
 export const formatCleanSourceTitle = (name?: string): string => {
@@ -144,22 +145,26 @@ export const getWelcomeMessage = (lang: string): ChatMessage => ({
   sender: 'bot',
   text:
     lang === 'hi'
-      ? 'नमस्ते! मैं ServiceHub Assistant हूं। मैं आपकी Service खोजने, Booking करने और सामान्य सवालों में मदद कर सकता हूं।'
-      : 'Hello! I am **Nova**, your ServiceHub AI assistant. How can I help you with home services, pricing, or bookings today?',
+      ? 'नमस्ते! 👋 मैं **Nova** हूं, आपकी 24/7 सर्विस सहायक।\nआज मैं आपकी क्या मदद कर सकती हूं?'
+      : "Hi there! 👋 I'm **Nova**, your 24/7 ServiceHub assistant.\nHow can I help you today?",
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   actions:
     lang === 'hi'
       ? [
-          { label: 'Plumbing Book करें', route: 'services', params: { category: 'plumbing' } },
-          { label: 'Electrician बुलाएं', route: 'services', params: { category: 'electrician' } },
-          { label: 'AC Repair', route: 'services', params: { category: 'ac-repair' } },
-          { label: 'Deep Cleaning', route: 'services', params: { category: 'cleaning' } },
+          { label: '📦 बुकिंग ट्रैक करें', query: 'Where is my booking?' },
+          { label: '❄️ एसी रिपेयर', query: 'एसी रिपेयर सर्विस चाहिए', route: 'services', params: { category: 'ac-repair' } },
+          { label: '🧹 डीप क्लीनिंग', query: 'क्लीनिंग सर्विस चाहिए', route: 'services', params: { category: 'cleaning' } },
+          { label: '⚡ इलेक्ट्रीशियन', query: 'इलेक्ट्रिशियन सर्विस चाहिए', route: 'services', params: { category: 'electrician' } },
+          { label: '💳 रिफंड स्थिति', query: 'Refund policy and status' },
+          { label: '💰 दरें व मूल्य', query: 'सेवाओं की दरें और कीमतें क्या हैं?' },
         ]
       : [
-          { label: 'Book a Plumber', route: 'services', params: { category: 'plumbing' } },
-          { label: 'Call Electrician', route: 'services', params: { category: 'electrician' } },
-          { label: 'AC Jet Cleaning', route: 'services', params: { category: 'ac-repair' } },
-          { label: 'Deep Cleaning', route: 'services', params: { category: 'cleaning' } },
+          { label: '📦 Track Booking', query: 'Where is my booking?' },
+          { label: '❄️ AC Service', query: 'Need AC service', route: 'services', params: { category: 'ac-repair' } },
+          { label: '🧹 Deep Cleaning', query: 'Need cleaning service', route: 'services', params: { category: 'cleaning' } },
+          { label: '⚡ Electrician', query: 'Need electrician', route: 'services', params: { category: 'electrician' } },
+          { label: '💳 Refund Status', query: 'Refund policy and status' },
+          { label: '💰 Rates & Pricing', query: 'What are your rates and pricing?' },
         ],
 });
 

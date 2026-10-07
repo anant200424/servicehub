@@ -4,10 +4,14 @@ const ACCESS_TOKEN_KEY = 'sh_access_token';
 const REFRESH_TOKEN_KEY = 'sh_refresh_token';
 const USER_KEY = 'sh_user_data';
 
-const getWebStorage = (): any | null => {
+const getWebStorage = (): Storage | null => {
   try {
-    if (typeof globalThis !== 'undefined' && (globalThis as any).localStorage) {
-      return (globalThis as any).localStorage;
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+    const g = globalThis as unknown as { localStorage?: Storage };
+    if (g && g.localStorage) {
+      return g.localStorage;
     }
   } catch {}
   return null;

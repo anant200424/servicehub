@@ -67,10 +67,10 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
             </h2>
             <span
               style={{
-                backgroundColor: '#E11D48',
+                backgroundColor: '#E91E63',
                 color: '#FFFFFF',
                 fontSize: '0.75rem',
-                fontWeight: 800,
+                fontWeight: 700,
                 padding: '2px 10px',
                 borderRadius: 999,
               }}
@@ -92,7 +92,7 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
             onClick={() => setActiveNav('services')}
             style={{
               padding: '8px 16px',
-              borderRadius: 12,
+              borderRadius: 8,
               border: `1px solid ${borderColor}`,
               backgroundColor: subtleBg,
               color: textPrimary,
@@ -110,119 +110,7 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
         </div>
       </div>
 
-      {/* Enterprise Metrics Highlight Bar */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: 14,
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: cardBg,
-            borderRadius: 14,
-            border: `1px solid ${borderColor}`,
-            padding: '14px 18px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-          }}
-        >
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              backgroundColor: 'rgba(225, 29, 72, 0.1)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#E11D48',
-            }}
-          >
-            <Heart size={20} fill="#E11D48" />
-          </div>
-          <div>
-            <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 700, textTransform: 'uppercase', display: 'block' }}>
-              Favorite Items
-            </span>
-            <span style={{ fontSize: '1.15rem', fontWeight: 800, color: textPrimary }}>
-              {savedServices.length} Ready to Book
-            </span>
-          </div>
-        </div>
 
-        <div
-          style={{
-            backgroundColor: cardBg,
-            borderRadius: 14,
-            border: `1px solid ${borderColor}`,
-            padding: '14px 18px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-          }}
-        >
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#10B981',
-            }}
-          >
-            <Zap size={20} />
-          </div>
-          <div>
-            <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 700, textTransform: 'uppercase', display: 'block' }}>
-              Dispatch Priority
-            </span>
-            <span style={{ fontSize: '1.15rem', fontWeight: 800, color: textPrimary }}>
-              Express 30m SLA
-            </span>
-          </div>
-        </div>
-
-        <div
-          style={{
-            backgroundColor: cardBg,
-            borderRadius: 14,
-            border: `1px solid ${borderColor}`,
-            padding: '14px 18px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-          }}
-        >
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#3B82F6',
-            }}
-          >
-            <ShieldCheck size={20} />
-          </div>
-          <div>
-            <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 700, textTransform: 'uppercase', display: 'block' }}>
-              Escrow Protection
-            </span>
-            <span style={{ fontSize: '1.15rem', fontWeight: 800, color: textPrimary }}>
-              100% Guaranteed
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* Main Content Area */}
       {savedServices.length === 0 ? (
@@ -231,7 +119,7 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
             padding: '64px 24px',
             textAlign: 'center',
             backgroundColor: cardBg,
-            borderRadius: 20,
+            borderRadius: 14,
             border: `1px solid ${borderColor}`,
           }}
         >
@@ -261,22 +149,22 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
             type="button"
             onClick={() => setActiveNav('services')}
             style={{
-              padding: '12px 24px',
-              borderRadius: 12,
+              padding: '10px 20px',
+              borderRadius: 8,
               border: 'none',
-              backgroundColor: '#E11D48',
+              backgroundColor: '#E91E63',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.875rem',
               cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(225,29,72,0.25)',
+              boxShadow: '0 2px 8px rgba(233,30,99,0.22)',
             }}
           >
             {language === 'hi' ? 'सभी सेवाएं एक्सप्लोर करें' : 'Explore All Services'}
           </button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 22 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 320px))', gap: 20 }}>
           {savedServices.map((srv) => {
             const srvId = srv.id || srv._id;
             const displayPrice = srv.price ?? srv.basePrice ?? 699;
@@ -291,19 +179,20 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                 key={srvId}
                 style={{
                   backgroundColor: cardBg,
-                  borderRadius: 20,
+                  borderRadius: 14,
                   border: `1px solid ${borderColor}`,
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.04)',
-                  transition: 'all 0.2s ease',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  maxWidth: 320,
                 }}
               >
                 <div>
                   {/* Image & Header */}
-                  <div style={{ position: 'relative', height: 180, backgroundColor: '#0F172A', overflow: 'hidden' }}>
+                  <div style={{ position: 'relative', height: 150, backgroundColor: '#0F172A', overflow: 'hidden' }}>
                     <img
                       src={imageSrc}
                       alt={srv.name}
@@ -319,7 +208,7 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 50%, rgba(0,0,0,0.7) 100%)',
+                        background: 'linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 50%, rgba(0,0,0,0.65) 100%)',
                         pointerEvents: 'none',
                       }}
                     />
@@ -328,15 +217,15 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                     <span
                       style={{
                         position: 'absolute',
-                        top: 12,
-                        left: 12,
+                        top: 10,
+                        left: 10,
                         backgroundColor: 'rgba(15, 23, 42, 0.85)',
                         backdropFilter: 'blur(6px)',
                         color: '#FFFFFF',
-                        fontSize: '0.6875rem',
+                        fontSize: '0.65rem',
                         fontWeight: 700,
-                        padding: '4px 9px',
-                        borderRadius: 8,
+                        padding: '3px 8px',
+                        borderRadius: 6,
                         border: '1px solid rgba(255,255,255,0.15)',
                       }}
                     >
@@ -350,10 +239,10 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                       title="Remove from favorites"
                       style={{
                         position: 'absolute',
-                        top: 12,
-                        right: 12,
-                        width: 36,
-                        height: 36,
+                        top: 10,
+                        right: 10,
+                        width: 32,
+                        height: 32,
                         borderRadius: '50%',
                         backgroundColor: 'rgba(255,255,255,0.95)',
                         border: 'none',
@@ -361,71 +250,70 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                         alignItems: 'center',
                         justifyContent: 'center',
                         cursor: 'pointer',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
                         transition: 'transform 0.15s ease',
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
                       onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
                     >
-                      <Heart size={18} color="#E11D48" fill="#E11D48" />
+                      <Heart size={16} color="#E91E63" fill="#E91E63" />
                     </button>
 
                     {/* Badge */}
                     <div
                       style={{
                         position: 'absolute',
-                        bottom: 10,
-                        left: 12,
+                        bottom: 8,
+                        left: 10,
                         display: 'flex',
                         alignItems: 'center',
                         gap: 4,
                         backgroundColor: 'rgba(15, 23, 42, 0.8)',
-                        padding: '3px 8px',
-                        borderRadius: 6,
-                        fontSize: '0.6875rem',
+                        padding: '2px 7px',
+                        borderRadius: 5,
+                        fontSize: '0.65rem',
                         fontWeight: 700,
                         color: '#34D399',
                       }}
                     >
-                      <Sparkles size={12} />
+                      <Sparkles size={11} />
                       <span>Verified Favorite</span>
                     </div>
                   </div>
 
                   {/* Body Content */}
-                  <div style={{ padding: '16px 18px 0 18px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                      <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                      <span style={{ fontSize: '0.84rem', fontWeight: 800, color: textPrimary }}>
+                  <div style={{ padding: '14px 16px 0 16px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 6 }}>
+                      <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                      <span style={{ fontSize: '0.8rem', fontWeight: 800, color: textPrimary }}>
                         {displayRating}
                       </span>
-                      <span style={{ fontSize: '0.74rem', color: textSecondary }}>
-                        ({displayReviews} reviews)
+                      <span style={{ fontSize: '0.72rem', color: textSecondary }}>
+                        ({displayReviews})
                       </span>
-                      <span style={{ fontSize: '0.74rem', color: textSecondary, marginLeft: 'auto', fontWeight: 600 }}>
-                        <Clock size={12} style={{ display: 'inline', marginRight: 3 }} />
+                      <span style={{ fontSize: '0.72rem', color: textSecondary, marginLeft: 'auto', fontWeight: 600 }}>
+                        <Clock size={11} style={{ display: 'inline', marginRight: 3 }} />
                         {displayDuration}
                       </span>
                     </div>
 
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: textPrimary, margin: '0 0 6px 0', lineHeight: 1.35 }}>
+                    <h4 style={{ fontSize: '0.92rem', fontWeight: 700, color: textPrimary, margin: '0 0 5px 0', lineHeight: 1.35, height: 38, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {srv.name}
                     </h4>
 
-                    <p style={{ fontSize: '0.78rem', color: textSecondary, margin: '0 0 12px 0', lineHeight: 1.45, height: 38, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <p style={{ fontSize: '0.75rem', color: textSecondary, margin: '0 0 10px 0', lineHeight: 1.4, height: 32, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {srv.description}
                     </p>
 
                     {/* Features list */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 12px', borderRadius: 10, backgroundColor: subtleBg, marginBottom: 4 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.72rem', color: textPrimary }}>
-                        <CheckCircle2 size={13} color="#10B981" />
-                        <span>Background-checked top rated specialist</span>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.72rem', color: textPrimary }}>
-                        <CheckCircle2 size={13} color="#10B981" />
-                        <span>Transparent rate card with zero hidden charges</span>
-                      </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', borderRadius: 8, backgroundColor: subtleBg, marginBottom: 4, fontSize: '0.7rem', color: textPrimary }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <CheckCircle2 size={12} color="#16A34A" /> Top Specialist
+                      </span>
+                      <span style={{ color: textSecondary }}>•</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <CheckCircle2 size={12} color="#16A34A" /> Zero Hidden Cost
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -433,34 +321,34 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                 {/* Footer Section with Price & Action Buttons */}
                 <div
                   style={{
-                    padding: '16px 18px',
+                    padding: '12px 16px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     borderTop: `1px solid ${borderColor}`,
-                    marginTop: 16,
+                    marginTop: 12,
                   }}
                 >
                   <div>
-                    <span style={{ fontSize: '0.6875rem', color: textSecondary, textTransform: 'uppercase', display: 'block', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.65rem', color: textSecondary, textTransform: 'uppercase', display: 'block', fontWeight: 700 }}>
                       Rate Card
                     </span>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 3 }}>
-                      <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#E11D48' }}>
+                      <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#E91E63' }}>
                         ₹{displayPrice.toLocaleString('en-IN')}
                       </span>
-                      <span style={{ fontSize: '0.72rem', color: textSecondary }}>locked</span>
+                      <span style={{ fontSize: '0.6875rem', color: textSecondary }}>locked</span>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <button
                       type="button"
                       onClick={() => toggleFavorite(srvId)}
                       title="Remove service"
                       style={{
-                        padding: '9px 10px',
-                        borderRadius: 10,
+                        padding: '7px 8px',
+                        borderRadius: 7,
                         border: `1px solid ${borderColor}`,
                         backgroundColor: subtleBg,
                         color: textSecondary,
@@ -470,32 +358,32 @@ export const CustomerFavoritesTab: React.FC<CustomerFavoritesTabProps> = ({
                         justifyContent: 'center',
                       }}
                     >
-                      <Trash2 size={15} />
+                      <Trash2 size={14} />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleBookService(srvId)}
                       style={{
-                        padding: '10px 18px',
-                        borderRadius: 12,
+                        padding: '8px 14px',
+                        borderRadius: 8,
                         border: 'none',
-                        backgroundColor: '#E11D48',
+                        backgroundColor: '#E91E63',
                         color: '#FFFFFF',
                         fontWeight: 700,
-                        fontSize: '0.84rem',
+                        fontSize: '0.78rem',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: 6,
-                        boxShadow: '0 4px 12px rgba(225,29,72,0.25)',
+                        gap: 5,
+                        boxShadow: '0 2px 6px rgba(233,30,99,0.2)',
                         transition: 'all 0.15s ease',
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#BE123C')}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#E11D48')}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#C2185B')}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#E91E63')}
                     >
-                      <span>{language === 'hi' ? 'तुरंत री-बुक करें' : '1-Tap Re-Book'}</span>
-                      <ArrowRight size={15} />
+                      <span>{language === 'hi' ? 'तुरंत बुक' : '1-Tap Re-Book'}</span>
+                      <ArrowRight size={13} />
                     </button>
                   </div>
                 </div>

@@ -5,17 +5,24 @@ import {
   lastNameRegex,
   indianPhoneRegex,
   validateEmailFormat,
+  validateFirstName,
+  validateLastName,
   loginZodSchema,
   customerRegisterZodSchema,
+  providerRegisterZodSchema,
 } from '../src/utils/validation.ts';
 import { translations } from '../src/locales/translations.ts';
 
 describe('ServiceHub Frontend Validation & Sanity Suite', () => {
-  describe('Email Format Validation', () => {
+  describe('Email Format Validation (Section 35 Test Matrix)', () => {
     it('should accept valid enterprise emails', () => {
       assert.equal(validateEmailFormat('user@servicehub.com'), true);
       assert.equal(validateEmailFormat('admin.support@company.co.in'), true);
       assert.equal(validateEmailFormat('john.doe+test@gmail.com'), true);
+      // Section 35 PASS cases
+      assert.equal(validateEmailFormat('anant@gmail.com'), true);
+      assert.equal(validateEmailFormat('anant.kumar@gmail.com'), true);
+      assert.equal(validateEmailFormat('anant123@company.co.in'), true);
     });
 
     it('should reject invalid email formats', () => {
@@ -24,23 +31,54 @@ describe('ServiceHub Frontend Validation & Sanity Suite', () => {
       assert.equal(validateEmailFormat('user@domain'), false);
       assert.equal(validateEmailFormat('user @domain.com'), false);
       assert.equal(validateEmailFormat('user..name@domain.com'), false);
+      // Section 35 FAIL cases
+      assert.equal(validateEmailFormat('anant kumar@gmail.com'), false);
+      assert.equal(validateEmailFormat('anant@gmail .com'), false);
+      assert.equal(validateEmailFormat('anant@ gmail.com'), false);
+      assert.equal(validateEmailFormat('anant..kumar@gmail.com'), false);
+      assert.equal(validateEmailFormat('anant@gmail..com'), false);
+      assert.equal(validateEmailFormat('.anant@gmail.com'), false);
+      assert.equal(validateEmailFormat('anant.@gmail.com'), false);
     });
   });
 
-  describe('Name Format Regex', () => {
+  describe('First Name Validation (Section 35 Test Matrix)', () => {
     it('should validate first name strictly as letters without spaces', () => {
-      assert.equal(firstNameRegex.test('Rahul'), true);
-      assert.equal(firstNameRegex.test('John'), true);
-      assert.equal(firstNameRegex.test('Rahul '), false);
-      assert.equal(firstNameRegex.test('Rahul123'), false);
-      assert.equal(firstNameRegex.test('John Doe'), false);
-    });
+      // Section 35 PASS cases
+      assert.equal(validateFirstName('Anant'), true);
+      assert.equal(validateFirstName('Rahul'), true);
+      assert.equal(validateFirstName('John'), true);
+      assert.equal(validateFirstName('Amit'), true);
 
+      // Section 35 FAIL cases
+      assert.equal(validateFirstName('An ant'), false);
+      assert.equal(validateFirstName('A n a n t'), false);
+      assert.equal(validateFirstName('Anant Kumar'), false);
+      assert.equal(validateFirstName('Anant '), false); // trailing whitespace
+      assert.equal(validateFirstName(' Anant'), false); // leading whitespace
+      assert.equal(validateFirstName('Rahul123'), false);
+      assert.equal(validateFirstName(''), false);
+      assert.equal(validateFirstName('A'), false); // too short
+    });
+  });
+
+  describe('Last Name Validation (Section 35 Test Matrix)', () => {
     it('should validate last name with single space between words', () => {
-      assert.equal(lastNameRegex.test('Sharma'), true);
-      assert.equal(lastNameRegex.test('Van Der Sar'), true);
-      assert.equal(lastNameRegex.test('Sharma  Kumar'), false);
-      assert.equal(lastNameRegex.test('Sharma123'), false);
+      // Section 35 PASS cases
+      assert.equal(validateLastName('Kumar'), true);
+      assert.equal(validateLastName('Kumar Singh'), true);
+      assert.equal(validateLastName('Sharma Patel'), true);
+      assert.equal(validateLastName('De Silva'), true);
+      assert.equal(validateLastName('Van Der Sar'), true);
+
+      // Section 35 FAIL cases
+      assert.equal(validateLastName('Kumar  Singh'), false); // repeated whitespace
+      assert.equal(validateLastName(' Kumar Singh'), false); // leading space
+      assert.equal(validateLastName('Kumar Singh '), false); // trailing space
+      assert.equal(validateLastName('Kumar   Singh'), false); // multiple spaces
+      assert.equal(validateLastName('Kumar\tSingh'), false); // tab
+      assert.equal(validateLastName('Sharma123'), false);
+      assert.equal(validateLastName(''), false);
     });
   });
 
@@ -77,6 +115,67 @@ describe('ServiceHub Frontend Validation & Sanity Suite', () => {
       assert.equal(result.success, false);
     });
 
+    it('should validate fully correct customer registration payload', () => {
+      const result = customerRegisterZodSchema.safeParse({
+        firstName: 'Anant',
+        lastName: 'Kumar',
+        email: 'anant@gmail.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: true,
+      });
+      assert.equal(result.success, true);
+    });
+
+    it('should reject customer registration when first name contains spaces or whitespace', () => {
+      const withSpace = customerRegisterZodSchema.safeParse({
+        firstName: 'An ant',
+        lastName: 'Kumar',
+        email: 'anant@gmail.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: true,
+      });
+      assert.equal(withSpace.success, false);
+
+      const withTrailing = customerRegisterZodSchema.safeParse({
+        firstName: 'Anant ',
+        lastName: 'Kumar',
+        email: 'anant@gmail.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: true,
+      });
+      assert.equal(withTrailing.success, false);
+    });
+
+    it('should reject customer registration when last name has repeated or trailing whitespace', () => {
+      const withDoubleSpace = customerRegisterZodSchema.safeParse({
+        firstName: 'Anant',
+        lastName: 'Kumar  Singh',
+        email: 'anant@gmail.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: true,
+      });
+      assert.equal(withDoubleSpace.success, false);
+
+      const withTrailing = customerRegisterZodSchema.safeParse({
+        firstName: 'Anant',
+        lastName: 'Kumar Singh ',
+        email: 'anant@gmail.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: true,
+      });
+      assert.equal(withTrailing.success, false);
+    });
+
     it('should reject registration when passwords do not match', () => {
       const result = customerRegisterZodSchema.safeParse({
         firstName: 'Amit',
@@ -91,6 +190,34 @@ describe('ServiceHub Frontend Validation & Sanity Suite', () => {
       if (!result.success) {
         assert.ok(result.error.message.includes('match') || JSON.stringify(result.error).includes('match'));
       }
+    });
+
+    it('should reject registration when terms are not accepted', () => {
+      const result = customerRegisterZodSchema.safeParse({
+        firstName: 'Amit',
+        lastName: 'Patel',
+        email: 'amit.patel@servicehub.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        termsAccepted: false,
+      });
+      assert.equal(result.success, false);
+    });
+
+    it('should validate provider registration with valid businessName and city', () => {
+      const result = providerRegisterZodSchema.safeParse({
+        firstName: 'Rahul',
+        lastName: 'Sharma',
+        email: 'rahul.sharma@example.com',
+        phone: '9876543210',
+        password: 'Password@123',
+        confirmPassword: 'Password@123',
+        businessName: 'Apex Electrical Solutions',
+        city: 'Bengaluru',
+        termsAccepted: true,
+      });
+      assert.equal(result.success, true);
     });
   });
 

@@ -67,7 +67,7 @@ export const ProviderProfileTab: React.FC<ProviderProfileTabProps> = ({
               <div
                 style={{
                   backgroundColor: cardBg,
-                  borderRadius: 20,
+                  borderRadius: 14,
                   border: `1px solid ${borderColor}`,
                   padding: 28,
                 }}

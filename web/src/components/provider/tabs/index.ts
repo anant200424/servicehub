@@ -7,3 +7,4 @@ export { default as ProviderReviewsTab } from './ProviderReviewsTab.js';
 export { default as ProviderProfileTab } from './ProviderProfileTab.js';
 export { default as ProviderSettingsTab } from './ProviderSettingsTab.js';
 export { default as ProviderPayoutCard } from './ProviderPayoutCard.js';
+export { ProviderMyPerformanceTab } from './ProviderMyPerformanceTab.js';

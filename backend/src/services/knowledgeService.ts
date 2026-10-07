@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import mongoose from 'mongoose';
 import { KnowledgeDocumentModel, IKnowledgeDocument } from '../models/KnowledgeDocument.js';
 import { documentParserService } from './documentParserService.js';
 import { chunkingService } from './chunkingService.js';
@@ -68,7 +69,7 @@ export class KnowledgeService {
       version: 1,
       checksum: parsed.checksum,
       chunkCount: 0,
-      uploadedBy: uploadedByUserId ? (uploadedByUserId as any) : null,
+      uploadedBy: uploadedByUserId ? new mongoose.Types.ObjectId(uploadedByUserId) : undefined,
       filePath: storagePath,
     });
 

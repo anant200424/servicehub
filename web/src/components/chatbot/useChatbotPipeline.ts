@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { findBestResponse, MatchResult } from './chatbotNlp.js';
 import { parseNaturalDateString } from '../../utils/dateFormatter.js';
 import { apiRequest } from '../../services/apiClient.js';
-import { ChatMessage, ActionButton } from './chatbotTypes';
+import { ChatMessage, ActionButton, ServiceCardData, IN_CHAT_SERVICES } from './chatbotTypes';
 
 export interface UseChatbotPipelineProps {
   language: 'hi' | 'en';
@@ -59,7 +59,7 @@ export function useChatbotPipeline({
     const lower = trimmed.toLowerCase();
     const isHi = language === 'hi' || /[\u0900-\u097F]/.test(trimmed);
 
-    // Tarika 2: If user asks to browse catalog, open in-chat drawer directly!
+    // Conversational Catalog Query: Provide rich in-chat options without blocking the conversation
     if (
       lower === 'services' ||
       lower === 'browse services' ||
@@ -70,14 +70,20 @@ export function useChatbotPipeline({
       lower === 'सर्विस दिखाओ' ||
       lower === 'browse'
     ) {
-      setInChatSheet('SERVICES_CATALOG');
       const catMsg: ChatMessage = {
         id: `b-${Date.now()}`,
         sender: 'bot',
         text: isHi
-          ? '📦 मैंने आपके लिए **In-Chat Service Catalog** खोल दिया है! आप नीचे दी गई श्रेणियों में से कोई भी सर्विस चुन सकते हैं या रेट देख सकते हैं:'
-          : '📦 I have opened the **In-Chat Service Catalog** for you! You can pick any verified service or check rates below:',
+          ? '📦 **सर्विसहब वेरिफाइड सेवाएं**:\nहम आपके घर के लिए 100% सत्यापित एवं पृष्ठभूमि-जांचे गए प्रोफेशनल्स प्रदान करते हैं। आप किस सेवा के बारे में जानना चाहते हैं?'
+          : '📦 **ServiceHub Verified Home Services**:\nWe provide 100% background-verified professionals for your home. Which service would you like to explore today?',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        actions: [
+          { label: isHi ? '⚡ इलेक्ट्रिशियन' : '⚡ Electrician', query: isHi ? 'इलेक्ट्रिशियन सर्विस चाहिए' : 'Need electrician services' },
+          { label: isHi ? '🚰 प्लम्बर' : '🚰 Plumber', query: isHi ? 'प्लम्बर सर्विस चाहिए' : 'Need plumber services' },
+          { label: isHi ? '❄️ एसी रिपेयर' : '❄️ AC Repair', query: isHi ? 'एसी सर्विस चाहिए' : 'Need AC repair' },
+          { label: isHi ? '🧹 डीप क्लीनिंग' : '🧹 Deep Cleaning', query: isHi ? 'क्लीनिंग सर्विस चाहिए' : 'Need home cleaning' },
+          { label: isHi ? '📂 पूरा कैटलॉग देखें' : '📂 Open Full Catalog', route: 'services_catalog_drawer' },
+        ],
       };
       setMessages((prev) => [...prev, catMsg]);
       setIsTyping(false);
@@ -259,6 +265,97 @@ export function useChatbotPipeline({
         setMessages((prev) => [...prev, adminMsg]);
         setIsTyping(false);
         if (isVoiceMode) speakMessage(adminMsg.id, adminMsg.text);
+        return;
+      }
+
+      // Real Production AI Assistant: Inline Service Card Matching
+      const isElec =
+        /\b(electrician|lectrician|electric|bijli|switch|switchboard|socket|wiring|mcb|fuse|short circuit|fan|pankha|light)\b/i.test(lowerFallback) ||
+        lowerFallback.includes('इलेक्ट्रीशियन') ||
+        lowerFallback.includes('बिजली') ||
+        lowerFallback.includes('स्विच');
+
+      const isPlumb =
+        /\b(plumber|plumbing|leak|pipe|pipes|tap|drain|shower)\b/i.test(lowerFallback) ||
+        lowerFallback.includes('प्लम्बर') ||
+        lowerFallback.includes('नल') ||
+        lowerFallback.includes('पाइप') ||
+        lowerFallback.includes('लीक');
+
+      const isAc =
+        /\b(ac|air conditioner|cooling)\b/i.test(lowerFallback) ||
+        lowerFallback.includes('एसी') ||
+        lowerFallback.includes('कूलिंग');
+
+      const isClean =
+        /\b(cleaning|clean|deep clean|maid|safai)\b/i.test(lowerFallback) ||
+        lowerFallback.includes('सफाई') ||
+        lowerFallback.includes('क्लीनिंग');
+
+      if (isElec || isPlumb || isAc || isClean) {
+        let svc = IN_CHAT_SERVICES[2]; // Default to Switchboard repair (srv_elec_1)
+        if (isElec) {
+          svc = (lowerFallback.includes('fan') || lowerFallback.includes('pankha') || lowerFallback.includes('light'))
+            ? IN_CHAT_SERVICES[3] // Ceiling Fan & Light Installation
+            : IN_CHAT_SERVICES[2]; // Switchboard & Socket Repair
+        } else if (isPlumb) {
+          svc = (lowerFallback.includes('tap') || lowerFallback.includes('shower') || lowerFallback.includes('nal'))
+            ? IN_CHAT_SERVICES[1] // Tap & Shower Replacement
+            : IN_CHAT_SERVICES[0]; // Leak Detection & Pipe Repair
+        } else if (isAc) {
+          svc = IN_CHAT_SERVICES[4]; // AC Jet Cleaning
+        } else if (isClean) {
+          svc = IN_CHAT_SERVICES[5]; // Full Home Deep Cleaning
+        }
+
+        const isHiUser = language === 'hi' || /[\u0900-\u097F]/.test(trimmed);
+        const cardData: ServiceCardData = {
+          serviceId: svc.id,
+          name: isHiUser ? svc.nameHi : svc.name,
+          category: svc.category,
+          price: svc.price,
+          rating: svc.rating,
+          reviewCount: svc.reviews || 120,
+          durationMinutes: parseInt(svc.duration) || 35,
+        };
+
+        const serviceBotMsg: ChatMessage = {
+          id: `b-${Date.now()}`,
+          sender: 'bot',
+          text: isHiUser
+            ? `⚡ **सत्यापित ${cardData.name} सेवा (60 मिनट में डिस्पैच)**:\nसर्विसहब के सत्यापित विशेषज्ञ आपके स्थान पर त्वरित सेवा के लिए उपलब्ध हैं। आप नीचे विवरण देख सकते हैं या सीधे स्लॉट चुनकर बुक कर सकते हैं:`
+            : `⚡ **Verified Doorstep Service: ${cardData.name} (60-Min Dispatch)**:\nOur certified specialists are verified and available in your area. Review the details below and book your preferred slot directly:`,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          serviceCard: cardData,
+          actions: [
+            {
+              label: isHiUser ? '📅 स्लॉट चुनें (Book Now)' : '📅 Select Slot & Book',
+              query: isHiUser ? `${svc.nameHi} बुक कर दो` : `Book ${svc.name}`,
+            },
+            ...(svc.category === 'electrician'
+              ? [
+                  {
+                    label: isHiUser ? '💡 पंखा व लाइट फिटिंग' : '💡 Fan & Light Installation',
+                    query: isHiUser ? 'Ceiling Fan & Light Installation बुक कर दो' : 'Book Ceiling Fan & Light Installation',
+                  },
+                ]
+              : svc.category === 'plumbing'
+              ? [
+                  {
+                    label: isHiUser ? '🚿 नल व शॉवर फिटिंग' : '🚿 Tap & Shower Replacement',
+                    query: isHiUser ? 'Tap & Shower Replacement बुक कर दो' : 'Book Tap & Shower Replacement',
+                  },
+                ]
+              : []),
+          ],
+        };
+
+        setMessages((prev) => [...prev, serviceBotMsg]);
+        setIsTyping(false);
+        setTypingStatusText('');
+        if (isVoiceMode) speakMessage(serviceBotMsg.id, serviceBotMsg.text);
+        if (!isOpen) setUnreadCount((c) => c + 1);
+        setTimeout(() => inputRef.current?.focus(), 50);
         return;
       }
 

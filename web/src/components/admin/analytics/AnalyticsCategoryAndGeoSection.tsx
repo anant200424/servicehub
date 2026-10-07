@@ -23,12 +23,13 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
     >
       {/* Left: Donut Chart - Category Revenue Share */}
       <div
+        className="sh-admin-card"
         style={{
-          backgroundColor: isDark ? '#162032' : '#FFFFFF',
-          borderRadius: 16,
-          padding: '24px',
-          border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+          backgroundColor: isDark ? '#111827' : '#FFFFFF',
+          borderRadius: 14,
+          padding: '22px 24px',
+          border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',
+          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -36,10 +37,10 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
       >
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033', margin: 0 }}>
               Category Revenue Distribution (Pie Chart)
             </h3>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B' }}>5 Sectors</span>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: isDark ? '#94A3B8' : '#5F6878' }}>5 Sectors</span>
           </div>
 
           {/* Donut Graphic Visualizer */}
@@ -53,7 +54,7 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   cy="21"
                   r="15.91549430918954"
                   fill="transparent"
-                  stroke="#0284C7"
+                  stroke="#2563EB"
                   strokeWidth="6.5"
                   strokeDasharray="34 66"
                   strokeDashoffset="25"
@@ -64,7 +65,7 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   cy="21"
                   r="15.91549430918954"
                   fill="transparent"
-                  stroke="#10B981"
+                  stroke="#16A34A"
                   strokeWidth="6.5"
                   strokeDasharray="26 74"
                   strokeDashoffset="91"
@@ -75,7 +76,7 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   cy="21"
                   r="15.91549430918954"
                   fill="transparent"
-                  stroke="#F59E0B"
+                  stroke="#D97706"
                   strokeWidth="6.5"
                   strokeDasharray="18 82"
                   strokeDashoffset="65"
@@ -86,7 +87,7 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   cy="21"
                   r="15.91549430918954"
                   fill="transparent"
-                  stroke="#E11D48"
+                  stroke="#E91E63"
                   strokeWidth="6.5"
                   strokeDasharray="12 88"
                   strokeDashoffset="47"
@@ -114,10 +115,10 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   textAlign: 'center',
                 }}
               >
-                <span style={{ fontSize: '0.68rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '0.68rem', color: isDark ? '#94A3B8' : '#5F6878', fontWeight: 600, textTransform: 'uppercase' }}>
                   Total Buy
                 </span>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A' }}>
+                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033' }}>
                   ₹8.42L
                 </div>
               </div>
@@ -134,24 +135,24 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '8px 12px',
-                  borderRadius: 10,
-                  backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
-                  border: isDark ? '1px solid #334155' : '1px solid #EEF2F6',
+                  borderRadius: 8,
+                  backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
+                  border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
                   fontSize: '0.8125rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: cat.color }} />
-                  <span style={{ fontWeight: 600, color: isDark ? '#F8FAFC' : '#1E293B' }}>{cat.name}</span>
+                  <span style={{ fontWeight: 600, color: isDark ? '#F8FAFC' : '#172033' }}>{cat.name}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>₹{cat.amount.toLocaleString('en-IN')}</span>
+                  <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>₹{cat.amount.toLocaleString('en-IN')}</span>
                   <span
                     style={{
                       padding: '2px 8px',
                       borderRadius: 6,
-                      backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
-                      border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
+                      backgroundColor: isDark ? '#111827' : '#FFFFFF',
+                      border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
                       fontWeight: 700,
                       color: cat.color,
                     }}
@@ -167,12 +168,13 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
 
       {/* Right: Regional Market Penetration & City Share */}
       <div
+        className="sh-admin-card"
         style={{
-          backgroundColor: isDark ? '#162032' : '#FFFFFF',
-          borderRadius: 16,
-          padding: '24px',
-          border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+          backgroundColor: isDark ? '#111827' : '#FFFFFF',
+          borderRadius: 14,
+          padding: '22px 24px',
+          border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',
+          boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -180,12 +182,12 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
       >
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A', margin: 0 }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', margin: 0 }}>
               Metropolitan Revenue Hubs
             </h3>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#10B981' }}>+24% Expansion</span>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#16A34A' }}>+24% Expansion</span>
           </div>
-          <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#64748B', margin: '0 0 20px 0' }}>
+          <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#5F6878', margin: '0 0 20px 0' }}>
             Doorstep fulfillment demand concentrated across tier-1 urban clusters.
           </p>
 
@@ -193,13 +195,13 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
             {cities.map((c) => (
               <div key={c.city}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: 6 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: isDark ? '#F8FAFC' : '#1E293B' }}>
-                    <MapPin size={13} color="#E11D48" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033' }}>
+                    <MapPin size={13} color="#E91E63" />
                     <span>{c.city}</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ color: isDark ? '#F8FAFC' : '#0F172A', fontWeight: 800 }}>{c.revenue}</span>
-                    <span style={{ color: '#10B981', fontWeight: 700, fontSize: '0.75rem' }}>{c.growth}</span>
+                    <span style={{ color: isDark ? '#F8FAFC' : '#172033', fontWeight: 800 }}>{c.revenue}</span>
+                    <span style={{ color: '#16A34A', fontWeight: 700, fontSize: '0.75rem' }}>{c.growth}</span>
                   </div>
                 </div>
                 {/* Progress Bar */}
@@ -208,7 +210,7 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
                     style={{
                       height: '100%',
                       width: `${c.percentage * 2.5}%`,
-                      background: 'linear-gradient(90deg, #E11D48 0%, #F43F5E 100%)',
+                      background: 'linear-gradient(90deg, #E91E63 0%, #C2185B 100%)',
                       borderRadius: 9999,
                     }}
                   />
@@ -225,20 +227,20 @@ export const AnalyticsCategoryAndGeoSection: React.FC<AnalyticsCategoryAndGeoSec
             padding: '14px 16px',
             borderRadius: 12,
             backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
-            border: isDark ? '1px solid #334155' : '1px solid #EEF2F6',
+            border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Clock size={16} color="#0284C7" />
+            <Clock size={16} color="#2563EB" />
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#1E293B' }}>Average Dispatch Latency</div>
-              <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#64748B' }}>18.4 mins from click to specialist assignment</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033' }}>Average Dispatch Latency</div>
+              <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#5F6878' }}>18.4 mins from click to specialist assignment</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0284C7' }}>Optimal</span>
+          <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563EB' }}>Optimal</span>
         </div>
       </div>
     </div>

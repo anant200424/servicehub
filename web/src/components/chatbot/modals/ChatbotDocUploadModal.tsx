@@ -50,7 +50,7 @@ export const ChatbotDocUploadModal: React.FC<ChatbotDocUploadModalProps> = ({
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <FileText size={18} color="#E11D48" />
+          <FileText size={18} color="#E91E63" />
           <h4 style={{ margin: 0, fontSize: '0.9375rem', fontWeight: 800 }}>RAG Document Ingestion</h4>
         </div>
         <button onClick={onClose} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#64748B' }}>
@@ -63,14 +63,14 @@ export const ChatbotDocUploadModal: React.FC<ChatbotDocUploadModalProps> = ({
       </p>
 
       {!isAdmin ? (
-        <div style={{ padding: 14, borderRadius: 10, backgroundColor: '#FFF1F2', border: '1px solid #FECDD3', marginBottom: 14 }}>
-          <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: '#E11D48', marginBottom: 4 }}>
+        <div style={{ padding: 14, borderRadius: 10, backgroundColor: '#FFF5F8', border: '1px solid #FCE4EC', marginBottom: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: '#E91E63', marginBottom: 4 }}>
             Admin Privileges Notice
           </div>
-          <p style={{ fontSize: '0.75rem', color: '#9F1239', margin: '0 0 8px 0' }}>
+          <p style={{ fontSize: '0.75rem', color: '#880E4F', margin: '0 0 8px 0' }}>
             Document ingestion into the platform knowledge base requires Administrator privileges.
           </p>
-          <div style={{ fontSize: '0.6875rem', color: '#64748B', backgroundColor: '#FFFFFF', padding: '6px 8px', borderRadius: 6, border: '1px solid #F43F5E' }}>
+          <div style={{ fontSize: '0.6875rem', color: '#64748B', backgroundColor: '#FFFFFF', padding: '6px 8px', borderRadius: 6, border: '1px solid #F8BBD0' }}>
             <strong>Admin Credentials:</strong> admin@servicehub.com / ServiceHub@2026
           </div>
         </div>
@@ -168,7 +168,7 @@ export const ChatbotDocUploadModal: React.FC<ChatbotDocUploadModalProps> = ({
               padding: '9px 14px',
               borderRadius: 8,
               border: 'none',
-              backgroundColor: !selectedUploadFile || isUploadingDoc ? '#94A3B8' : '#E11D48',
+              backgroundColor: !selectedUploadFile || isUploadingDoc ? '#94A3B8' : '#E91E63',
               color: '#FFFFFF',
               fontSize: '0.8125rem',
               fontWeight: 700,

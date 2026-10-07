@@ -128,9 +128,9 @@ export const ChatbotServicesSheet: React.FC<ChatbotServicesSheetProps> = ({
                 borderRadius: 14,
                 fontSize: '0.72rem',
                 fontWeight: drawerCategory === c.id ? 700 : 500,
-                backgroundColor: drawerCategory === c.id ? '#E11D48' : '#FFFFFF',
+                backgroundColor: drawerCategory === c.id ? '#E91E63' : '#FFFFFF',
                 color: drawerCategory === c.id ? '#FFFFFF' : '#475569',
-                border: drawerCategory === c.id ? '1px solid #BE123C' : '1px solid #CBD5E1',
+                border: drawerCategory === c.id ? '1px solid #C2185B' : '1px solid #CBD5E1',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
@@ -203,7 +203,7 @@ export const ChatbotServicesSheet: React.FC<ChatbotServicesSheetProps> = ({
                   style={{
                     padding: '6px 14px',
                     borderRadius: 8,
-                    backgroundColor: '#E11D48',
+                    backgroundColor: '#E91E63',
                     color: '#FFFFFF',
                     border: 'none',
                     fontSize: '0.75rem',
@@ -212,7 +212,7 @@ export const ChatbotServicesSheet: React.FC<ChatbotServicesSheetProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: 5,
-                    boxShadow: '0 2px 6px rgba(225, 29, 72, 0.3)',
+                    boxShadow: '0 2px 6px rgba(233, 30, 99, 0.3)',
                   }}
                 >
                   <Check size={13} />

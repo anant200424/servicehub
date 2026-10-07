@@ -2,17 +2,17 @@ import React from 'react';
 import {
   Mail,
   Lock,
-  Phone,
   Briefcase,
   MapPin,
   AlertCircle,
-  ShieldCheck,
   Eye,
   EyeOff,
+  User,
+  ArrowRight,
+  Check,
 } from 'lucide-react';
 import { Button } from '../common/Button.js';
 import { Input } from '../common/Input.js';
-import { ServiceHubLogo } from '../common/ServiceHubLogo.js';
 
 export interface RegisterFormFieldsProps {
   role: 'CUSTOMER' | 'PROVIDER';
@@ -93,8 +93,6 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
   setFieldErrors,
   handleBlur,
   isFormFullyValid,
-  validFieldsCount,
-  totalFields,
   isLoading,
   handleInitiateRegistration,
   onNavigate,
@@ -102,89 +100,85 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
   t,
 }) => {
   return (
-    <>
-      <div style={{ textAlign: 'center', marginBottom: 16 }}>
-        <div
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 14,
-            backgroundColor: 'rgba(225, 29, 72, 0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 10px auto',
-            border: '1px solid rgba(225, 29, 72, 0.2)',
-            boxShadow: '0 4px 12px rgba(225, 29, 72, 0.1)',
-          }}
-        >
-          <ServiceHubLogo size="sm" iconOnly />
-        </div>
-        <h1 style={{ fontSize: '1.45rem', marginBottom: 2, fontWeight: 800 }}>
-          {t('auth.register_title_main', 'Create your ServiceHub Account')}
-        </h1>
-        <p style={{ color: 'var(--sh-text-secondary)', fontSize: '0.8125rem' }}>
-          {t('auth.register_subtitle_main', 'Join thousands of verified professionals and happy customers.')}
-        </p>
-      </div>
-
-      {/* Role Switcher */}
+    <div>
+      {/* Account Type Selector Label */}
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 6,
-          backgroundColor: 'var(--sh-bg-canvas)',
-          padding: 3,
-          borderRadius: 'var(--sh-radius-md)',
-          marginBottom: 14,
-          border: '1px solid var(--sh-border)',
+          fontSize: '0.8125rem',
+          fontWeight: 600,
+          color: 'var(--sh-text-secondary)',
+          marginBottom: 8,
         }}
+      >
+        {language === 'hi' ? 'आप किस रूप में जुड़ना चाहते हैं?' : 'Who are you joining as?'}
+      </div>
+
+      {/* Account Type Selector */}
+      <div
+        role="radiogroup"
+        aria-label={t('auth.account_type', 'Account Type')}
+        className="sh-register-role-grid"
       >
         <button
           type="button"
+          role="radio"
+          aria-checked={role === 'CUSTOMER'}
+          className={`sh-register-role-card ${role === 'CUSTOMER' ? 'active' : ''}`}
           onClick={() => {
             setRole('CUSTOMER');
             setFieldErrors({});
           }}
-          style={{
-            padding: '7px 12px',
-            borderRadius: 'var(--sh-radius-sm)',
-            border: 'none',
-            backgroundColor: role === 'CUSTOMER' ? 'var(--sh-bg-surface)' : 'transparent',
-            fontWeight: role === 'CUSTOMER' ? 700 : 500,
-            color: role === 'CUSTOMER' ? 'var(--sh-primary)' : 'var(--sh-text-secondary)',
-            cursor: 'pointer',
-            boxShadow: role === 'CUSTOMER' ? 'var(--sh-shadow-xs)' : 'none',
-            fontSize: '0.84rem',
-            transition: 'all var(--sh-transition-fast)',
-          }}
         >
-          {t('auth.i_am_customer', 'I am a Customer')}
+          <div className="sh-register-role-top-row">
+            <div className="sh-register-role-icon">
+              <User size={17} />
+            </div>
+            <span className="sh-register-role-badge customer">
+              {language === 'hi' ? '🎁 ₹200 स्वागत छूट' : '🎁 ₹200 Welcome Gift'}
+            </span>
+          </div>
+          <div className="sh-register-role-content">
+            <span className="sh-register-role-title">
+              {t('auth.i_am_customer', 'I am a Customer')}
+            </span>
+            <span className="sh-register-role-desc">
+              {language === 'hi' ? '30 मिनट में त्वरित होम सेवाएं बुक करें' : 'Book trusted home services in 30 mins'}
+            </span>
+          </div>
+          <div className="sh-register-role-dot" aria-hidden="true" />
         </button>
+
         <button
           type="button"
+          role="radio"
+          aria-checked={role === 'PROVIDER'}
+          className={`sh-register-role-card ${role === 'PROVIDER' ? 'active' : ''}`}
           onClick={() => {
             setRole('PROVIDER');
             setFieldErrors({});
           }}
-          style={{
-            padding: '7px 12px',
-            borderRadius: 'var(--sh-radius-sm)',
-            border: 'none',
-            backgroundColor: role === 'PROVIDER' ? 'var(--sh-bg-surface)' : 'transparent',
-            fontWeight: role === 'PROVIDER' ? 700 : 500,
-            color: role === 'PROVIDER' ? 'var(--sh-primary)' : 'var(--sh-text-secondary)',
-            cursor: 'pointer',
-            boxShadow: role === 'PROVIDER' ? 'var(--sh-shadow-xs)' : 'none',
-            fontSize: '0.84rem',
-            transition: 'all var(--sh-transition-fast)',
-          }}
         >
-          {t('auth.i_am_partner', 'I am a Service Partner')}
+          <div className="sh-register-role-top-row">
+            <div className="sh-register-role-icon">
+              <Briefcase size={17} />
+            </div>
+            <span className="sh-register-role-badge provider">
+              {language === 'hi' ? '⚡ 0% शुल्क + साप्ताहिक आय' : '⚡ 0% Fee & Weekly Pay'}
+            </span>
+          </div>
+          <div className="sh-register-role-content">
+            <span className="sh-register-role-title">
+              {t('auth.i_am_partner', 'I am a Service Partner')}
+            </span>
+            <span className="sh-register-role-desc">
+              {language === 'hi' ? 'हर माह ₹45,000+ कमाएं व व्यापार बढ़ाएं' : 'Earn ₹45,000+ monthly with direct leads'}
+            </span>
+          </div>
+          <div className="sh-register-role-dot" aria-hidden="true" />
         </button>
       </div>
 
+      {/* Global API Error Alert */}
       {apiError && (
         <div
           style={{
@@ -194,7 +188,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             padding: '10px 14px',
             borderRadius: 'var(--sh-radius-md)',
             fontSize: '0.84rem',
-            marginBottom: 14,
+            marginBottom: 16,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
@@ -208,10 +202,11 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
 
       <form onSubmit={handleInitiateRegistration} noValidate>
         {/* Row 1: First & Last Name */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+        <div className="sh-register-grid-2col">
           <Input
+            id="register-first-name"
             label={t('auth.first_name', 'First Name')}
-            placeholder={language === 'hi' ? 'पहला नाम डालें' : 'Enter first name'}
+            placeholder={language === 'hi' ? 'पहला नाम डालें' : 'e.g. Rahul'}
             value={firstName}
             maxLength={30}
             onChange={(e) => handleNameChange('firstName', e.target.value)}
@@ -219,11 +214,13 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             error={touched.firstName ? fieldErrors.firstName : undefined}
             required
             autoComplete="given-name"
+            autoCapitalize="words"
             style={{ textTransform: 'capitalize' }}
           />
           <Input
+            id="register-last-name"
             label={t('auth.last_name', 'Last Name')}
-            placeholder={language === 'hi' ? 'अंतिम नाम डालें' : 'Enter last name'}
+            placeholder={language === 'hi' ? 'अंतिम नाम डालें' : 'e.g. Sharma'}
             value={lastName}
             maxLength={30}
             onChange={(e) => handleNameChange('lastName', e.target.value)}
@@ -231,207 +228,263 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             error={touched.lastName ? fieldErrors.lastName : undefined}
             required
             autoComplete="family-name"
+            autoCapitalize="words"
             style={{ textTransform: 'capitalize' }}
           />
         </div>
 
         {/* Row 2: Email & Phone Number */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+        <div className="sh-register-grid-2col">
           <Input
+            id="register-email"
             label={t('auth.email', 'Email Address')}
             type="email"
-            placeholder={t('auth.email_placeholder', 'Enter email address')}
+            placeholder={t('auth.email_placeholder', 'name@example.com')}
             value={email}
             maxLength={60}
-            showCharCount={email.length > 50}
             onChange={(e) => handleEmailChange(e.target.value)}
             onBlur={() => handleBlur('email')}
             error={touched.email ? fieldErrors.email : undefined}
-            iconLeft={<Mail size={17} />}
+            iconLeft={<Mail size={16} />}
             required
             autoComplete="email"
           />
-          <Input
-            label={t('auth.mobile_number', 'Mobile Phone Number')}
-            type="tel"
-            placeholder={language === 'hi' ? '10-digit mobile number डालें' : 'Enter 10-digit mobile number'}
-            value={phone}
-            maxLength={10}
-            showCharCount={phone.length > 0}
-            onChange={(e) => handlePhoneChange(e.target.value)}
-            onBlur={() => handleBlur('phone')}
-            error={touched.phone ? fieldErrors.phone : undefined}
-            iconLeft={<Phone size={17} />}
-            required
-            autoComplete="tel"
-          />
+
+          {/* Dedicated Indian Phone Number Input with +91 Badge */}
+          <div className="sh-form-group">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <label htmlFor="register-phone" className="sh-label" style={{ marginBottom: 4 }}>
+                {t('auth.mobile_number', 'Mobile Number')}
+                <span style={{ color: '#E11D48', marginLeft: 4, fontWeight: 700 }} title="Required">*</span>
+              </label>
+            </div>
+            <div className="sh-phone-input-wrapper">
+              <div className="sh-phone-prefix-badge" aria-hidden="true">
+                <span>🇮🇳 +91</span>
+              </div>
+              <input
+                id="register-phone"
+                type="tel"
+                inputMode="numeric"
+                className={`sh-input sh-phone-input ${touched.phone && fieldErrors.phone ? 'error' : ''}`}
+                placeholder="98765 43210"
+                value={phone}
+                maxLength={10}
+                onChange={(e) => handlePhoneChange(e.target.value)}
+                onBlur={() => handleBlur('phone')}
+                autoComplete="tel"
+                required
+                aria-required="true"
+                aria-invalid={Boolean(touched.phone && fieldErrors.phone)}
+                aria-describedby={touched.phone && fieldErrors.phone ? 'register-phone-error' : undefined}
+              />
+            </div>
+            {touched.phone && fieldErrors.phone && (
+              <span id="register-phone-error" className="sh-form-error" style={{ marginTop: 4 }}>
+                <AlertCircle size={14} style={{ flexShrink: 0 }} />
+                <span>{fieldErrors.phone}</span>
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Row 3 (Partner only): Business / Trade Name & Operational City */}
         {role === 'PROVIDER' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
-            <Input
-              label={t('auth.business_name', 'Business / Trade Name')}
-              placeholder={t('auth.business_name_placeholder', 'Enter business name')}
-              value={businessName}
-              maxLength={60}
-              onChange={(e) => {
-                const clean = e.target.value.slice(0, 60);
-                setBusinessName(clean);
-                if (touched.businessName && clean.trim().length >= 3) {
-                  setFieldErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.businessName;
-                    return next;
-                  });
-                }
-              }}
-              onBlur={() => handleBlur('businessName')}
-              error={touched.businessName ? fieldErrors.businessName : undefined}
-              iconLeft={<Briefcase size={17} />}
-              required
-            />
-            <Input
-              label={t('auth.operational_city', 'Operational City')}
-              placeholder={t('auth.operational_city_placeholder', 'Enter operational city (e.g. Bengaluru)')}
-              value={city}
-              maxLength={40}
-              onChange={(e) => {
-                const clean = e.target.value.slice(0, 40);
-                setCity(clean);
-                if (touched.city && clean.trim().length >= 2) {
-                  setFieldErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.city;
-                    return next;
-                  });
-                }
-              }}
-              onBlur={() => handleBlur('city')}
-              error={touched.city ? fieldErrors.city : undefined}
-              iconLeft={<MapPin size={17} />}
-              required
-            />
-          </div>
+          <>
+            <div className="sh-register-grid-2col">
+              <Input
+                id="register-business-name"
+                label={t('auth.business_name', 'Business / Trade Name')}
+                placeholder={t('auth.business_name_placeholder', 'e.g. Apex Electrical Works')}
+                value={businessName}
+                maxLength={60}
+                onChange={(e) => {
+                  let clean = e.target.value.slice(0, 60);
+                  clean = clean.replace(/\b[a-zA-Z]/g, (c) => c.toUpperCase());
+                  setBusinessName(clean);
+                  if (touched.businessName && clean.trim().length >= 3) {
+                    setFieldErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.businessName;
+                      return next;
+                    });
+                  }
+                }}
+                onBlur={() => handleBlur('businessName')}
+                error={touched.businessName ? fieldErrors.businessName : undefined}
+                iconLeft={<Briefcase size={16} />}
+                required
+                autoCapitalize="words"
+                style={{ textTransform: 'capitalize' }}
+              />
+              <Input
+                id="register-city"
+                label={t('auth.operational_city', 'Operational City')}
+                placeholder={t('auth.operational_city_placeholder', 'e.g. Bengaluru')}
+                value={city}
+                maxLength={40}
+                onChange={(e) => {
+                  let clean = e.target.value.slice(0, 40);
+                  clean = clean.replace(/\b[a-zA-Z]/g, (c) => c.toUpperCase());
+                  setCity(clean);
+                  if (touched.city && clean.trim().length >= 2) {
+                    setFieldErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.city;
+                      return next;
+                    });
+                  }
+                }}
+                onBlur={() => handleBlur('city')}
+                error={touched.city ? fieldErrors.city : undefined}
+                iconLeft={<MapPin size={16} />}
+                required
+                autoCapitalize="words"
+                style={{ textTransform: 'capitalize' }}
+              />
+            </div>
+            {/* Quick Metro Hub Selector */}
+            <div className="sh-quick-city-picker" aria-label="Quick Select Operational City">
+              <span className="sh-quick-city-label">
+                {language === 'hi' ? 'प्रमुख शहर:' : 'Popular Hubs:'}
+              </span>
+              {['Bengaluru', 'Delhi NCR', 'Mumbai', 'Hyderabad', 'Pune'].map((cityName) => (
+                <button
+                  key={cityName}
+                  type="button"
+                  className={`sh-city-chip ${city === cityName ? 'active' : ''}`}
+                  onClick={() => {
+                    setCity(cityName);
+                    setFieldErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.city;
+                      return next;
+                    });
+                  }}
+                >
+                  {cityName}
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
-        {/* Row 4: Create Password & Confirm Password side-by-side */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
-          <div>
-            <Input
-              label={t('auth.create_password', 'Create Password')}
-              type={showPassword ? 'text' : 'password'}
-              placeholder={t('auth.password_placeholder_create', 'Create a strong password')}
-              value={password}
-              maxLength={64}
-              onChange={(e) => handlePasswordChange(e.target.value)}
-              onBlur={() => handleBlur('password')}
-              error={touched.password ? fieldErrors.password : undefined}
-              iconLeft={<Lock size={17} />}
-              iconRight={
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--sh-text-muted)',
-                    cursor: 'pointer',
-                    padding: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  title={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
-                </button>
-              }
-              required
-              autoComplete="new-password"
-            />
-          </div>
+        {/* Row 4: Create Password & Confirm Password */}
+        <div className="sh-register-grid-2col">
+          <Input
+            id="register-password"
+            label={t('auth.create_password', 'Create Password')}
+            type={showPassword ? 'text' : 'password'}
+            placeholder={t('auth.password_placeholder_create', 'Enter password')}
+            value={password}
+            maxLength={64}
+            onChange={(e) => handlePasswordChange(e.target.value)}
+            onBlur={() => handleBlur('password')}
+            error={touched.password ? fieldErrors.password : undefined}
+            iconLeft={<Lock size={16} />}
+            iconRight={
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--sh-text-muted)',
+                  cursor: 'pointer',
+                  padding: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+              </button>
+            }
+            required
+            autoComplete="new-password"
+          />
 
-          <div>
-            <Input
-              label={t('auth.confirm_password', 'Confirm Password')}
-              type={showConfirmPassword ? 'text' : 'password'}
-              placeholder={t('auth.confirm_password_placeholder', 'Re-enter your password')}
-              value={confirmPassword}
-              maxLength={64}
-              onChange={(e) => handleConfirmPasswordChange(e.target.value)}
-              onBlur={() => handleBlur('confirmPassword')}
-              error={touched.confirmPassword ? fieldErrors.confirmPassword : undefined}
-              iconLeft={<Lock size={17} />}
-              iconRight={
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--sh-text-muted)',
-                    cursor: 'pointer',
-                    padding: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                  title={showConfirmPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showConfirmPassword ? <Eye size={18} /> : <EyeOff size={18} />}
-                </button>
-              }
-              required
-              autoComplete="new-password"
-            />
-          </div>
+          <Input
+            id="register-confirm-password"
+            label={t('auth.confirm_password', 'Confirm Password')}
+            type={showConfirmPassword ? 'text' : 'password'}
+            placeholder={t('auth.confirm_password_placeholder', 'Re-enter password')}
+            value={confirmPassword}
+            maxLength={64}
+            onChange={(e) => handleConfirmPasswordChange(e.target.value)}
+            onBlur={() => handleBlur('confirmPassword')}
+            error={touched.confirmPassword ? fieldErrors.confirmPassword : undefined}
+            iconLeft={<Lock size={16} />}
+            iconRight={
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--sh-text-muted)',
+                  cursor: 'pointer',
+                  padding: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                title={showConfirmPassword ? 'Hide password' : 'Show password'}
+              >
+                {showConfirmPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+              </button>
+            }
+            required
+            autoComplete="new-password"
+          />
         </div>
 
         {/* Live Password Strength Meter */}
         {password.length > 0 && (
-          <div style={{ marginTop: -10, marginBottom: 12 }}>
-            <div className="sh-pwd-meter" style={{ height: 3, marginBottom: 4 }}>
-              {[1, 2, 3, 4, 5].map((level) => (
+          <div style={{ marginTop: 2, marginBottom: 14 }}>
+            <div className="sh-pwd-meter-v2">
+              {[1, 2, 3, 4].map((level) => (
                 <div
                   key={level}
-                  className="sh-pwd-bar"
+                  className="sh-pwd-meter-v2-bar"
                   style={{
                     backgroundColor:
-                      pwdScore >= level
+                      pwdScore >= level + 1
                         ? pwdScore <= 2
-                          ? 'var(--sh-danger)'
+                          ? '#EF4444'
                           : pwdScore <= 3
-                          ? 'var(--sh-warning)'
-                          : 'var(--sh-success)'
+                          ? '#F59E0B'
+                          : '#10B981'
                         : 'var(--sh-border)',
                   }}
                 />
               ))}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px', fontSize: '0.72rem', color: 'var(--sh-text-secondary)' }}>
-              <span style={{ color: pwdChecks.length ? 'var(--sh-success)' : 'var(--sh-text-muted)' }}>
-                {pwdChecks.length ? '✓' : '○'} {language === 'hi' ? '8+ अक्षर' : '8+ chars'}
+
+            <div className="sh-pwd-criteria-grid">
+              <span className={`sh-pwd-criteria-pill ${pwdChecks.length ? 'met' : ''}`}>
+                {pwdChecks.length ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? '8+ अक्षर' : '8+ chars'}
               </span>
-              <span style={{ color: pwdChecks.upper ? 'var(--sh-success)' : 'var(--sh-text-muted)' }}>
-                {pwdChecks.upper ? '✓' : '○'} {language === 'hi' ? 'बड़ा अक्षर (Uppercase)' : 'Uppercase'}
+              <span className={`sh-pwd-criteria-pill ${pwdChecks.upper ? 'met' : ''}`}>
+                {pwdChecks.upper ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'बड़ा अक्षर' : 'Uppercase'}
               </span>
-              <span style={{ color: pwdChecks.lower ? 'var(--sh-success)' : 'var(--sh-text-muted)' }}>
-                {pwdChecks.lower ? '✓' : '○'} {language === 'hi' ? 'छोटा अक्षर (Lowercase)' : 'Lowercase'}
+              <span className={`sh-pwd-criteria-pill ${pwdChecks.lower ? 'met' : ''}`}>
+                {pwdChecks.lower ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'छोटा अक्षर' : 'Lowercase'}
               </span>
-              <span style={{ color: pwdChecks.number ? 'var(--sh-success)' : 'var(--sh-text-muted)' }}>
-                {pwdChecks.number ? '✓' : '○'} {language === 'hi' ? 'संख्या (Number)' : 'Number'}
+              <span className={`sh-pwd-criteria-pill ${pwdChecks.number ? 'met' : ''}`}>
+                {pwdChecks.number ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'संख्या' : 'Number'}
               </span>
-              <span style={{ color: pwdChecks.special ? 'var(--sh-success)' : 'var(--sh-text-muted)' }}>
-                {pwdChecks.special ? '✓' : '○'} {language === 'hi' ? 'विशेष चिन्ह (Special)' : 'Special char'}
+              <span className={`sh-pwd-criteria-pill ${pwdChecks.special ? 'met' : ''}`}>
+                {pwdChecks.special ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'विशेष चिन्ह' : 'Special char'}
               </span>
             </div>
           </div>
         )}
 
-        {/* Terms Checkbox */}
-        <div style={{ margin: '8px 0 16px 0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        {/* Terms & Conditions Checkbox */}
+        <div className="sh-register-terms-group">
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
             <input
               type="checkbox"
               id="terms"
@@ -446,83 +499,81 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
                   });
                 }
               }}
-              style={{ accentColor: 'var(--sh-primary)', cursor: 'pointer', width: 16, height: 16 }}
+              style={{
+                accentColor: 'var(--sh-primary)',
+                cursor: 'pointer',
+                width: 17,
+                height: 17,
+                marginTop: 2,
+                flexShrink: 0,
+              }}
             />
-            <label htmlFor="terms" style={{ fontSize: '0.8125rem', color: 'var(--sh-text-secondary)', cursor: 'pointer' }}>
-              {t('auth.terms_agreement', "I agree to ServiceHub's Terms of Service and Privacy Policy.")} <span style={{ color: '#E11D48', marginLeft: 2, fontWeight: 700 }} title="Required" aria-hidden="true">*</span>
+            <label
+              htmlFor="terms"
+              style={{
+                fontSize: '0.8125rem',
+                color: 'var(--sh-text-secondary)',
+                cursor: 'pointer',
+                lineHeight: 1.45,
+              }}
+            >
+              {t('auth.terms_agreement', "I agree to ServiceHub's Terms of Service and Privacy Policy.")}{' '}
+              <span style={{ color: '#E11D48', marginLeft: 2, fontWeight: 700 }} title="Required">*</span>
             </label>
           </div>
           {touched.termsAccepted && fieldErrors.termsAccepted && (
-            <span className="sh-form-error" style={{ marginTop: 4 }}>
-              <AlertCircle size={14} />
+            <span className="sh-form-error" style={{ marginTop: 6 }}>
+              <AlertCircle size={14} style={{ flexShrink: 0 }} />
               <span>{fieldErrors.termsAccepted}</span>
             </span>
           )}
         </div>
 
-        {/* Conditional Create Account Button */}
-        {isFormFullyValid ? (
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            style={{
-              width: '100%',
-              padding: '12px 20px',
-              fontWeight: 700,
-              fontSize: '0.9375rem',
-              backgroundColor: '#E11D48',
-              borderColor: '#E11D48',
-              boxShadow: '0 4px 16px rgba(225, 29, 72, 0.38)',
-              animation: 'fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-            isLoading={isLoading}
-            id="register-submit-btn"
-          >
-            {isLoading ? (language === 'hi' ? 'Verification Code भेजा जा रहा है...' : 'Sending Verification Code...') : t('auth.create_account', 'Create Account')}
-          </Button>
-        ) : (
-          <div
-            style={{
-              padding: '12px 16px',
-              borderRadius: 'var(--sh-radius-md)',
-              backgroundColor: 'rgba(255, 241, 244, 0.85)',
-              border: '1.5px dashed rgba(225, 29, 72, 0.28)',
-              textAlign: 'center',
-              color: 'var(--sh-text-secondary)',
-              fontSize: '0.84rem',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 6,
-            }}
-            id="register-completion-guidance"
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#E11D48', fontWeight: 600, fontSize: '0.84rem' }}>
-              <ShieldCheck size={16} />
-              <span>{t('auth.complete_all_fields', 'Please complete all required fields correctly to reveal Create Account button')}</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', maxWidth: 280, marginTop: 2 }}>
-              <div style={{ flex: 1, height: 5, backgroundColor: 'rgba(225, 29, 72, 0.12)', borderRadius: 9999, overflow: 'hidden' }}>
-                <div
-                  style={{
-                    height: '100%',
-                    width: `${Math.round((validFieldsCount / totalFields) * 100)}%`,
-                    backgroundColor: '#E11D48',
-                    borderRadius: 9999,
-                    transition: 'width 0.25s ease',
-                  }}
-                />
-              </div>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#E11D48' }}>
-                {validFieldsCount}/{totalFields} {t('auth.completed', 'Completed')}
+        {/* Primary Action Button: Real Disabled State until Form is Valid */}
+        <Button
+          type="submit"
+          variant={isFormFullyValid ? 'primary' : 'secondary'}
+          size="lg"
+          fullWidth
+          disabled={!isFormFullyValid || isLoading}
+          isLoading={isLoading}
+          id="register-submit-btn"
+          className={`sh-register-submit-btn ${!isFormFullyValid ? 'disabled' : ''}`}
+        >
+          {isLoading ? (
+            language === 'hi' ? 'सत्यापन कोड भेजा जा रहा है...' : 'Verifying & Sending OTP...'
+          ) : (
+            <>
+              <span style={{ fontWeight: 700, letterSpacing: '0.02em' }}>
+                {language === 'hi' ? 'आगे बढ़ें और खाता बनाएं' : 'CONTINUE & CREATE ACCOUNT'}
               </span>
-            </div>
-          </div>
-        )}
+              <ArrowRight size={17} />
+            </>
+          )}
+        </Button>
+
+        {/* Credible, Restrained Trust Note (No unsupported claims) */}
+        <div className="sh-register-trust-note">
+          <Lock size={12} style={{ flexShrink: 0 }} />
+          <span>
+            {language === 'hi'
+              ? 'सुरक्षित खाता निर्माण • आपकी जानकारी सुरक्षित है'
+              : 'Secure account creation • Your information is protected'}
+          </span>
+        </div>
       </form>
 
-      <div style={{ marginTop: 14, textAlign: 'center', fontSize: '0.84rem', color: 'var(--sh-text-secondary)' }}>
+      {/* Already Have an Account Link */}
+      <div
+        style={{
+          marginTop: 18,
+          paddingTop: 14,
+          borderTop: '1px solid var(--sh-border)',
+          textAlign: 'center',
+          fontSize: '0.84rem',
+          color: 'var(--sh-text-secondary)',
+        }}
+      >
         {t('auth.already_have_account', 'Already have an account?')}{' '}
         <button
           onClick={() => onNavigate('login')}
@@ -533,11 +584,13 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             fontWeight: 700,
             cursor: 'pointer',
             padding: 0,
+            fontSize: '0.84rem',
           }}
         >
           {t('auth.login', 'Sign in')}
         </button>
       </div>
-    </>
+    </div>
   );
 };
+

@@ -26,7 +26,7 @@ export const queryServicesSchema = z.object({
   location: z.string().optional().transform(v => (v === '' ? undefined : v)),
   city: z.string().optional().transform(v => (v === '' ? undefined : v)),
   page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(50).default(12),
+  limit: z.coerce.number().int().positive().max(100).default(50),
   sortBy: z
     .enum(['price_asc', 'price_desc', 'name', 'duration', ''])
     .optional()

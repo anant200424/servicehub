@@ -630,4 +630,22 @@ export const hi: Record<string, string> = {
     'common.save': 'Save करें',
     'common.cancel': 'Cancel करें',
     'common.loading': 'लोड हो रहा है...',
+
+    // ==========================================
+    // 38. ENTERPRISE VIDEO & FAQ SECTIONS
+    // ==========================================
+    'help_video.tag': 'ServiceHub वीडियो गाइड',
+    'help_video.heading': 'मदद चाहिए? देखें ServiceHub कैसे काम करता है',
+    'help_video.subtitle': 'सिर्फ कुछ मिनटों में जानें कि अपनी होम सर्विस को कैसे बुक, मैनेज और ट्रैक करें।',
+    'help_video.watch': 'वीडियो देखें',
+    'help_video.quick_help': 'त्वरित सहायता',
+    'help_video.view_all': 'सभी सहायता वीडियो देखें',
+    'faq.tag': 'कोई प्रश्न है?',
+    'faq.heading': 'अक्सर पूछे जाने वाले सवाल',
+    'faq.subtitle': 'ServiceHub पर बुकिंग और सेवाओं के बारे में वह सब कुछ जो आपको जानना आवश्यक है।',
+    'faq.support_prompt': 'क्या आपके पास कोई अन्य सवाल है?',
+    'faq.contact_support': 'सपोर्ट टीम से बात करें',
+    'footer.follow': 'ServiceHub को फ़ॉलो करें',
+    'footer.visit_help_center': 'सहायता केंद्र देखें →',
 };
+

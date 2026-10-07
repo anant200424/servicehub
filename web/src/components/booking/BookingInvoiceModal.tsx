@@ -54,10 +54,10 @@ export const BookingInvoiceModal: React.FC<BookingInvoiceModalProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid var(--sh-border)', paddingBottom: 16, marginBottom: 20 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-              <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#E11D48', letterSpacing: '-0.03em' }}>
+              <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#E91E63', letterSpacing: '-0.03em' }}>
                 ServiceHub
               </span>
-              <span style={{ fontSize: '0.65rem', backgroundColor: '#FFF1F2', color: '#E11D48', padding: '2px 8px', borderRadius: 9999, fontWeight: 700 }}>
+              <span style={{ fontSize: '0.65rem', backgroundColor: '#FFF5F8', color: '#E91E63', padding: '2px 8px', borderRadius: 9999, fontWeight: 700 }}>
                 TAX INVOICE
               </span>
             </div>
@@ -75,7 +75,7 @@ export const BookingInvoiceModal: React.FC<BookingInvoiceModalProps> = ({
             <div style={{ fontSize: '0.72rem', color: 'var(--sh-text-muted)', textTransform: 'uppercase' }}>
               {language === 'hi' ? 'Invoice Number' : 'Invoice Number'}
             </div>
-            <div style={{ fontWeight: 800, fontSize: '0.95rem', fontFamily: 'monospace', color: '#E11D48' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.95rem', fontFamily: 'monospace', color: '#E91E63' }}>
               INV-2026-{createdBooking?.bookingNumber?.slice(-6) || Date.now().toString().slice(-6)}
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--sh-text-muted)', marginTop: 4 }}>
@@ -161,11 +161,11 @@ export const BookingInvoiceModal: React.FC<BookingInvoiceModalProps> = ({
               <td style={{ padding: '8px 12px', textAlign: 'center', fontFamily: 'monospace', color: 'var(--sh-text-muted)' }}>—</td>
               <td style={{ padding: '8px 12px', textAlign: 'right', color: 'var(--sh-text-secondary)' }}>₹{(taxes / 2).toFixed(2)}</td>
             </tr>
-            <tr style={{ backgroundColor: 'rgba(225, 29, 72, 0.04)' }}>
+            <tr style={{ backgroundColor: 'rgba(233, 30, 99, 0.04)' }}>
               <td colSpan={2} style={{ padding: '12px', fontWeight: 800, fontSize: '0.95rem' }}>
                 {language === 'hi' ? 'कुल चुकाई गई रकम (सभी Taxes सहित)' : 'Total Amount Paid (Inclusive of all taxes)'}
               </td>
-              <td style={{ padding: '12px', textAlign: 'right', fontWeight: 800, fontSize: '1.15rem', color: '#E11D48' }}>₹{totalAuthoritativeAmount}.00</td>
+              <td style={{ padding: '12px', textAlign: 'right', fontWeight: 800, fontSize: '1.15rem', color: '#E91E63' }}>₹{totalAuthoritativeAmount}.00</td>
             </tr>
           </tbody>
         </table>

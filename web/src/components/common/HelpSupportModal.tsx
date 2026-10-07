@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal } from './Modal.js';
+import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
+import { CreateTicketModal } from '../support/CreateTicketModal.js';
 import {
   PhoneCall,
   MessageCircle,
@@ -45,8 +47,11 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
   onNavigate,
   initialTopic = 'FAQS',
 }) => {
+  const { theme, language } = useThemeLanguage();
+  const isDark = theme === 'dark';
   const [activeTopic, setActiveTopic] = useState<HelpTopicType>(initialTopic);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isCreateTicketOpen, setIsCreateTicketOpen] = useState(false);
 
   useEffect(() => {
     if (initialTopic) {
@@ -383,8 +388,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
 
               <div
                 onClick={() => {
-                  onClose();
-                  if (onNavigate) onNavigate('customer-bookings');
+                  setIsCreateTicketOpen(true);
                 }}
                 style={{
                   display: 'flex',
@@ -578,6 +582,16 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
           </button>
         </div>
       </div>
+
+      <CreateTicketModal
+        isOpen={isCreateTicketOpen}
+        onClose={() => setIsCreateTicketOpen(false)}
+        onTicketCreated={() => {
+          setIsCreateTicketOpen(false);
+          onClose();
+        }}
+        isDark={isDark}
+      />
     </Modal>
   );
 };

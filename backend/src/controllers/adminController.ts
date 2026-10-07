@@ -144,5 +144,77 @@ export class AdminController {
       next(error);
     }
   }
+
+  public static async getOperationsOverview(_req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = await AdminService.getOperationsOverview();
+      return sendSuccess(res, data);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getOperationalAlerts(_req: Request, res: Response, next: NextFunction) {
+    try {
+      const alerts = await AdminService.getOperationalAlerts();
+      return sendSuccess(res, alerts);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async globalSearch(req: Request, res: Response, next: NextFunction) {
+    try {
+      const q = req.query.q as string;
+      const limit = req.query.limit ? parseInt(req.query.limit as string, 10) : 10;
+      const results = await AdminService.globalSearch({ q, limit });
+      return sendSuccess(res, results);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getBookingTimeline(req: Request, res: Response, next: NextFunction) {
+    try {
+      const timelineData = await AdminService.getBookingTimeline(req.params.id);
+      return sendSuccess(res, timelineData);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getProviderPerformance(req: Request, res: Response, next: NextFunction) {
+    try {
+      const performance = await AdminService.getProviderPerformance(req.params.id);
+      return sendSuccess(res, performance);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getSystemHealth(_req: Request, res: Response, next: NextFunction) {
+    try {
+      const health = await AdminService.getSystemHealth();
+      return sendSuccess(res, health);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async exportCsv(req: Request, res: Response, next: NextFunction) {
+    try {
+      const entity = req.params.entity;
+      const csv = await AdminService.exportEntityCsv(entity, req.query);
+      const dateStr = new Date().toISOString().split('T')[0];
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="ServiceHub_${entity}_${dateStr}.csv"`
+      );
+      return res.status(200).send('\uFEFF' + csv);
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 

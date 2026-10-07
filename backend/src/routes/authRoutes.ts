@@ -17,7 +17,9 @@ export const authRouter = Router();
 
 // OTP-based registration flow (Zero-leakage)
 authRouter.post('/register-send-otp', authLimiter, validate(registerSchema), AuthController.sendRegistrationOtp);
+authRouter.post('/initiate-register', authLimiter, validate(registerSchema), AuthController.sendRegistrationOtp);
 authRouter.post('/register-verify-otp', authLimiter, validate(verifyOtpSchema), AuthController.verifyRegistrationOtp);
+authRouter.post('/verify-register', authLimiter, validate(verifyOtpSchema), AuthController.verifyRegistrationOtp);
 authRouter.post('/resend-otp', authLimiter, validate(resendOtpSchema), AuthController.resendRegistrationOtp);
 
 authRouter.post('/register', authLimiter, validate(registerSchema), AuthController.register);

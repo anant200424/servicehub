@@ -130,6 +130,7 @@ export const EnterpriseServiceFilterSidebar: React.FC<EnterpriseServiceFilterSid
     { slug: 'plumbing', label: 'Plumbing & Drainage Care', labelHi: 'प्लंबिंग एवं पाइप रिपेयर', countKey: 'plumbing' },
     { slug: 'haircut-grooming', label: 'Salon & Spa for Men / Women', labelHi: 'सैलून एवं स्पा केयर', countKey: 'haircut-grooming' },
     { slug: 'pest-control', label: 'Pest Control & Disinfection', labelHi: 'पेस्ट कंट्रोल सुरक्षा', countKey: 'pest-control' },
+    { slug: 'carpentry', label: 'Carpentry & Furniture Repair', labelHi: 'बढ़ई एवं फर्नीचर रिपेयर', countKey: 'carpentry' },
   ];
 
   const visibleCategories = showAllCategories ? categoryItems : categoryItems.slice(0, 4);
@@ -161,7 +162,7 @@ export const EnterpriseServiceFilterSidebar: React.FC<EnterpriseServiceFilterSid
     <aside
       className="sh-enterprise-filter-sidebar"
       style={{
-        width: isMobileDrawer ? '100%' : 290,
+        width: '100%',
         backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
         borderRadius: isMobileDrawer ? 0 : 18,
         border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
@@ -173,12 +174,11 @@ export const EnterpriseServiceFilterSidebar: React.FC<EnterpriseServiceFilterSid
         flexDirection: 'column',
         gap: 20,
         boxSizing: 'border-box',
-        height: isMobileDrawer ? 'auto' : 'fit-content',
-        maxHeight: isMobileDrawer ? 'none' : 'calc(100vh - 100px)',
+        height: isMobileDrawer ? 'auto' : '100%',
+        maxHeight: isMobileDrawer ? 'none' : '100%',
         overflowY: isMobileDrawer ? 'visible' : 'auto',
         overscrollBehavior: 'contain',
-        position: isMobileDrawer ? 'relative' : 'sticky',
-        top: isMobileDrawer ? 'auto' : 84,
+        position: 'relative',
       }}
     >
       {/* 1. Header Bar with Clear All */}

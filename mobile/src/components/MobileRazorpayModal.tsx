@@ -161,22 +161,22 @@ export const MobileRazorpayModal: React.FC<MobileRazorpayModalProps> = ({
               {/* Payment Methods Tab */}
               <Text style={styles.sectionLabel}>Select Payment Method</Text>
               <View style={styles.methodTabs}>
-                {[
+                {([
                   { id: 'UPI', label: 'UPI / QR', icon: 'phone-portrait-outline' },
                   { id: 'CARD', label: 'Cards', icon: 'card-outline' },
                   { id: 'NETBANKING', label: 'NetBanking', icon: 'business-outline' },
                   { id: 'COD', label: 'Doorstep', icon: 'cash-outline' },
-                ].map((m) => {
+                ] as const).map((m) => {
                   const isSelected = selectedMethod === m.id;
                   return (
                     <TouchableOpacity
                       key={m.id}
                       style={[styles.methodTab, isSelected && styles.methodTabActive]}
-                      onPress={() => setSelectedMethod(m.id as any)}
+                      onPress={() => setSelectedMethod(m.id)}
                       activeOpacity={0.7}
                     >
                       <Ionicons
-                        name={m.icon as any}
+                        name={m.icon}
                         size={15}
                         color={isSelected ? Colors.primary : Colors.textSecondary}
                         style={{ marginBottom: 3 }}
@@ -194,18 +194,18 @@ export const MobileRazorpayModal: React.FC<MobileRazorpayModalProps> = ({
                 <View style={styles.methodBody}>
                   <Text style={styles.methodSub}>Instant UPI Payment via Mobile Apps:</Text>
                   <View style={styles.upiGrid}>
-                    {[
+                    {([
                       { id: 'GPAY', name: 'Google Pay' },
                       { id: 'PHONEPE', name: 'PhonePe' },
                       { id: 'PAYTM', name: 'Paytm UPI' },
                       { id: 'OTHER', name: 'BHIM / Any UPI' },
-                    ].map((app) => {
+                    ] as const).map((app) => {
                       const isSelected = selectedUpiApp === app.id;
                       return (
                         <TouchableOpacity
                           key={app.id}
                           style={[styles.upiAppCard, isSelected && styles.upiAppCardActive]}
-                          onPress={() => setSelectedUpiApp(app.id as any)}
+                          onPress={() => setSelectedUpiApp(app.id)}
                           activeOpacity={0.7}
                         >
                           <Ionicons

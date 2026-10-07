@@ -21,7 +21,8 @@ export class RealtimeService {
     // Send periodic SSE comment heartbeat every 25 seconds to prevent proxy timeouts
     this.heartbeatInterval = setInterval(() => {
       this.broadcastHeartbeat();
-    }, 25000);
+    }, 25000).unref();
+
   }
 
   public static getInstance(): RealtimeService {
@@ -56,6 +57,10 @@ export class RealtimeService {
     res.on('close', () => {
       this.removeSubscriber(id);
     });
+  }
+
+  public getSubscriberCount(): number {
+    return this.subscribers.size;
   }
 
   /**

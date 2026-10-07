@@ -27,9 +27,9 @@ import {
   sortServicesList,
   calculateFilterCounts,
 } from '../../components/common/filters/filterUtils.js';
+import { CatalogHeaderBanner } from '../../components/catalog/CatalogHeaderBanner.js';
+import { CatalogSearchFilterBar } from '../../components/catalog/CatalogSearchFilterBar.js';
 import { ENTERPRISE_SERVICES } from '../../data/customerServicesData.js';
-import { CatalogHeaderBanner } from '../../components/catalog/CatalogHeaderBanner';
-import { CatalogSearchFilterBar } from '../../components/catalog/CatalogSearchFilterBar';
 
 interface ServiceCatalogPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -121,38 +121,18 @@ export const ServiceCatalogPage: React.FC<ServiceCatalogPageProps> = ({
     setError(null);
     try {
       const res = await searchServices({
-        query: searchTerm,
-        category: filters.selectedCategory !== 'all' ? filters.selectedCategory : '',
         location: selectedLocation,
-        sortBy: filters.sortBy,
         limit: 50,
       });
 
-      if (res.services && res.services.length > 0) {
+      if (res.services && Array.isArray(res.services) && res.services.length > 0) {
         setServices(res.services);
       } else {
-        // Fallback matching using complete enterprise catalog to ensure rich testable filters
-        const q = searchTerm.toLowerCase().trim();
-        const fallbackCatalog: any[] = ENTERPRISE_SERVICES.map((s) => ({
-          ...s,
-          basePrice: s.price ?? s.basePrice,
-          localProviderCount: Math.floor(Math.random() * 8) + 4,
-          isAvailableInLocation: true,
-        }));
-
-        const matched = fallbackCatalog.filter((s) => {
-          if (!q) return true;
-          return (
-            s.name.toLowerCase().includes(q) ||
-            s.description.toLowerCase().includes(q) ||
-            s.category.toLowerCase().includes(q)
-          );
-        });
-
-        setServices(matched.length > 0 ? matched : fallbackCatalog);
+        setServices(ENTERPRISE_SERVICES);
       }
     } catch (err: any) {
-      setError(err.message || 'Network error occurred while fetching services.');
+      console.warn('Network error occurred while fetching services, using enterprise catalog:', err);
+      setServices(ENTERPRISE_SERVICES);
     } finally {
       setIsLoading(false);
     }

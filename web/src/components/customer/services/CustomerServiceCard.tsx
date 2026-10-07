@@ -36,30 +36,28 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
       onClick={() => onSelectService(service)}
       style={{
         backgroundColor: isDark ? '#162032' : '#FFFFFF',
-        borderRadius: 20,
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+        borderRadius: 14,
+        border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.3)' : '0 2px 10px rgba(0,0,0,0.03)',
-        transition: 'all 0.22s ease',
+        boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.3)' : '0 1px 3px rgba(0, 0, 0, 0.04)',
+        transition: 'all 0.18s ease',
         cursor: 'pointer',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-4px)';
-        e.currentTarget.style.borderColor = '#E11D48';
-        e.currentTarget.style.boxShadow = '0 10px 24px rgba(225,29,72,0.12)';
+        e.currentTarget.style.transform = 'translateY(-2px)';
+        e.currentTarget.style.boxShadow = isDark ? '0 4px 12px rgba(0,0,0,0.4)' : '0 4px 12px rgba(0, 0, 0, 0.06)';
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.borderColor = isDark ? '#1E293B' : '#EEF2F6';
-        e.currentTarget.style.boxShadow = isDark ? '0 4px 14px rgba(0,0,0,0.3)' : '0 2px 10px rgba(0,0,0,0.03)';
+        e.currentTarget.style.transform = 'none';
+        e.currentTarget.style.boxShadow = isDark ? '0 1px 3px rgba(0,0,0,0.3)' : '0 1px 3px rgba(0, 0, 0, 0.04)';
       }}
     >
       <div>
         {/* Image Header */}
-        <div style={{ position: 'relative', height: 175, backgroundColor: '#0F172A', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height: 140, backgroundColor: '#0F172A', overflow: 'hidden' }}>
           <img
             src={imageSrc}
             alt={service.name}
@@ -84,15 +82,15 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
           <span
             style={{
               position: 'absolute',
-              top: 12,
-              left: 12,
+              top: 10,
+              left: 10,
               backgroundColor: 'rgba(15, 23, 42, 0.85)',
               backdropFilter: 'blur(6px)',
               color: '#FFFFFF',
-              fontSize: '0.6875rem',
+              fontSize: '0.625rem',
               fontWeight: 700,
-              padding: '4px 9px',
-              borderRadius: 8,
+              padding: '3px 8px',
+              borderRadius: 6,
               border: '1px solid rgba(255,255,255,0.12)',
             }}
           >
@@ -109,10 +107,10 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
             aria-label="Save to favorites"
             style={{
               position: 'absolute',
-              top: 12,
-              right: 12,
-              width: 36,
-              height: 36,
+              top: 10,
+              right: 10,
+              width: 32,
+              height: 32,
               borderRadius: '50%',
               backgroundColor: isDark ? 'rgba(15,23,42,0.9)' : 'rgba(255,255,255,0.95)',
               backdropFilter: 'blur(6px)',
@@ -128,9 +126,9 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
             onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
           >
             <Heart
-              size={18}
-              color={isFavorite ? '#E11D48' : '#94A3B8'}
-              fill={isFavorite ? '#E11D48' : 'none'}
+              size={16}
+              color={isFavorite ? '#E91E63' : '#94A3B8'}
+              fill={isFavorite ? '#E91E63' : 'none'}
             />
           </button>
 
@@ -138,38 +136,38 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
           <div
             style={{
               position: 'absolute',
-              bottom: 10,
-              left: 12,
+              bottom: 8,
+              left: 10,
               display: 'flex',
               alignItems: 'center',
               gap: 4,
               backgroundColor: 'rgba(15, 23, 42, 0.8)',
-              padding: '3px 8px',
-              borderRadius: 6,
-              fontSize: '0.6875rem',
+              padding: '2px 7px',
+              borderRadius: 5,
+              fontSize: '0.625rem',
               fontWeight: 700,
               color: '#34D399',
             }}
           >
-            <Zap size={12} />
+            <Zap size={11} />
             <span>30m Express ETA</span>
           </div>
         </div>
 
         {/* Card Body */}
-        <div style={{ padding: '16px 18px 0 18px' }}>
+        <div style={{ padding: '12px 14px 0 14px' }}>
           {/* Rating & Duration */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <Star size={14} fill="#F59E0B" color="#F59E0B" />
-              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: isDark ? '#F1F5F9' : '#1E293B' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+              <Star size={12} fill="#F59E0B" color="#F59E0B" />
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033' }}>
                 {displayRating}
               </span>
             </div>
-            <span style={{ fontSize: '0.74rem', color: '#94A3B8' }}>
-              ({displayReviews} verified reviews)
+            <span style={{ fontSize: '0.7rem', color: '#8A93A3' }}>
+              ({displayReviews} reviews)
             </span>
-            <span style={{ fontSize: '0.74rem', color: '#94A3B8', marginLeft: 'auto', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.7rem', color: isDark ? '#94A3B8' : '#5F6878', marginLeft: 'auto', fontWeight: 600 }}>
               ⏱️ {displayDuration}
             </span>
           </div>
@@ -177,11 +175,11 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
           {/* Title */}
           <h4
             style={{
-              fontSize: '1rem',
-              fontWeight: 800,
-              color: isDark ? '#F1F5F9' : '#1E293B',
-              margin: '0 0 6px 0',
-              lineHeight: 1.35,
+              fontSize: '0.88rem',
+              fontWeight: 700,
+              color: isDark ? '#F8FAFC' : '#172033',
+              margin: '0 0 4px 0',
+              lineHeight: 1.3,
             }}
           >
             {service.name}
@@ -190,13 +188,16 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
           {/* Description */}
           <p
             style={{
-              fontSize: '0.78rem',
-              color: isDark ? '#94A3B8' : '#64748B',
+              fontSize: '0.75rem',
+              color: isDark ? '#94A3B8' : '#5F6878',
               margin: 0,
-              lineHeight: 1.45,
-              height: 42,
+              lineHeight: 1.4,
+              height: 34,
               overflow: 'hidden',
               textOverflow: 'ellipsis',
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
             }}
           >
             {service.description}
@@ -207,23 +208,22 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
       {/* Footer / Price & CTA */}
       <div
         style={{
-          padding: '16px 18px',
+          padding: '10px 14px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderTop: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-          marginTop: 16,
+          borderTop: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
+          marginTop: 10,
         }}
       >
         <div>
-          <span style={{ fontSize: '0.6875rem', color: '#94A3B8', textTransform: 'uppercase', display: 'block', fontWeight: 700 }}>
-            {language === 'hi' ? 'मानक शुरुआती शुल्क' : 'Standard Base Rate'}
+          <span style={{ fontSize: '0.625rem', color: '#8A93A3', textTransform: 'uppercase', display: 'block', fontWeight: 700 }}>
+            {language === 'hi' ? 'शुरुआती शुल्क' : 'Starting from'}
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 3 }}>
-            <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#E11D48' }}>
+            <span style={{ fontSize: '1.05rem', fontWeight: 800, color: '#E91E63' }}>
               ₹{displayPrice.toLocaleString('en-IN')}
             </span>
-            <span style={{ fontSize: '0.72rem', color: '#94A3B8' }}>onwards</span>
           </div>
         </div>
 
@@ -234,25 +234,24 @@ export const CustomerServiceCard: React.FC<CustomerServiceCardProps> = ({
             onSelectService(service);
           }}
           style={{
-            padding: '10px 16px',
-            borderRadius: 12,
+            padding: '6px 12px',
+            borderRadius: 7,
             border: 'none',
-            backgroundColor: '#E11D48',
+            backgroundColor: '#E91E63',
             color: '#FFFFFF',
             fontWeight: 700,
-            fontSize: '0.8125rem',
+            fontSize: '0.75rem',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: 6,
-            boxShadow: '0 4px 10px rgba(225,29,72,0.22)',
-            transition: 'all 0.15s ease',
+            gap: 5,
+            transition: 'background-color 0.15s ease',
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#BE123C')}
-          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#E11D48')}
+          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#C2185B')}
+          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#E91E63')}
         >
           <span>{language === 'hi' ? 'विशेषज्ञ चुनें' : 'Choose Specialist'}</span>
-          <ArrowRight size={14} />
+          <ArrowRight size={13} />
         </button>
       </div>
     </div>

@@ -25,11 +25,13 @@ export const AdminSettingsSecurity: React.FC<AdminSettingsSecurityProps> = ({
   return (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: 20 }}>
                   <div
+                    className="sh-admin-card"
                     style={{
-                      backgroundColor: isDark ? '#162032' : '#FFFFFF',
-                      borderRadius: 18,
+                      backgroundColor: isDark ? '#111827' : '#FFFFFF',
+                      borderRadius: 14,
                       padding: 24,
-                      border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                      border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+                      boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 16,
@@ -66,9 +68,9 @@ export const AdminSettingsSecurity: React.FC<AdminSettingsSecurityProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '14px 16px',
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ flex: 1, paddingRight: 16 }}>
@@ -93,9 +95,9 @@ export const AdminSettingsSecurity: React.FC<AdminSettingsSecurityProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '14px 16px',
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ flex: 1, paddingRight: 16 }}>
@@ -120,9 +122,9 @@ export const AdminSettingsSecurity: React.FC<AdminSettingsSecurityProps> = ({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '14px 16px',
-                        borderRadius: 14,
+                        borderRadius: 12,
                         backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                       }}
                     >
                       <div style={{ flex: 1, paddingRight: 16 }}>

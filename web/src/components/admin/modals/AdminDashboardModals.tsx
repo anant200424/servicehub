@@ -9,6 +9,8 @@ import {
   AdminCreateCategoryModal,
   AdminCreateServiceModal,
 } from './index.js';
+import { Customer360Modal } from './Customer360Modal.js';
+import { Provider360Modal } from './Provider360Modal.js';
 import { UserProfileModal } from '../../common/UserProfileModal.js';
 import { EnterpriseExportModal } from '../EnterpriseExportModal.js';
 
@@ -132,17 +134,18 @@ export const AdminDashboardModals: React.FC<AdminDashboardModalsProps> = ({
 }) => {
   return (
     <>
-      <AdminUserDetailModal
+      <Customer360Modal
         isOpen={isUserDetailModalOpen}
         onClose={() => setIsUserDetailModalOpen(false)}
-        user={selectedUserForDetail}
+        userId={selectedUserForDetail?.id || selectedUserForDetail?._id}
+        isDark={isDark}
         onToggleStatus={handleToggleUserStatus}
       />
 
-      <AdminProviderDetailModal
+      <Provider360Modal
         isOpen={isProviderDetailModalOpen}
         onClose={() => setIsProviderDetailModalOpen(false)}
-        provider={selectedProviderForDetail}
+        providerId={selectedProviderForDetail?.id || selectedProviderForDetail?._id}
         isDark={isDark}
         onOpenEdit={(p: any) => {
           setEditingProvider(p);

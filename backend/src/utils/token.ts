@@ -17,7 +17,7 @@ export function generateAccessToken(payload: TokenPayload): string {
     { ...payload, jti: crypto.randomBytes(8).toString('hex') },
     env.ACCESS_TOKEN_SECRET,
     {
-      expiresIn: env.ACCESS_TOKEN_EXPIRATION as any,
+      expiresIn: env.ACCESS_TOKEN_EXPIRATION as jwt.SignOptions['expiresIn'],
     }
   );
 }
@@ -27,7 +27,7 @@ export function generateRefreshToken(payload: TokenPayload, expiresIn?: string |
     { ...payload, jti: crypto.randomBytes(16).toString('hex') },
     env.REFRESH_TOKEN_SECRET,
     {
-      expiresIn: (expiresIn || env.REFRESH_TOKEN_EXPIRATION) as any,
+      expiresIn: (expiresIn || env.REFRESH_TOKEN_EXPIRATION) as jwt.SignOptions['expiresIn'],
     }
   );
 }

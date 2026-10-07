@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,10 +21,12 @@ import { InteractivePaymentModal } from '../../components/payment/InteractivePay
 import { BookingFlowPage } from './BookingFlowPage';
 import { UserProfileModal } from '../../components/common/UserProfileModal';
 import { ServiceDiscoveryMap } from '../../components/map/ServiceDiscoveryMap';
+import { ENTERPRISE_SERVICES, getServiceImageUrl } from '../../data/customerServicesData.js';
 
 // Layout Subcomponents
 import { CustomerSidebar, NavTabType } from '../../components/customer/layout/CustomerSidebar';
 import { CustomerHeader } from '../../components/customer/layout/CustomerHeader';
+import { CustomerMobileBottomNav } from '../../components/customer/layout/CustomerMobileBottomNav';
 
 // Modal Subcomponents
 import { CustomerDashboardModals } from '../../components/customer/modals/CustomerDashboardModals';
@@ -39,7 +41,6 @@ import { CustomerNotificationsTab } from '../../components/customer/tabs/Custome
 import { CustomerProfileTab } from '../../components/customer/tabs/CustomerProfileTab';
 import { CustomerSecurityTab } from '../../components/customer/tabs/CustomerSecurityTab';
 import { CustomerSettingsTab } from '../../components/customer/tabs/CustomerSettingsTab';
-import { ENTERPRISE_SERVICES } from '../../data/customerServicesData';
 
 interface CustomerDashboardPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -64,11 +65,11 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
   const { showToast } = useToast();
   const { language, toggleLanguage, theme, toggleTheme } = useThemeLanguage();
   const isDark = theme === 'dark';
-  const cardBg = isDark ? '#162032' : '#FFFFFF';
-  const subtleBg = isDark ? '#0F172A' : '#F8FAFC';
-  const borderColor = isDark ? '#1E293B' : '#EEF2F6';
-  const textPrimary = isDark ? '#F8FAFC' : '#1E293B';
-  const textSecondary = isDark ? '#94A3B8' : '#64748B';
+  const cardBg = isDark ? '#0F172A' : '#FFFFFF';
+  const subtleBg = isDark ? '#162032' : '#F8FAFC';
+  const borderColor = isDark ? '#1E293B' : '#E8EBF0';
+  const textPrimary = isDark ? '#F8FAFC' : '#172033';
+  const textSecondary = isDark ? '#94A3B8' : '#5F6878';
   const inputBg = isDark ? '#0F172A' : '#FFFFFF';
 
   // Navigation & Checkout State
@@ -104,45 +105,60 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
       id: 'BK-2026-89412',
       serviceName: 'Premium Haircut & Beard Sculpting',
       category: 'Salon & Spa',
-      image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=80',
+      image: '/services/beauty.jpg',
       providerName: 'Vikram Sethi',
       providerPhone: '+91 98765 43210',
+      providerRating: 4.9,
       date: '2026-10-02',
+      createdAt: '2026-10-01T14:30:00Z',
       timeSlot: '02:30 PM - 03:30 PM',
       address: 'Flat 402, Rosewood Apartments, Indiranagar, Bengaluru - 560038',
       amount: 699,
+      price: 699,
+      totalAmount: 699,
       status: 'CONFIRMED',
       paymentStatus: 'PAID',
+      paymentMethod: 'Razorpay / UPI',
       otp: '4892',
     },
     {
       id: 'BK-2026-89304',
       serviceName: 'Master AC Deep Jet Cleaning & Coolant Refill',
-      category: 'AC & Appliances',
-      image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80',
+      category: 'AC & Appliance Repair',
+      image: '/services/ac-jet-cleaning.jpg',
       providerName: 'Rajesh Kumar',
       providerPhone: '+91 91234 56789',
+      providerRating: 4.9,
       date: '2026-09-30',
+      createdAt: '2026-09-29T10:00:00Z',
       timeSlot: '11:00 AM - 12:30 PM',
       address: 'Flat 402, Rosewood Apartments, Indiranagar, Bengaluru - 560038',
       amount: 1499,
+      price: 1499,
+      totalAmount: 1499,
       status: 'IN_PROGRESS',
       paymentStatus: 'PAID',
+      paymentMethod: 'UPI',
       otp: '7231',
     },
     {
       id: 'BK-2026-89110',
       serviceName: 'Whole House Deep Cleaning & Sanitization',
-      category: 'Cleaning',
-      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80',
+      category: 'Deep Cleaning',
+      image: '/services/cleaning.jpg',
       providerName: 'CleanPro Enterprise',
       providerPhone: '+91 99887 76655',
+      providerRating: 4.8,
       date: '2026-09-24',
+      createdAt: '2026-09-23T08:30:00Z',
       timeSlot: '09:00 AM - 01:00 PM',
       address: 'Tower B, 7th Floor, RMZ Infinity Tech Park, Bengaluru - 560016',
       amount: 3499,
+      price: 3499,
+      totalAmount: 3499,
       status: 'COMPLETED',
       paymentStatus: 'PAID',
+      paymentMethod: 'Razorpay',
       otp: '9184',
     },
   ]);
@@ -183,7 +199,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
     }
   };
 
-  // Services Catalog State - Initialized with full Enterprise Catalog (16 items)
+  // Services Catalog State - Dynamic API Driven with resilient Enterprise fallback
   const [servicesList, setServicesList] = useState<any[]>(ENTERPRISE_SERVICES);
 
   // Favorites State - Default to verified favorites
@@ -211,24 +227,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
   // Profile & Address State
   const initialProfileName = user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Morgan';
   const [profileName] = useState(initialProfileName);
-  const [savedAddresses, setSavedAddresses] = useState<any[]>([
-    {
-      id: 'addr-1',
-      tag: 'Home',
-      street: 'Flat 402, Rosewood Apartments, 12th Main',
-      city: 'Indiranagar, Bengaluru',
-      pincode: '560038',
-      isDefault: true,
-    },
-    {
-      id: 'addr-2',
-      tag: 'Office',
-      street: 'Tower B, 7th Floor, RMZ Infinity Tech Park',
-      city: 'Old Madras Road, Bengaluru',
-      pincode: '560016',
-      isDefault: false,
-    },
-  ]);
+  const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
 
   // Address Modal State for Shell
   const [isAddAddressOpen, setIsAddAddressOpen] = useState(false);
@@ -237,33 +236,21 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
   const [newAddrCity, setNewAddrCity] = useState('');
   const [newAddrPincode, setNewAddrPincode] = useState('');
 
-  // Notifications State
-  const [notifications, setNotifications] = useState<any[]>([
-    {
-      id: 'notif-1',
-      title: 'Technician Assigned',
-      desc: 'Vikram Sethi has been assigned to your salon booking',
-      time: '10 mins ago',
-      category: 'BOOKING',
-      unread: true,
-    },
-    {
-      id: 'notif-2',
-      title: 'Special Festive 20% Discount',
-      desc: 'Use code FESTIVE20 for 20% off on all deep cleaning services',
-      time: '2 hours ago',
-      category: 'PROMO',
-      unread: true,
-    },
-  ]);
+  // Notifications State - Dynamic API Driven
+  const [notifications, setNotifications] = useState<any[]>([]);
 
-  // Fetch real services if available and merge with enterprise catalog
+  // Fetch real services, addresses and notifications dynamically from API
   useEffect(() => {
-    async function loadCatalog() {
+    async function loadDashboardData() {
       try {
-        const res = await apiRequest('/services');
-        if (res.success && res.data && Array.isArray(res.data) && res.data.length > 0) {
-          const normalizedBackend = res.data.map((srv: any) => ({
+        const [srvRes, addrRes, notifRes] = await Promise.all([
+          apiRequest('/services?limit=50').catch(() => null),
+          apiRequest('/addresses').catch(() => null),
+          apiRequest('/notifications').catch(() => null),
+        ]);
+
+        if (srvRes?.success && srvRes.data && Array.isArray(srvRes.data) && srvRes.data.length > 0) {
+          const normalizedBackend = srvRes.data.map((srv: any) => ({
             id: srv._id || srv.id,
             _id: srv._id || srv.id,
             name: srv.name,
@@ -277,32 +264,32 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
             rating: srv.rating || 4.9,
             reviews: srv.reviews || 240,
             description: srv.description || 'Verified enterprise doorstep service with certified technicians.',
-            image: srv.imageUrl || srv.image || '/services/cleaning.jpg',
-            imageUrl: srv.imageUrl || srv.image || '/services/cleaning.jpg',
+            image: getServiceImageUrl(srv),
+            imageUrl: getServiceImageUrl(srv),
             featured: srv.featured ?? true,
           }));
+          setServicesList(normalizedBackend);
+        } else {
+          setServicesList(ENTERPRISE_SERVICES);
+        }
 
-          // Merge backend services with Enterprise Services catalog so all 16 services remain accessible
-          const combined: any[] = [...normalizedBackend];
-          ENTERPRISE_SERVICES.forEach((entSrv) => {
-            const exists = combined.some(
-              (c) =>
-                c.id === entSrv.id ||
-                c.name.toLowerCase() === entSrv.name.toLowerCase() ||
-                (c.slug && entSrv.slug && c.slug === entSrv.slug)
-            );
-            if (!exists) {
-              combined.push(entSrv);
-            }
-          });
-          setServicesList(combined);
+        if (addrRes?.success && Array.isArray(addrRes.data)) {
+          setSavedAddresses(addrRes.data);
+        } else {
+          setSavedAddresses([]);
+        }
+
+        if (notifRes?.success && Array.isArray(notifRes.data)) {
+          setNotifications(notifRes.data);
+        } else {
+          setNotifications([]);
         }
       } catch (err) {
-        console.error('Error fetching live services:', err);
+        console.error('Error fetching live customer dashboard data:', err);
       }
     }
-    loadCatalog();
-  }, []);
+    loadDashboardData();
+  }, [user]);
 
   const handleOpenPayment = (booking: any) => {
     setSelectedBookingForPayment(booking);
@@ -369,8 +356,29 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
 
   const activeBooking = bookings.find((b) => ['PENDING', 'ACCEPTED', 'CONFIRMED', 'IN_PROGRESS'].includes(b.status)) || bookings[0];
 
+  const unreadNotificationsCount = useMemo(() => {
+    if (!Array.isArray(notifications)) return 0;
+    return notifications.filter(
+      (n) => n.unread === true || n.read === false || n.isRead === false
+    ).length;
+  }, [notifications]);
+
+  const unreadMessagesCount = 0;
+
+  const displayLocation = useMemo(() => {
+    if (savedAddresses && savedAddresses.length > 0) {
+      const primary = savedAddresses.find((a: any) => a.isDefault) || savedAddresses[0];
+      const streetPrefix = primary.street ? primary.street.split(',')[0].trim() : (primary.tag || 'Home');
+      return `${streetPrefix}, ${primary.city || 'Bengaluru'}`;
+    }
+    if ((user as any)?.city) {
+      return `${(user as any).city}, India`;
+    }
+    return 'Select location';
+  }, [savedAddresses, user]);
+
   return (
-    <div className="sh-dashboard-layout" style={{ display: 'flex', height: '100vh', width: '100%', overflow: 'hidden', backgroundColor: isDark ? '#060B13' : '#FFF5F7' }}>
+    <div className="sh-dashboard-layout sh-customer-dashboard-layout" style={{ display: 'flex', height: '100vh', width: '100%', overflow: 'hidden', backgroundColor: isDark ? '#090D16' : '#F7F8FA' }}>
       {/* 1. Sidebar Navigation (Desktop + Mobile Drawer) */}
       <CustomerSidebar
         language={language}
@@ -385,6 +393,8 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
         user={user}
         profileName={profileName}
         onOpenLogoutModal={() => setIsLogoutModalOpen(true)}
+        unreadMessagesCount={unreadMessagesCount}
+        unreadNotificationsCount={unreadNotificationsCount}
       />
 
       {/* 2. Main Viewport Container */}
@@ -409,10 +419,13 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
           setIsProfileMenuOpen={setIsProfileMenuOpen}
           setIsProfileModalOpen={setIsProfileModalOpen}
           setIsLogoutModalOpen={setIsLogoutModalOpen}
+          unreadNotificationsCount={unreadNotificationsCount}
+          locationText={displayLocation}
+          onOpenAddressModal={() => setIsAddAddressOpen(true)}
         />
 
         {/* Dynamic Main Workspace Router */}
-        <main className="sh-dashboard-content-pad" style={{ flex: 1, padding: '14px 18px 36px 18px', maxWidth: '100%', boxSizing: 'border-box' }}>
+        <main className="sh-dashboard-content-pad" style={{ flex: 1, padding: '10px 14px 28px 14px', maxWidth: '100%', boxSizing: 'border-box' }}>
           {/* TAB 1: EXECUTIVE DASHBOARD OVERVIEW */}
           {activeNav === 'dashboard' && (
             <CustomerDashboardHomeTab
@@ -432,6 +445,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
               setIsAddMoneyOpen={setIsAddMoneyOpen}
               handleOpenPayment={handleOpenPayment}
               showToast={showToast}
+              setSearchFilter={setSearchFilter}
             />
           )}
 
@@ -604,6 +618,9 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
               setSavedAddresses={setSavedAddresses}
               setIsProfileModalOpen={setIsProfileModalOpen}
               showToast={showToast}
+              user={user}
+              walletBalance={walletBalance}
+              onNavigateTab={setActiveNav}
             />
           )}
 
@@ -689,6 +706,14 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
         textSecondary={textSecondary}
         inputBg={inputBg}
         subtleBg={subtleBg}
+      />
+
+      {/* 4. Dedicated Consumer Mobile Bottom Navigation */}
+      <CustomerMobileBottomNav
+        activeNav={activeNav}
+        setActiveNav={setActiveNav}
+        isDark={isDark}
+        unreadMessagesCount={unreadMessagesCount}
       />
     </div>
   );

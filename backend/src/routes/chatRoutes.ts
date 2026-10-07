@@ -17,7 +17,7 @@ function optionalAuth(req: Request, _res: Response, next: NextFunction) {
 
     if (token) {
       const payload = verifyAccessToken(token);
-      (req as any).user = {
+      req.user = {
         id: payload.sub,
         role: payload.role,
         email: payload.email,

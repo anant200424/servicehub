@@ -290,7 +290,7 @@ export const AdminEditProviderModal: React.FC<AdminEditProviderModalProps> = ({
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 24, paddingTop: 16, borderTop: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 24, paddingTop: 16, borderTop: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0' }}>
           <Button
             type="button"
             variant="outline"

@@ -7,12 +7,12 @@ export interface IChatCache extends Document {
   actions?: Array<{
     label: string;
     route?: string;
-    params?: Record<string, any>;
+    params?: Record<string, unknown>;
     actionType?: string;
     query?: string;
   }>;
   intent: string;
-  sources: any[];
+  sources: unknown[];
   createdAt: Date;
 }
 
@@ -46,10 +46,7 @@ const ChatCacheSchema = new Schema<IChatCache>(
       type: String,
       default: 'FAQ',
     },
-    sources: {
-      type: [Schema.Types.Mixed] as any,
-      default: [],
-    },
+    sources: [{ type: Schema.Types.Mixed }],
 
 
     createdAt: {

@@ -197,7 +197,7 @@ export function useChatbotVoice({ onSend, language }: UseChatbotVoiceProps) {
 
   const startListening = () => {
     if (typeof window === 'undefined') return;
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
       setVoiceState('ERROR');
       setVoiceErrorMsg('Speech recognition is not supported in this browser. Please use text input.');

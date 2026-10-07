@@ -120,7 +120,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <div style={{ position: 'absolute', top: 14, left: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <span
               style={{
-                backgroundColor: 'rgba(225, 29, 72, 0.95)',
+                backgroundColor: 'rgba(233, 30, 99, 0.95)',
                 color: '#FFFFFF',
                 padding: '4px 12px',
                 borderRadius: 'var(--sh-radius-full)',

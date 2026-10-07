@@ -553,10 +553,18 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({
         return;
       }
 
-      if (action.route === 'services' || action.route === 'categories') {
+      if (action.route === 'services_catalog_drawer') {
         const cat = action.params?.category || 'all';
         setDrawerCategory(cat);
         setInChatSheet('SERVICES_CATALOG');
+        return;
+      }
+
+      if (action.route === 'services' || action.route === 'categories') {
+        const cat = action.params?.category || '';
+        // Real production assistant: Send conversational query to Nova to respond inline with service cards
+        const queryText = action.query || action.label || (cat ? `${cat} services` : 'services');
+        handleSend(queryText);
         return;
       }
 
@@ -621,8 +629,12 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({
             isHindi={isHindi}
             language={effectiveLanguage}
             setLanguage={(lang) => {
-              setNovaLangMode(lang as any);
-              setDetectedLang(lang as any);
+              if (lang === 'auto' || lang === 'en' || lang === 'hi') {
+                setNovaLangMode(lang);
+              }
+              if (lang === 'en' || lang === 'hi') {
+                setDetectedLang(lang);
+              }
               localStorage.setItem('sh_nova_lang_mode', lang);
             }}
             novaLangMode={novaLangMode}

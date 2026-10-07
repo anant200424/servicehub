@@ -17,9 +17,9 @@ async function request(path: string, options: { method?: string; token?: string;
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
 
-  const json = await res.json() as any;
+  const json = (await res.json()) as Record<string, unknown>;
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} on ${path}: ${json.message || JSON.stringify(json)}`);
+    throw new Error(`HTTP ${res.status} on ${path}: ${String(json.message || JSON.stringify(json))}`);
   }
   return json;
 }
@@ -29,7 +29,7 @@ async function runLiveE2E() {
 
   // Step 1: Health check
   const healthRes = await fetch('http://localhost:5000/health');
-  const health = await healthRes.json() as any;
+  const health = (await healthRes.json()) as { status?: string };
   assert.equal(health.status, 'UP', 'Health check should be UP');
   console.log('✓ Step 1: Backend Health Check PASSED');
 

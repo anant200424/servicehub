@@ -36,12 +36,12 @@ export class KnowledgeController {
         });
       }
 
-      const userId = (req as any).user?.id || (req as any).user?._id;
+      const userId = req.user?.id;
       const doc = await knowledgeService.ingestDocument(
         file.buffer,
         file.originalname,
         file.mimetype,
-        userId ? String(userId) : undefined
+        userId
       );
 
       return res.status(201).json({

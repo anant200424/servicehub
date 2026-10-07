@@ -21,6 +21,14 @@ import { formatHumanFriendlyDate, formatHumanFriendlyTimeSlot, formatFriendlySch
 
 export type ToolRiskLevel = 'READ' | 'LOW_RISK_WRITE' | 'CONFIRMATION_REQUIRED' | 'HIGH_RISK';
 
+function getDocField<T = string>(obj: unknown, field: string, fallback: T): T {
+  if (obj && typeof obj === 'object' && field in obj) {
+    const val = (obj as Record<string, unknown>)[field];
+    return (val !== undefined && val !== null ? val : fallback) as T;
+  }
+  return fallback;
+}
+
 export interface IAgentContext {
   userId?: string;
   userRole?: string;
@@ -199,8 +207,8 @@ export class ToolRegistry {
             basePrice: data.service.basePrice,
             durationMinutes: data.service.durationMinutes,
             description: data.service.description,
-            included: (data.service as any).included || ['Standard inspection', 'Tools & equipment included', '30-day warranty'],
-            excluded: (data.service as any).excluded || ['Replacement spare parts costs'],
+            included: getDocField<string[]>(data.service, 'included', ['Standard inspection', 'Tools & equipment included', '30-day warranty']),
+            excluded: getDocField<string[]>(data.service, 'excluded', ['Replacement spare parts costs']),
           },
           providerCount: data.providers.length,
           topProviders: data.providers.slice(0, 3).map((p: any) => ({
@@ -424,17 +432,17 @@ export class ToolRegistry {
         const { booking } = await BookingService.getBookingById(targetId, userScope);
 
         return {
-          id: (booking._id || (booking as any).id)?.toString() || '',
+          id: booking._id ? booking._id.toString() : '',
           bookingNumber: booking.bookingNumber,
-          serviceName: (booking.serviceId as any)?.name || 'Service',
-          providerName: (booking.providerId as any)?.businessName || 'Provider',
+          serviceName: getDocField(booking.serviceId, 'name', 'Service'),
+          providerName: getDocField(booking.providerId, 'businessName', 'Provider'),
           scheduledDate: booking.scheduledDate,
           scheduledTimeSlot: booking.scheduledTimeSlot,
           status: booking.status,
           paymentStatus: booking.paymentStatus,
           totalAmount: booking.totalAmount,
           completionOtp: booking.completionOtp,
-          address: (booking.addressId as any)?.streetAddress || 'Address on file',
+          address: getDocField(booking.addressId, 'streetAddress', 'Address on file'),
         };
       },
     });
@@ -706,12 +714,12 @@ export class ToolRegistry {
           },
           {
             title: `Cancel Booking #${bookingDoc.bookingNumber}`,
-            description: `Are you sure you want to cancel your appointment for ${(bookingDoc.serviceId as any)?.name || 'Service'} on ${formatHumanFriendlyDate(bookingDoc.scheduledDate, 'en')}?`,
+            description: `Are you sure you want to cancel your appointment for ${getDocField(bookingDoc.serviceId, 'name', 'Service')} on ${formatHumanFriendlyDate(bookingDoc.scheduledDate, 'en')}?`,
             bookingNumber: bookingDoc.bookingNumber,
             scheduledDate: bookingDoc.scheduledDate,
             items: [
               { label: 'Booking Number', value: bookingDoc.bookingNumber },
-              { label: 'Service', value: (bookingDoc.serviceId as any)?.name || 'Doorstep Service' },
+              { label: 'Service', value: getDocField(bookingDoc.serviceId, 'name', 'Doorstep Service') },
               { label: 'Date & Slot', value: formatFriendlySchedule(bookingDoc.scheduledDate, bookingDoc.scheduledTimeSlot, 'en') },
               { label: 'Refund Policy', value: '100% full refund under ServiceHub Guarantee' },
             ],
@@ -815,13 +823,13 @@ export class ToolRegistry {
           },
           {
             title: `Reschedule Booking #${bookingDoc.bookingNumber}`,
-            description: `Change appointment for ${(bookingDoc.serviceId as any)?.name || 'Service'} to ${formatHumanFriendlyDate(params.newDate, 'en')} at ${formatHumanFriendlyTimeSlot(params.newTimeSlot, 'en')}?`,
+            description: `Change appointment for ${getDocField(bookingDoc.serviceId, 'name', 'Service')} to ${formatHumanFriendlyDate(params.newDate, 'en')} at ${formatHumanFriendlyTimeSlot(params.newTimeSlot, 'en')}?`,
             bookingNumber: bookingDoc.bookingNumber,
             scheduledDate: params.newDate,
             scheduledTimeSlot: params.newTimeSlot,
             items: [
               { label: 'Booking Number', value: bookingDoc.bookingNumber },
-              { label: 'Service', value: (bookingDoc.serviceId as any)?.name || 'Doorstep Service' },
+              { label: 'Service', value: getDocField(bookingDoc.serviceId, 'name', 'Doorstep Service') },
               { label: 'Current Slot', value: formatFriendlySchedule(bookingDoc.scheduledDate, bookingDoc.scheduledTimeSlot, 'en') },
               { label: 'New Slot', value: formatFriendlySchedule(params.newDate, params.newTimeSlot, 'en') },
             ],
@@ -1054,7 +1062,9 @@ export class ToolRegistry {
           providers = providerDocs.map((p: any) => ({
             id: (p._id || p.id)?.toString() || '',
             businessName: p.businessName,
-            specialistName: p.userId ? `${(p.userId as any).firstName} ${(p.userId as any).lastName}`.trim() : 'Specialist',
+            specialistName: p.userId && typeof p.userId === 'object'
+              ? `${(p.userId as { firstName?: string }).firstName || ''} ${(p.userId as { lastName?: string }).lastName || ''}`.trim()
+              : 'Specialist',
             city: p.city,
             rating: p.rating,
             reviewCount: p.reviewCount,
@@ -1096,9 +1106,10 @@ export class ToolRegistry {
         // If coordinates not provided in parameters, try to resolve from user default address
         if ((lat === undefined || lng === undefined || isNaN(lat) || isNaN(lng)) && context.userId) {
           const addr = await AddressModel.findOne({ userId: context.userId, isDefault: true }).lean();
-          if (addr && (addr as any).location?.coordinates) {
-            lng = (addr as any).location.coordinates[0];
-            lat = (addr as any).location.coordinates[1];
+          const addrCoords = (addr as { location?: { coordinates?: number[] } } | null)?.location?.coordinates;
+          if (addrCoords && addrCoords.length >= 2) {
+            lng = addrCoords[0];
+            lat = addrCoords[1];
           }
         }
 

@@ -8,7 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "seed": "tsx src/seeds/seed.ts",
-    "test": "tsx --test tests/integration.test.ts"
+    "test": "tsx --test tests/integration.test.ts tests/rag_evaluation.test.ts tests/env_security.test.ts tests/enterprise_operations.test.ts tests/operational_alerts.test.ts tests/support_tickets.test.ts tests/refunds_disputes.test.ts tests/provider_performance.test.ts tests/enterprise_ops.test.ts"
   },
   "dependencies": {
     "@qdrant/js-client-rest": "^1.19.0",

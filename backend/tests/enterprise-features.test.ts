@@ -187,9 +187,10 @@ describe('Enterprise Real-Time Map, Geospatial Discovery, KYC & RBAC Test Suite'
     assert.ok(found.approximateDistanceKm > 0);
 
     // Privacy Verification: no sensitive private fields exposed
-    assert.equal((found as any).aadhaar, undefined);
-    assert.equal((found as any).pan, undefined);
-    assert.equal((found as any).kycDocuments, undefined);
+    const foundRecord = found as unknown as Record<string, unknown>;
+    assert.equal(foundRecord.aadhaar, undefined);
+    assert.equal(foundRecord.pan, undefined);
+    assert.equal(foundRecord.kycDocuments, undefined);
   });
 
   it('3. KycService should strictly enforce IDOR authorization for private documents', async () => {

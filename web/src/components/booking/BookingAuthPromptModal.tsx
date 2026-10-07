@@ -41,13 +41,13 @@ export const BookingAuthPromptModal: React.FC<BookingAuthPromptModalProps> = ({
             width: 64,
             height: 64,
             borderRadius: '50%',
-            backgroundColor: '#FFF1F2',
-            color: '#E11D48',
+            backgroundColor: '#FFF5F8',
+            color: '#E91E63',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 16px auto',
-            border: '2px solid rgba(225, 29, 72, 0.2)',
+            border: '2px solid rgba(233, 30, 99, 0.2)',
           }}
         >
           <Lock size={30} />
@@ -86,7 +86,7 @@ export const BookingAuthPromptModal: React.FC<BookingAuthPromptModalProps> = ({
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--sh-text-muted)' }}>{language === 'hi' ? 'कुल कीमत:' : 'Payable Amount:'}</span>
-            <strong style={{ color: '#E11D48' }}>₹{totalAuthoritativeAmount}</strong>
+            <strong style={{ color: '#E91E63' }}>₹{totalAuthoritativeAmount}</strong>
           </div>
         </div>
 

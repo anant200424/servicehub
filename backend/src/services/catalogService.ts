@@ -23,7 +23,7 @@ export class CatalogService {
     sortBy?: string;
   }) {
     const page = query.page || 1;
-    const limit = query.limit || 12;
+    const limit = query.limit || 50;
     const skip = (page - 1) * limit;
 
     const filter: any = { isActive: true };
@@ -163,7 +163,7 @@ export class CatalogService {
       }
     }
 
-    let sortOption: any = { createdAt: -1 };
+    let sortOption: any = { createdAt: 1 };
     if (query.sortBy === 'price_asc') sortOption = { basePrice: 1 };
     else if (query.sortBy === 'price_desc') sortOption = { basePrice: -1 };
     else if (query.sortBy === 'name') sortOption = { name: 1 };
@@ -179,7 +179,7 @@ export class CatalogService {
     ]);
 
     let mappedServices = services.map((s) => {
-      const sObj = s.toJSON ? s.toJSON() : (s as any);
+      const sObj = (s.toJSON ? s.toJSON() : s) as Record<string, unknown> & { _id?: unknown; id?: unknown };
       const idStr = (sObj._id || sObj.id)?.toString() || '';
       const localCount = localProviderCountMap.get(idStr) || 0;
       return {
@@ -194,8 +194,8 @@ export class CatalogService {
     // prioritize services with verified available specialists in that location
     if (!query.sortBy && targetLocation && localProviderCountMap.size > 0) {
       mappedServices.sort((a, b) => {
-        const aCount = (a as any).localProviderCount || 0;
-        const bCount = (b as any).localProviderCount || 0;
+        const aCount = a.localProviderCount || 0;
+        const bCount = b.localProviderCount || 0;
         if (aCount > 0 && bCount === 0) return -1;
         if (bCount > 0 && aCount === 0) return 1;
         return 0;

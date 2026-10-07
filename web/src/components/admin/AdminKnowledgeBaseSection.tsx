@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   FileText,
   Upload,
@@ -28,6 +28,7 @@ import { useToast } from '../common/ToastContext.js';
 import { Button } from '../common/Button.js';
 import { Badge } from '../common/Badge.js';
 import { Modal } from '../common/Modal.js';
+import { DataTable, ColumnDef } from '../common/DataTable.js';
 
 interface KnowledgeDoc {
   _id: string;
@@ -89,7 +90,7 @@ export const AdminKnowledgeBaseSection: React.FC<{ language?: string }> = ({ lan
     try {
       const res = await apiRequest('/chatbot/health');
       if (res) {
-        setSystemHealth(res as any);
+        setSystemHealth(res as unknown as SystemHealth);
       }
     } catch {
       // Non-blocking
@@ -266,7 +267,7 @@ export const AdminKnowledgeBaseSection: React.FC<{ language?: string }> = ({ lan
   const getSourceIcon = (type: string) => {
     switch (type?.toUpperCase()) {
       case 'PDF':
-        return <FileText size={16} color="#E11D48" />;
+        return <FileText size={16} color="#E91E63" />;
       case 'JSON':
         return <FileCode size={16} color="#0284C7" />;
       case 'MD':
@@ -275,6 +276,117 @@ export const AdminKnowledgeBaseSection: React.FC<{ language?: string }> = ({ lan
         return <File size={16} color="#64748B" />;
     }
   };
+
+  const docColumns: ColumnDef<KnowledgeDoc>[] = useMemo(() => [
+    {
+      header: 'Document Name',
+      render: (doc) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          {getSourceIcon(doc.sourceType)}
+          <div>
+            <div style={{ fontWeight: 600 }}>{doc.originalName}</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--sh-text-muted)', fontFamily: 'monospace' }}>
+              v{doc.version} • {doc.checksum?.substring(0, 12)}...
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      header: 'Type',
+      render: (doc) => (
+        <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: 4, backgroundColor: 'var(--sh-bg-canvas)', border: '1px solid var(--sh-border)' }}>
+          {doc.sourceType?.toUpperCase()}
+        </span>
+      ),
+    },
+    {
+      header: 'Status',
+      render: (doc) => getStatusBadge(doc.status),
+    },
+    {
+      header: 'Knowledge Vectors',
+      render: (doc) => (
+        <span style={{ fontWeight: 700, color: doc.chunkCount > 0 ? '#10B981' : 'var(--sh-text-muted)' }}>
+          {doc.chunkCount} chunks
+        </span>
+      ),
+    },
+    {
+      header: 'Size',
+      render: (doc) => (
+        <span style={{ color: 'var(--sh-text-secondary)', fontSize: '0.8125rem' }}>
+          {formatFileSize(doc.size)}
+        </span>
+      ),
+    },
+    {
+      header: 'Uploaded',
+      render: (doc) => (
+        <span style={{ color: 'var(--sh-text-muted)', fontSize: '0.8125rem' }}>
+          {new Date(doc.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+        </span>
+      ),
+    },
+    {
+      header: 'Actions',
+      align: 'right',
+      render: (doc) => {
+        const docId = doc._id || doc.id;
+        const isReindexing = reindexingId === docId;
+        return (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6 }}>
+            <a
+              href={doc.originalName === 'SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md' ? '/SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md' : '#'}
+              download={doc.originalName}
+              onClick={(e) => {
+                if (doc.originalName !== 'SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md') {
+                  e.preventDefault();
+                  const content = `# ${doc.name}\n\nDocument: ${doc.originalName}\nStatus: ${doc.status}\nChunks: ${doc.chunkCount}\nSize: ${doc.size} bytes\n\nVerified Knowledge Document in ServiceHub RAG Pipeline.`;
+                  const blob = new Blob([content], { type: 'text/markdown' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = doc.originalName;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }
+              }}
+              style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: '#10B981', display: 'flex', alignItems: 'center' }}
+              title="Download Knowledge Document"
+            >
+              <Download size={14} />
+            </a>
+
+            <button
+              onClick={() => { setSelectedDoc(doc); setIsDetailModalOpen(true); }}
+              style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: 'var(--sh-text-secondary)' }}
+              title="View Document Details"
+            >
+              <Eye size={14} />
+            </button>
+
+            <button
+              disabled={isReindexing}
+              onClick={() => handleReindex(doc)}
+              style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: '#0284C7' }}
+              title="Re-index Document"
+            >
+              <RefreshCw size={14} className={isReindexing ? 'animate-spin' : ''} />
+            </button>
+
+            <button
+              onClick={() => setDocToDelete(doc)}
+              style={{ padding: 6, borderRadius: 6, border: '1px solid rgba(239, 68, 68, 0.3)', background: 'none', cursor: 'pointer', color: '#EF4444' }}
+              title="Delete Document & Clean Vectors"
+            >
+              <Trash2 size={14} />
+            </button>
+          </div>
+        );
+      },
+    },
+  ], [reindexingId]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -295,8 +407,9 @@ export const AdminKnowledgeBaseSection: React.FC<{ language?: string }> = ({ lan
                 width: 48,
                 height: 48,
                 borderRadius: 14,
-                backgroundColor: 'var(--sh-primary-light, #FFF1F2)',
-                color: 'var(--sh-primary, #E11D48)',
+                backgroundColor: '#FFF1F5',
+                color: '#E91E63',
+                border: '1px solid rgba(233, 30, 99, 0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -551,127 +664,15 @@ export const AdminKnowledgeBaseSection: React.FC<{ language?: string }> = ({ lan
         </div>
 
         {/* Table of Ingested Documents */}
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--sh-border)', color: 'var(--sh-text-secondary)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                <th style={{ padding: '12px 14px' }}>Document Name</th>
-                <th style={{ padding: '12px 14px' }}>Type</th>
-                <th style={{ padding: '12px 14px' }}>Status</th>
-                <th style={{ padding: '12px 14px' }}>Knowledge Vectors</th>
-                <th style={{ padding: '12px 14px' }}>Size</th>
-                <th style={{ padding: '12px 14px' }}>Uploaded</th>
-                <th style={{ padding: '12px 14px', textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr>
-                  <td colSpan={7} style={{ padding: 36, textAlign: 'center', color: 'var(--sh-text-muted)' }}>
-                    Loading knowledge documents...
-                  </td>
-                </tr>
-              ) : documents.length === 0 ? (
-                <tr>
-                  <td colSpan={7} style={{ padding: 40, textAlign: 'center', color: 'var(--sh-text-muted)' }}>
-                    No knowledge documents match your filter. Upload a PDF or TXT document above to initialize the vector index.
-                  </td>
-                </tr>
-              ) : (
-                documents.map((doc) => {
-                  const docId = doc._id || doc.id;
-                  const isReindexing = reindexingId === docId;
-                  return (
-                    <tr key={docId} style={{ borderBottom: '1px solid var(--sh-border)', transition: 'background-color 150ms ease' }}>
-                      <td style={{ padding: '14px', fontWeight: 600 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          {getSourceIcon(doc.sourceType)}
-                          <div>
-                            <div>{doc.originalName}</div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--sh-text-muted)', fontFamily: 'monospace' }}>
-                              v{doc.version} • {doc.checksum?.substring(0, 12)}...
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td style={{ padding: '14px' }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: 4, backgroundColor: 'var(--sh-bg-canvas)', border: '1px solid var(--sh-border)' }}>
-                          {doc.sourceType?.toUpperCase()}
-                        </span>
-                      </td>
-                      <td style={{ padding: '14px' }}>
-                        {getStatusBadge(doc.status)}
-                      </td>
-                      <td style={{ padding: '14px', fontWeight: 700, color: doc.chunkCount > 0 ? '#10B981' : 'var(--sh-text-muted)' }}>
-                        {doc.chunkCount} chunks
-                      </td>
-                      <td style={{ padding: '14px', color: 'var(--sh-text-secondary)', fontSize: '0.8125rem' }}>
-                        {formatFileSize(doc.size)}
-                      </td>
-                      <td style={{ padding: '14px', color: 'var(--sh-text-muted)', fontSize: '0.8125rem' }}>
-                        {new Date(doc.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
-                      </td>
-                      <td style={{ padding: '14px', textAlign: 'right' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6 }}>
-                          {/* Download Document */}
-                          <a
-                            href={doc.originalName === 'SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md' ? '/SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md' : '#'}
-                            download={doc.originalName}
-                            onClick={(e) => {
-                              if (doc.originalName !== 'SERVICEHUB_ENTERPRISE_MASTER_KNOWLEDGE.md') {
-                                e.preventDefault();
-                                const content = `# ${doc.name}\n\nDocument: ${doc.originalName}\nStatus: ${doc.status}\nChunks: ${doc.chunkCount}\nSize: ${doc.size} bytes\n\nVerified Knowledge Document in ServiceHub RAG Pipeline.`;
-                                const blob = new Blob([content], { type: 'text/markdown' });
-                                const url = URL.createObjectURL(blob);
-                                const a = document.createElement('a');
-                                a.href = url;
-                                a.download = doc.originalName;
-                                a.click();
-                                URL.revokeObjectURL(url);
-                              }
-                            }}
-                            style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: '#10B981', display: 'flex', alignItems: 'center' }}
-                            title="Download Knowledge Document"
-                          >
-                            <Download size={14} />
-                          </a>
-
-                          {/* View details */}
-                          <button
-                            onClick={() => { setSelectedDoc(doc); setIsDetailModalOpen(true); }}
-                            style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: 'var(--sh-text-secondary)' }}
-                            title="View Document Details"
-                          >
-                            <Eye size={14} />
-                          </button>
-
-                          {/* Reindex */}
-                          <button
-                            disabled={isReindexing}
-                            onClick={() => handleReindex(doc)}
-                            style={{ padding: 6, borderRadius: 6, border: '1px solid var(--sh-border)', background: 'none', cursor: 'pointer', color: '#0284C7' }}
-                            title="Re-index Document"
-                          >
-                            <RefreshCw size={14} className={isReindexing ? 'animate-spin' : ''} />
-                          </button>
-
-                          {/* Delete */}
-                          <button
-                            onClick={() => setDocToDelete(doc)}
-                            style={{ padding: 6, borderRadius: 6, border: '1px solid rgba(239, 68, 68, 0.3)', background: 'none', cursor: 'pointer', color: '#EF4444' }}
-                            title="Delete Document & Clean Vectors"
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={docColumns}
+          data={documents}
+          isLoading={isLoading}
+          rowKey={(doc) => doc._id || doc.id || doc.name}
+          emptyMessage="No knowledge documents match your filter. Upload a PDF or TXT document above to initialize the vector index."
+          cellPadding="14px"
+          headerPadding="12px 14px"
+        />
 
         {/* Pagination Footer */}
         {totalPages > 1 && (

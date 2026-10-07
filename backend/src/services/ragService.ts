@@ -11,6 +11,10 @@ import { ChatMessageModel, IChatMessageSource, IChatLatencyBreakdown } from '../
 import { ServiceModel } from '../models/Service.js';
 import { detectLanguage, SupportedLanguage } from '../utils/language.js';
 import { normalizeUserText, parseGreeting, checkUnsupportedDomain, normalizeElongations } from '../utils/textNormalizer.js';
+import { guardrailService } from './guardrailService.js';
+import { piiRedactionService } from './piiRedactionService.js';
+import { rerankerService } from './rerankerService.js';
+
 
 export interface IRAGRequestOptions {
   sessionId?: string;
@@ -104,7 +108,7 @@ export class RAGService {
         } else {
           let needsSave = false;
           if (!dbConv.userId && options?.userId && mongoose.Types.ObjectId.isValid(options.userId)) {
-            dbConv.userId = new mongoose.Types.ObjectId(options.userId) as any;
+            dbConv.userId = new mongoose.Types.ObjectId(options.userId);
             needsSave = true;
           }
           if (dbConv.title === 'ServiceHub Assistance Session' && userMessage.trim()) {
@@ -154,8 +158,59 @@ export class RAGService {
     const normalized = normalizeUserText(rawInput);
     latency.normalizationMs = Math.round(performance.now() - normStart);
 
+    // 2b. AI Guardrail: Prompt Injection, Jailbreak, Delimiter Hijack & Secret Extraction Defense
+    const guardrailStart = performance.now();
+    const guardrailResult = guardrailService.evaluate(rawInput);
+    latency.guardrailMs = Math.round(performance.now() - guardrailStart);
+
+    if (!guardrailResult.isSafe) {
+      latency.totalMs = Math.round(performance.now() - totalStart);
+      const safeAnswer = isHindi
+        ? (guardrailResult.safeResponse?.hi || 'मैं सर्विसहब का सत्यापित AI सहायक हूँ। कृपया बताएं कि आपको किस होम सेवा में सहायता चाहिए।')
+        : (guardrailResult.safeResponse?.en || "I am ServiceHub's verified AI assistant. How may I assist you with verified doorstep home services today?");
+
+      const actions = isHindi
+        ? [
+            { label: '🚿 सत्यापित सेवाएं देखें', route: 'services' },
+            { label: '📅 कैसे बुक करें', query: 'सर्विस कैसे बुक करें?' },
+            { label: '📞 हेल्पलाइन 1800-SERVICE-HUB', actionType: 'external' },
+          ]
+        : [
+            { label: 'Browse Verified Services', route: 'services' },
+            { label: 'How to Book a Service', query: 'How do I book a service?' },
+            { label: '📞 Call 1800-SERVICE-HUB', actionType: 'external' },
+          ];
+
+      await this.saveMessages(
+        conversation,
+        options?.userId,
+        rawInput,
+        safeAnswer,
+        'SAFETY_DEFENSE',
+        'SAFETY_DEFENSE',
+        false,
+        [],
+        latency,
+        actions
+      );
+
+      return {
+        answer: safeAnswer,
+        sessionId,
+        conversationId: conversation.id,
+        intent: 'SAFETY_DEFENSE',
+        route: 'SAFETY_DEFENSE',
+        sources: [],
+        actions,
+        detectedLanguage: lang,
+        languageMode: options?.languageMode || 'auto',
+        latencyMs: latency,
+      };
+    }
+
     // 3. Abuse & Profanity Guardrail (No LLM, No Vector DB)
     const abuseStart = performance.now();
+
     if (this.isAbusive(rawInput)) {
       latency.totalMs = Math.round(performance.now() - totalStart);
       const abuseAnswer = isHindi
@@ -218,7 +273,7 @@ export class RAGService {
         sessionId,
         conversationId: conversation.id,
         intent: 'UNSUPPORTED_SERVICE',
-        route: 'AGENT_AUTOMATION' as any,
+        route: 'AGENT_AUTOMATION',
         detectedLanguage: lang,
         languageMode: options?.languageMode || 'auto',
         sources: [],
@@ -419,7 +474,7 @@ export class RAGService {
         sessionId,
         conversationId: conversation.id,
         intent: agentResult.intent,
-        route: agentResult.route as any,
+        route: (agentResult.route as IRAGResponse['route']) || 'AGENT_AUTOMATION',
         detectedLanguage: lang,
         languageMode: options?.languageMode || 'auto',
         sources: agentResult.sources || [],
@@ -877,18 +932,28 @@ export class RAGService {
         .join(' ');
     };
 
-    // 12. Format Retrieved Knowledge Context & Extract Clean Enterprise Sources
-    const sources: IChatMessageSource[] = searchResults.map((r) => ({
-      documentId: r.payload.documentId,
-      documentName: cleanEnterpriseDocTitle(r.payload.documentName, r.payload.title),
-      page: r.payload.page,
-      chunkIndex: r.payload.chunkIndex,
+    // 12. Reranking Stage: Jina Reranker v2 API & Local Cross-Encoder Rescoring
+    const rerankStart = performance.now();
+    const rerankResponse = await rerankerService.rerank(
+      normalized,
+      searchResults,
+      env.RERANKER_TOP_N || 3
+    );
+    latency.rerankerMs = Math.round(performance.now() - rerankStart);
+    const effectiveDocuments = rerankResponse.documents;
+
+    // 12b. Format Retrieved Knowledge Context & Extract Clean Enterprise Sources
+    const sources: IChatMessageSource[] = effectiveDocuments.map((r) => ({
+      documentId: r.documentId,
+      documentName: cleanEnterpriseDocTitle(r.documentName, r.title),
+      page: r.page,
+      chunkIndex: r.chunkIndex,
       score: Math.round(r.score * 100) / 100,
-      title: cleanEnterpriseDocTitle(r.payload.documentName, r.payload.title),
+      title: cleanEnterpriseDocTitle(r.documentName, r.title),
     }));
 
-    const retrievedContext = searchResults
-      .map((r, i) => `[Source ${i + 1}: ${cleanEnterpriseDocTitle(r.payload.documentName, r.payload.title)}${r.payload.page ? ` (Page ${r.payload.page})` : ''}]\n${r.payload.content}`)
+    const retrievedContext = effectiveDocuments
+      .map((r, i) => `[Source ${i + 1}: ${cleanEnterpriseDocTitle(r.documentName, r.title)}${r.page ? ` (Page ${r.page})` : ''}]\n${r.content}`)
       .join('\n\n---\n\n');
 
     // 13. Fetch Recent Conversation Context (Last 4 messages)
@@ -901,6 +966,11 @@ export class RAGService {
       .reverse()
       .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`)
       .join('\n');
+
+    // 13b. PII Redaction Guard Before LLM (DPDP Act 2023 / OWASP ASVS)
+    // Mask sensitive identifiers (Aadhaar, PAN, Card, Phone, Email) before generating prompt
+    const piiRedactedUserInput = piiRedactionService.redact(rawInput).redactedText;
+    const piiRedactedConversationContext = piiRedactionService.redact(safeConversationContext || '').redactedText;
 
     // 14. LLM Grounded Generation (Ollama / Qwen3) with Extractive Fallback & Language Enforce
     const llmStart = performance.now();
@@ -924,15 +994,16 @@ Context:
 ${retrievedContext}
 
 Conversation context:
-${safeConversationContext || 'None'}`;
+${piiRedactedConversationContext || 'None'}`;
 
     try {
-      finalAnswer = await llmService.generate(systemPrompt, `User: ${rawInput}`);
+      finalAnswer = await llmService.generate(systemPrompt, `User: ${piiRedactedUserInput}`);
     } catch {
       // Extractive Grounding Fallback: Synthesize grounded response directly from highest-scoring chunks
       console.log('[RAGService] Ollama unavailable. Utilizing direct verified context grounding.');
-      const topChunk = searchResults[0].payload.content || '';
+      const topChunk = effectiveDocuments[0]?.content || searchResults[0]?.payload.content || '';
       let cleanContent = topChunk.trim();
+
 
       // Separate embedded headings glued to the end of sentences (e.g. "inspection. ### 2.3 AC")
       cleanContent = cleanContent.replace(/([^\n])\s*(#{1,4}\s+)/g, '$1\n\n$2');

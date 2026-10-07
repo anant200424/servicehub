@@ -102,7 +102,7 @@ export const renderFormattedText = (rawText: string) => {
             lineHeight: 1.5,
           }}
         >
-          <span style={{ color: '#E11D48', fontWeight: 900, lineHeight: 1.4, flexShrink: 0 }}>•</span>
+          <span style={{ color: '#E91E63', fontWeight: 900, lineHeight: 1.4, flexShrink: 0 }}>•</span>
           <div style={{ flex: 1 }}>{renderInlineSpans(bulletText)}</div>
         </div>
       );

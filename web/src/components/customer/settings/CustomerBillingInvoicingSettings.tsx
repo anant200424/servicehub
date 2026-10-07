@@ -108,9 +108,9 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
                 flex: 1,
                 padding: '10px 14px',
                 borderRadius: 10,
-                border: gstType === 'PERSONAL' ? '2px solid #E11D48' : `1px solid ${borderColor}`,
-                backgroundColor: gstType === 'PERSONAL' ? (isDark ? 'rgba(225,29,72,0.15)' : '#FFF1F2') : cardBg,
-                color: gstType === 'PERSONAL' ? '#E11D48' : textPrimary,
+                border: gstType === 'PERSONAL' ? '2px solid #E91E63' : `1px solid ${borderColor}`,
+                backgroundColor: gstType === 'PERSONAL' ? (isDark ? 'rgba(233,30,99,0.15)' : '#FFF0F5') : cardBg,
+                color: gstType === 'PERSONAL' ? '#E91E63' : textPrimary,
                 fontWeight: 700,
                 fontSize: '0.8125rem',
                 cursor: 'pointer',
@@ -125,9 +125,9 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
                 flex: 1,
                 padding: '10px 14px',
                 borderRadius: 10,
-                border: gstType === 'BUSINESS' ? '2px solid #E11D48' : `1px solid ${borderColor}`,
-                backgroundColor: gstType === 'BUSINESS' ? (isDark ? 'rgba(225,29,72,0.15)' : '#FFF1F2') : cardBg,
-                color: gstType === 'BUSINESS' ? '#E11D48' : textPrimary,
+                border: gstType === 'BUSINESS' ? '2px solid #E91E63' : `1px solid ${borderColor}`,
+                backgroundColor: gstType === 'BUSINESS' ? (isDark ? 'rgba(233,30,99,0.15)' : '#FFF0F5') : cardBg,
+                color: gstType === 'BUSINESS' ? '#E91E63' : textPrimary,
                 fontWeight: 700,
                 fontSize: '0.8125rem',
                 cursor: 'pointer',
@@ -143,7 +143,7 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: textSecondary, marginBottom: 6 }}>
-                15-Digit GSTIN Number <span style={{ color: '#E11D48' }}>*</span>
+                15-Digit GSTIN Number <span style={{ color: '#E91E63' }}>*</span>
               </label>
               <input
                 type="text"
@@ -167,7 +167,7 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
             </div>
             <div>
               <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: textSecondary, marginBottom: 6 }}>
-                Registered Business Legal Entity Name <span style={{ color: '#E11D48' }}>*</span>
+                Registered Business Legal Entity Name <span style={{ color: '#E91E63' }}>*</span>
               </label>
               <input
                 type="text"
@@ -195,21 +195,21 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
             ONE-CLICK CHECKOUT PREFERRED METHOD
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-            {[
+            {([
               { id: 'WALLET', label: 'Wallet Escrow', sub: `₹${walletBalance.toLocaleString('en-IN')}` },
               { id: 'UPI', label: 'Instant UPI', sub: 'GPay/PhonePe' },
               { id: 'CARD', label: 'Corporate Card', sub: 'Saved Visa/MC' },
-            ].map((method) => (
+            ] as const).map((method) => (
               <button
                 key={method.id}
                 type="button"
-                onClick={() => setPaymentPreference(method.id as any)}
+                onClick={() => setPaymentPreference(method.id)}
                 style={{
                   padding: '10px',
                   borderRadius: 10,
-                  border: paymentPreference === method.id ? '2px solid #E11D48' : `1px solid ${borderColor}`,
-                  backgroundColor: paymentPreference === method.id ? (isDark ? 'rgba(225,29,72,0.15)' : '#FFF1F2') : cardBg,
-                  color: paymentPreference === method.id ? '#E11D48' : textPrimary,
+                  border: paymentPreference === method.id ? '2px solid #E91E63' : `1px solid ${borderColor}`,
+                  backgroundColor: paymentPreference === method.id ? (isDark ? 'rgba(233,30,99,0.15)' : '#FFF0F5') : cardBg,
+                  color: paymentPreference === method.id ? '#E91E63' : textPrimary,
                   cursor: 'pointer',
                   textAlign: 'left',
                 }}
@@ -228,7 +228,7 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
               padding: '10px 22px',
               borderRadius: 10,
               border: 'none',
-              backgroundColor: '#E11D48',
+              backgroundColor: '#E91E63',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.84rem',
@@ -236,7 +236,7 @@ export const CustomerBillingInvoicingSettings: React.FC<CustomerBillingInvoicing
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              boxShadow: '0 4px 12px rgba(225, 29, 72, 0.25)',
+              boxShadow: '0 4px 12px rgba(233, 30, 99, 0.25)',
             }}
           >
             <Check size={16} />

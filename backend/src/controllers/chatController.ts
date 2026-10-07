@@ -3,6 +3,8 @@ import { Request, Response, NextFunction } from 'express';
 import { ragService } from '../services/ragService.js';
 import { ConversationModel } from '../models/Conversation.js';
 import { ChatMessageModel } from '../models/ChatMessage.js';
+import { ROLES } from '../constants/roles.js';
+
 
 export class ChatController {
   public static async sendMessage(req: Request, res: Response, NextFunction: NextFunction) {
@@ -20,8 +22,8 @@ export class ChatController {
         scheduledTimeSlot,
         addressId,
       } = req.body;
-      const user = (req as any).user;
-      const userId = user?.id || user?._id || req.body.userId;
+      const user = req.user;
+      const userId = user?.id || req.body.userId;
       const userRole = user?.role || req.body.userRole;
       const userEmail = user?.email || req.body.userEmail;
       const ip = (req.headers['x-forwarded-for'] as string) || req.ip || req.socket.remoteAddress;
@@ -67,8 +69,8 @@ export class ChatController {
 
   public static async getConversations(req: Request, res: Response, NextFunction: NextFunction) {
     try {
-      const user = (req as any).user;
-      const userId = user?.id || user?._id;
+      const user = req.user;
+      const userId = user?.id;
       const sessionId = req.query.sessionId as string;
       const rawSessionIds = req.query.sessionIds as string;
 
@@ -101,16 +103,7 @@ export class ChatController {
           .lean();
       }
 
-      // If user has specific session search that returned 0 or no criteria, fallback to latest active conversations
-      if (conversations.length === 0) {
-        conversations = await ConversationModel.find({
-          messageCount: { $gt: 0 },
-        })
-          .sort({ lastMessageAt: -1, updatedAt: -1 })
-          .limit(15)
-          .lean();
-      }
-
+      // Secure: Never fallback to exposing other users' conversations! Return empty array if none found.
       return res.status(200).json({
         success: true,
         data: conversations,
@@ -123,6 +116,16 @@ export class ChatController {
   public static async getConversationMessages(req: Request, res: Response, NextFunction: NextFunction) {
     try {
       const { id } = req.params;
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid conversation identifier format.',
+          },
+        });
+      }
+
       const conversation = await ConversationModel.findById(id);
 
       if (!conversation) {
@@ -131,6 +134,25 @@ export class ChatController {
           error: {
             code: 'CONVERSATION_NOT_FOUND',
             message: `Conversation with ID [${id}] does not exist.`,
+          },
+        });
+      }
+
+      // Strict Object-Level Authorization Guard (IDOR Defense)
+      const user = req.user;
+      const userId = user?.id;
+      const callerSessionId = (req.query.sessionId as string) || (req.headers['x-session-id'] as string) || user?.sessionId;
+      const isAdmin = user?.role === ROLES.ADMIN || user?.role === ROLES.SUPER_ADMIN;
+
+      const isUserOwner = userId && conversation.userId && conversation.userId.toString() === String(userId);
+      const isSessionOwner = callerSessionId && conversation.sessionId && conversation.sessionId === callerSessionId;
+
+      if (!isAdmin && !isUserOwner && !isSessionOwner) {
+        return res.status(403).json({
+          success: false,
+          error: {
+            code: 'FORBIDDEN',
+            message: 'Access denied: You do not have authorization to view this conversation.',
           },
         });
       }
@@ -154,6 +176,16 @@ export class ChatController {
   public static async deleteConversation(req: Request, res: Response, NextFunction: NextFunction) {
     try {
       const { id } = req.params;
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid conversation identifier format.',
+          },
+        });
+      }
+
       const conversation = await ConversationModel.findById(id);
 
       if (!conversation) {
@@ -162,6 +194,25 @@ export class ChatController {
           error: {
             code: 'CONVERSATION_NOT_FOUND',
             message: `Conversation with ID [${id}] does not exist.`,
+          },
+        });
+      }
+
+      // Strict Object-Level Authorization Guard (IDOR Defense)
+      const user = req.user;
+      const userId = user?.id;
+      const callerSessionId = (req.query.sessionId as string) || (req.headers['x-session-id'] as string) || user?.sessionId;
+      const isAdmin = user?.role === ROLES.ADMIN || user?.role === ROLES.SUPER_ADMIN;
+
+      const isUserOwner = userId && conversation.userId && conversation.userId.toString() === String(userId);
+      const isSessionOwner = callerSessionId && conversation.sessionId && conversation.sessionId === callerSessionId;
+
+      if (!isAdmin && !isUserOwner && !isSessionOwner) {
+        return res.status(403).json({
+          success: false,
+          error: {
+            code: 'FORBIDDEN',
+            message: 'Access denied: You do not have authorization to delete this conversation.',
           },
         });
       }
@@ -180,3 +231,4 @@ export class ChatController {
     }
   }
 }
+

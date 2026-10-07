@@ -51,7 +51,7 @@ export const ChatbotHistoryDrawer: React.FC<ChatbotHistoryDrawerProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.875rem' }}>
-          <History size={16} color="#E11D48" />
+          <History size={16} color="#E91E63" />
           <span>Recent Conversations</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -65,9 +65,9 @@ export const ChatbotHistoryDrawer: React.FC<ChatbotHistoryDrawerProps> = ({
               fontWeight: 700,
               padding: '4px 10px',
               borderRadius: 6,
-              border: '1px solid #E11D48',
-              backgroundColor: '#FFF1F2',
-              color: '#E11D48',
+              border: '1px solid #E91E63',
+              backgroundColor: '#FFF5F8',
+              color: '#E91E63',
               cursor: 'pointer',
             }}
           >
@@ -115,8 +115,8 @@ export const ChatbotHistoryDrawer: React.FC<ChatbotHistoryDrawerProps> = ({
                   style={{
                     padding: '10px 12px',
                     borderRadius: 8,
-                    border: isCurrent ? '1.5px solid #E11D48' : '1px solid var(--sh-border, #E2E8F0)',
-                    backgroundColor: isCurrent ? 'rgba(225, 29, 72, 0.04)' : '#FFFFFF',
+                    border: isCurrent ? '1.5px solid #E91E63' : '1px solid var(--sh-border, #E2E8F0)',
+                    backgroundColor: isCurrent ? 'rgba(233, 30, 99, 0.04)' : '#FFFFFF',
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
@@ -129,7 +129,7 @@ export const ChatbotHistoryDrawer: React.FC<ChatbotHistoryDrawerProps> = ({
                       style={{
                         fontWeight: isCurrent ? 700 : 600,
                         fontSize: '0.8125rem',
-                        color: isCurrent ? '#E11D48' : '#0F172A',
+                        color: isCurrent ? '#E91E63' : '#0F172A',
                         lineHeight: 1.3,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',

@@ -3,6 +3,8 @@ import { ProviderService } from '../services/providerService.js';
 import { KycService } from '../services/kycService.js';
 import { realtimeService } from '../services/realtimeService.js';
 import { sendSuccess } from '../utils/response.js';
+import { ROLES } from '../constants/roles.js';
+
 
 export class ProviderController {
   public static async getProviders(req: Request, res: Response, next: NextFunction) {
@@ -101,7 +103,28 @@ export class ProviderController {
 
   public static async getKycOverview(req: Request, res: Response, next: NextFunction) {
     try {
-      const providerId = req.user?.providerId || req.params.id;
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ success: false, error: { message: 'Authentication required.' } });
+      }
+
+      const isAdmin = user.role === ROLES.ADMIN || user.role === ROLES.SUPER_ADMIN;
+      // Providers can only see their own KYC; Admins can specify target providerId
+      let providerId = user.providerId;
+      if (isAdmin && (req.query.providerId || req.params.id)) {
+        providerId = (req.query.providerId || req.params.id) as string;
+      }
+
+      if (!providerId) {
+        return res.status(403).json({
+          success: false,
+          error: {
+            code: 'FORBIDDEN',
+            message: 'Access denied: Only registered service providers or administrators can access KYC overview.',
+          },
+        });
+      }
+
       const result = await ProviderService.getKycOverview(providerId);
       return sendSuccess(res, result);
     } catch (error) {
@@ -111,15 +134,32 @@ export class ProviderController {
 
   public static async uploadKycDocument(req: Request, res: Response, next: NextFunction) {
     try {
-      const providerId = req.user?.providerId || req.body.providerId;
-      const userId = req.user?.id;
-      if (!userId || !providerId) {
-        return res.status(401).json({ success: false, error: { message: 'Authentication and provider profile required.' } });
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ success: false, error: { message: 'Authentication required.' } });
       }
-      const file = (req as any).file;
+
+      const isAdmin = user.role === ROLES.ADMIN || user.role === ROLES.SUPER_ADMIN;
+      // Object-Level Authorization (IDOR Defense):
+      // Only Admins can provide an external providerId in body. Regular users can ONLY upload to their own providerId!
+      const providerId = isAdmin ? (req.body.providerId || user.providerId) : user.providerId;
+      const userId = user.id;
+
+      if (!userId || !providerId) {
+        return res.status(403).json({
+          success: false,
+          error: {
+            code: 'FORBIDDEN',
+            message: 'Access denied: Only registered service providers or administrators can upload verification documents.',
+          },
+        });
+      }
+
+      const file = req.file;
       if (!file) {
         return res.status(400).json({ success: false, error: { message: 'Document file required.' } });
       }
+
       const result = await KycService.uploadDocument({
         providerId,
         userId,
@@ -135,6 +175,7 @@ export class ProviderController {
     }
   }
 
+
   public static async streamKycDocument(req: Request, res: Response, next: NextFunction) {
     try {
       const docId = req.params.id;
@@ -146,9 +187,12 @@ export class ProviderController {
         role: req.user.role,
         providerId: req.user.providerId,
       };
-      const { filePath, mimeType } = await KycService.getDocumentFilePath(docId, requester);
+      const { filePath, mimeType, originalFileName } = await KycService.getDocumentFilePath(docId, requester);
       res.setHeader('Content-Type', mimeType);
-      res.setHeader('Content-Disposition', 'inline');
+      res.setHeader('Content-Disposition', `inline; filename="${(originalFileName || 'document').replace(/[^a-zA-Z0-9.-]/g, '_')}"`);
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       return res.sendFile(filePath);
     } catch (error) {
       next(error);

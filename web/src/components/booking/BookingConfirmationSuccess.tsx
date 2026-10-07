@@ -89,7 +89,7 @@ export const BookingConfirmationSuccess: React.FC<BookingConfirmationSuccessProp
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ color: 'var(--sh-text-muted)' }}>{language === 'hi' ? 'Booking Number:' : 'Booking Reference:'}</span>
-            <strong style={{ color: '#E11D48', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+            <strong style={{ color: '#E91E63', fontFamily: 'monospace', fontSize: '0.95rem' }}>
               {createdBooking.bookingNumber || `BK-${Date.now().toString().slice(-6)}`}
             </strong>
           </div>

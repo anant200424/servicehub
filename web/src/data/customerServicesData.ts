@@ -11,6 +11,7 @@ export interface EnterpriseServiceItem {
   durationMinutes?: number;
   rating: number;
   reviews: number;
+  reviewCount?: number;
   description: string;
   image: string;
   imageUrl: string;
@@ -18,8 +19,10 @@ export interface EnterpriseServiceItem {
 }
 
 export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
+  // 1. AC & APPLIANCE REPAIR
   {
     id: '6abcaea37e2f8b511ac005ce',
+    _id: '6abcaea37e2f8b511ac005ce',
     name: 'AC Jet Pump Deep Cleaning',
     slug: 'ac-jet-pump-deep-cleaning',
     category: 'AC & Appliance Repair',
@@ -29,14 +32,16 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '60 mins',
     durationMinutes: 60,
     rating: 4.9,
-    reviews: 320,
-    description: 'Indoor coil high-pressure wash, outdoor condenser unit cleaning, and gas pressure check.',
-    image: '/services/ac-repair.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=85',
+    reviews: 540,
+    reviewCount: 540,
+    description: 'Indoor coil high-pressure wash, outdoor condenser unit cleaning, filter sanitization, and gas pressure diagnostic check.',
+    image: '/services/ac-jet-cleaning.jpg',
+    imageUrl: '/services/ac-jet-cleaning.jpg',
     featured: true,
   },
   {
     id: 'srv-ac-gas',
+    _id: 'srv-ac-gas',
     name: 'Master AC Gas Leak Repair & Coolant Top-Up',
     slug: 'ac-gas-leak-repair',
     category: 'AC & Appliance Repair',
@@ -46,14 +51,16 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '90 mins',
     durationMinutes: 90,
     rating: 4.9,
-    reviews: 215,
-    description: 'Nitrogen pressure leak detection, copper brazing, vacuumization, and pure R32/R410A gas recharge.',
-    image: '/services/ac-repair.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85',
+    reviews: 320,
+    reviewCount: 320,
+    description: 'Nitrogen pressure leak detection, copper brazing joint weld, full vacuumization, and pure R32/R410A gas recharge.',
+    image: '/services/ac-gas-leak.jpg',
+    imageUrl: '/services/ac-gas-leak.jpg',
     featured: true,
   },
   {
     id: 'srv-ac-install',
+    _id: 'srv-ac-install',
     name: 'Split AC Dismantle & Master Installation',
     slug: 'split-ac-installation',
     category: 'AC & Appliance Repair',
@@ -63,14 +70,74 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '120 mins',
     durationMinutes: 120,
     rating: 4.8,
-    reviews: 180,
-    description: 'Standard wall-mount bracket installation, core cutting, copper pipe flare connection, and vibration test.',
-    image: '/services/ac-repair.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85',
+    reviews: 280,
+    reviewCount: 280,
+    description: 'Standard wall-mount bracket drilling, core cut wall sleeve, copper flare fitting, vacuum leak check, and vibration test.',
+    image: '/services/ac-install.jpg',
+    imageUrl: '/services/ac-install.jpg',
+    featured: true,
   },
   {
+    id: 'srv-ac-pcb',
+    _id: 'srv-ac-pcb',
+    name: 'Inverter PCB Board Diagnostic & Circuit Fix',
+    slug: 'inverter-pcb-board-diagnostic-repair',
+    category: 'AC & Appliance Repair',
+    categorySlug: 'ac-repair',
+    price: 849,
+    basePrice: 849,
+    duration: '60 mins',
+    durationMinutes: 60,
+    rating: 4.8,
+    reviews: 190,
+    reviewCount: 190,
+    description: 'Microcontroller multimeter diagnostic, capacitor replacement, sensor soldering, and surge protection testing.',
+    image: '/services/ac-pcb.jpg',
+    imageUrl: '/services/ac-pcb.jpg',
+    featured: true,
+  },
+  {
+    id: 'srv-fridge-repair',
+    _id: 'srv-fridge-repair',
+    name: 'Double-Door Refrigerator Gas Charging & Thermostat Fix',
+    slug: 'refrigerator-gas-charging-thermostat-repair',
+    category: 'AC & Appliance Repair',
+    categorySlug: 'ac-repair',
+    price: 1149,
+    basePrice: 1149,
+    duration: '90 mins',
+    durationMinutes: 90,
+    rating: 4.9,
+    reviews: 210,
+    reviewCount: 210,
+    description: 'Compressor relay replacement, capillary tube flushing, thermostat calibration, and magnetic door gasket sealing.',
+    image: '/services/appliance.jpg',
+    imageUrl: '/services/appliance.jpg',
+  },
+  {
+    id: 'srv-washing-machine',
+    _id: 'srv-washing-machine',
+    name: 'Front-Load Washing Machine Drum De-scaling & Repair',
+    slug: 'washing-machine-drum-descaling-repair',
+    category: 'AC & Appliance Repair',
+    categorySlug: 'ac-repair',
+    price: 799,
+    basePrice: 799,
+    duration: '75 mins',
+    durationMinutes: 75,
+    rating: 4.8,
+    reviews: 240,
+    reviewCount: 240,
+    description: 'Motor belt adjustment, drain pump unclogging, spider arm inspection, and high-temp descaling wash.',
+    image: '/services/appliance.jpg',
+    imageUrl: '/services/appliance.jpg',
+  },
+
+  // 2. DEEP CLEANING & SANITIZATION
+  {
     id: '6abcaea37e2f8b511ac005cc',
-    name: 'Complete 2BHK Deep Cleaning',
+    _id: '6abcaea37e2f8b511ac005cc',
+    name: 'Complete 2BHK Deep Home Sanitization',
     slug: 'complete-2bhk-deep-cleaning',
     category: 'Deep Cleaning',
     categorySlug: 'cleaning',
@@ -78,16 +145,18 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     basePrice: 1499,
     duration: '180 mins',
     durationMinutes: 180,
-    rating: 4.8,
-    reviews: 410,
-    description: 'Intensive mechanized scrubbing, bathroom descaling, balcony wash, and hard floor buffing.',
+    rating: 4.9,
+    reviews: 680,
+    reviewCount: 680,
+    description: 'Intensive mechanized scrubbing, bathroom acid-free descaling, kitchen grease removal, balcony wash, and floor buffing.',
     image: '/services/cleaning.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85',
     featured: true,
   },
   {
     id: 'srv-kitchen-clean',
-    name: 'Intense Kitchen Degreasing & Chimney Scrub',
+    _id: 'srv-kitchen-clean',
+    name: 'Intense Kitchen Degreasing & Chimney Ultrasonic Scrub',
     slug: 'kitchen-chimney-degreasing',
     category: 'Deep Cleaning',
     categorySlug: 'cleaning',
@@ -96,14 +165,16 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '120 mins',
     durationMinutes: 120,
     rating: 4.9,
-    reviews: 195,
-    description: 'Chimney baffle filter ultrasonic cleaning, stove oil stain removal, slab sanitization, and tile buffing.',
+    reviews: 340,
+    reviewCount: 340,
+    description: 'Baffle filter ultrasonic cleaning, stove oil carbonization removal, exhaust fan wash, tile scrub, and granite slab buffing.',
     image: '/services/cleaning.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'srv-bathroom-descale',
-    name: 'Bathroom Hard Water Stain Removal & Scrub',
+    _id: 'srv-bathroom-descale',
+    name: 'Bathroom Hard Water Stain Removal & Disinfection',
     slug: 'bathroom-hard-water-scrub',
     category: 'Deep Cleaning',
     categorySlug: 'cleaning',
@@ -111,15 +182,17 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     basePrice: 599,
     duration: '60 mins',
     durationMinutes: 60,
-    rating: 4.7,
-    reviews: 280,
-    description: 'Anti-scale descaling on tile grout, shower head descaling, mirror buffing, and chemical sanitization.',
+    rating: 4.8,
+    reviews: 490,
+    reviewCount: 490,
+    description: 'Anti-calc descaling on wall tiles, shower enclosure limescale removal, mirror buffing, and hospital-grade commode sanitization.',
     image: '/services/cleaning.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'srv-sofa-shampoo',
-    name: 'Sofa & Fabric Upholstery Foam Shampooing',
+    _id: 'srv-sofa-shampoo',
+    name: 'Sofa & Fabric Upholstery 3-Step Foam Shampooing',
     slug: 'sofa-upholstery-shampooing',
     category: 'Deep Cleaning',
     categorySlug: 'cleaning',
@@ -128,14 +201,55 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '90 mins',
     durationMinutes: 90,
     rating: 4.9,
-    reviews: 165,
-    description: 'Fabric vacuum extraction, specialized chemical foam wash, dust mite sanitization, and drying.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85',
+    reviews: 380,
+    reviewCount: 380,
+    description: 'High-power dry vacuum extraction, organic active foam injection, stain scrubbing, and 95% moisture extraction.',
+    image: '/services/cleaning-sofa.jpg',
+    imageUrl: '/services/cleaning-sofa.jpg',
+    featured: true,
   },
   {
+    id: 'srv-balcony-wash',
+    _id: 'srv-balcony-wash',
+    name: 'Balcony Pressure Wash & Window Glass Buffing',
+    slug: 'balcony-pressure-wash-glass-buffing',
+    category: 'Deep Cleaning',
+    categorySlug: 'cleaning',
+    price: 449,
+    basePrice: 449,
+    duration: '45 mins',
+    durationMinutes: 45,
+    rating: 4.7,
+    reviews: 220,
+    reviewCount: 220,
+    description: 'High-pressure water jet railing wash, pigeon mess disinfection, sliding window track cleaning, and streak-free buffing.',
+    image: '/services/cleaning.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'srv-floor-polish',
+    _id: 'srv-floor-polish',
+    name: 'Hardwood & Marble Floor Mechanized Polishing',
+    slug: 'hardwood-marble-floor-polishing',
+    category: 'Deep Cleaning',
+    categorySlug: 'cleaning',
+    price: 1699,
+    basePrice: 1699,
+    duration: '150 mins',
+    durationMinutes: 150,
+    rating: 4.9,
+    reviews: 175,
+    reviewCount: 175,
+    description: 'Rotary scrubbing machine disc cleaning, crystallized wax polishing, hard water stain removal, and glossy sealant.',
+    image: '/services/cleaning.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  // 3. ELECTRICAL & SMART WIRING
+  {
     id: '6abcaea37e2f8b511ac005ca',
-    name: 'Switchboard & Circuit Repair',
+    _id: '6abcaea37e2f8b511ac005ca',
+    name: 'Switchboard & Circuit Breaker Repair',
     slug: 'switchboard-circuit-repair',
     category: 'Electrician',
     categorySlug: 'electrician',
@@ -144,15 +258,17 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '45 mins',
     durationMinutes: 45,
     rating: 4.8,
-    reviews: 260,
-    description: 'Complete inspection of faulty electrical points, MCB trips, short-circuit diagnostics, and rewiring.',
+    reviews: 410,
+    reviewCount: 410,
+    description: 'Faulty switch & socket modular replacement, earthing test, MCB trip diagnostics, and short-circuit troubleshooting.',
     image: '/services/electrical.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85',
     featured: true,
   },
   {
     id: 'srv-mcb-audit',
-    name: 'Full Home Electrical Safety Audit & MCB Scan',
+    _id: 'srv-mcb-audit',
+    name: 'Full Home Electrical Safety Audit & Thermal DB Scan',
     slug: 'electrical-safety-audit',
     category: 'Electrician',
     categorySlug: 'electrician',
@@ -161,14 +277,16 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '60 mins',
     durationMinutes: 60,
     rating: 4.9,
-    reviews: 145,
-    description: 'Thermal DB box scan, earth leakage check, voltage stabilizer inspection, and surge protector testing.',
+    reviews: 260,
+    reviewCount: 260,
+    description: 'Thermal imaging camera scan of main distribution box, earth leakage breaker testing, load balancing, and hazard report.',
     image: '/services/electrical.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1200&q=85',
   },
   {
     id: 'srv-inverter-wiring',
-    name: 'Inverter & Battery Setup with Heavy Wiring',
+    _id: 'srv-inverter-wiring',
+    name: 'Inverter & Heavy Battery Setup with Copper Wiring',
     slug: 'inverter-battery-setup',
     category: 'Electrician',
     categorySlug: 'electrician',
@@ -177,14 +295,54 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '75 mins',
     durationMinutes: 75,
     rating: 4.9,
-    reviews: 110,
-    description: 'Pure sine wave inverter connection, distilled water top-up, high-current copper cable terminal crimping.',
+    reviews: 195,
+    reviewCount: 195,
+    description: 'Heavy-duty trolley assembly, pure copper terminal lug crimping, acid gravity check, and bypass switch calibration.',
     image: '/services/electrical.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
   },
   {
+    id: 'srv-fan-mount',
+    _id: 'srv-fan-mount',
+    name: 'Ceiling Fan & Designer Chandelier High-Rise Mounting',
+    slug: 'ceiling-fan-chandelier-mounting',
+    category: 'Electrician',
+    categorySlug: 'electrician',
+    price: 299,
+    basePrice: 299,
+    duration: '35 mins',
+    durationMinutes: 35,
+    rating: 4.8,
+    reviews: 320,
+    reviewCount: 320,
+    description: 'Heavy ceiling fastener anchor drilling, electronic regulator pairing, blade balance weight balancing, and test spin.',
+    image: '/services/electrical.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'srv-smart-switch',
+    _id: 'srv-smart-switch',
+    name: 'Smart Home WiFi Switch & Automation Hub Setup',
+    slug: 'smart-home-wifi-automation-setup',
+    category: 'Electrician',
+    categorySlug: 'electrician',
+    price: 999,
+    basePrice: 999,
+    duration: '90 mins',
+    durationMinutes: 90,
+    rating: 4.9,
+    reviews: 165,
+    reviewCount: 165,
+    description: 'Neutral wire conversion, smart touch switchboard wiring, mobile app pairing, Alexa/Google Assistant scene integration.',
+    image: '/services/electrical.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  // 4. PLUMBING & DRAINAGE CARE
+  {
     id: '6abcaea37e2f8b511ac005c8',
-    name: 'Leak Detection & Pipe Repair',
+    _id: '6abcaea37e2f8b511ac005c8',
+    name: 'Acoustic Leak Detection & Concealed Pipe Welding',
     slug: 'leak-detection-pipe-repair',
     category: 'Plumbing',
     categorySlug: 'plumbing',
@@ -193,15 +351,17 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '60 mins',
     durationMinutes: 60,
     rating: 4.8,
-    reviews: 310,
-    description: 'Rapid acoustic leak detection for hidden wall seepage, CPVC pipe welding, and water pressure balancing.',
+    reviews: 510,
+    reviewCount: 510,
+    description: 'Acoustic ultrasound sensor hidden wall leak detection, CPVC/GI pipe heating welding, and hydrostatic pressure testing.',
     image: '/services/plumbing.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85',
     featured: true,
   },
   {
     id: 'srv-drain-clear',
-    name: 'Drain Unclogging & High-Pressure Jet Clearing',
+    _id: 'srv-drain-clear',
+    name: 'High-Pressure Jet Drain & Sewer Line Unclogging',
     slug: 'drain-unclogging-jet-clearing',
     category: 'Plumbing',
     categorySlug: 'plumbing',
@@ -210,31 +370,72 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '45 mins',
     durationMinutes: 45,
     rating: 4.9,
-    reviews: 230,
-    description: 'Mechanical snake rod motorized clearing, grease dissolver chemical treatment, and sink trap replacement.',
+    reviews: 370,
+    reviewCount: 370,
+    description: 'Motorized rotating steel snake auger clearing, heavy grease dissolution compound, and waste line sanitization.',
     image: '/services/plumbing.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: '6abcaea37e2f8b511ac005c6',
-    name: 'Premium Haircut & Beard Sculpting',
-    slug: 'premium-haircut-beard-sculpting',
-    category: 'Haircut & Grooming',
-    categorySlug: 'haircut-grooming',
-    price: 599,
-    basePrice: 599,
-    duration: '60 mins',
-    durationMinutes: 60,
-    rating: 4.9,
-    reviews: 540,
-    description: 'Signature scissor haircut, sterilized ceramic blade fade, hot towel massage, and organic beard oil treatment.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=85',
-    featured: true,
+    id: 'srv-cp-fitting',
+    _id: 'srv-cp-fitting',
+    name: 'Bathroom CP Fitting, Mixer Tap & Diverter Install',
+    slug: 'bathroom-cp-fitting-mixer-install',
+    category: 'Plumbing',
+    categorySlug: 'plumbing',
+    price: 399,
+    basePrice: 399,
+    duration: '40 mins',
+    durationMinutes: 40,
+    rating: 4.8,
+    reviews: 290,
+    reviewCount: 290,
+    description: 'Wall mixer installation, hot/cold water pressure adjustment, PTFE tape thread seal, and overhead rain shower mount.',
+    image: '/services/plumbing.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=1200&q=85',
   },
   {
+    id: 'srv-water-tank',
+    _id: 'srv-water-tank',
+    name: 'Overhead Water Tank Deep Scrubbing & UV Sanitization',
+    slug: 'overhead-water-tank-cleaning',
+    category: 'Plumbing',
+    categorySlug: 'plumbing',
+    price: 899,
+    basePrice: 899,
+    duration: '90 mins',
+    durationMinutes: 90,
+    rating: 4.9,
+    reviews: 230,
+    reviewCount: 230,
+    description: 'Sludge slurry dewatering, mechanized rotary stiff brush scrubbing, anti-bacterial chlorine wash, and UV lamp exposure.',
+    image: '/services/plumbing.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'srv-ro-filter',
+    _id: 'srv-ro-filter',
+    name: 'RO Water Purifier Membrane & Filter Replacement',
+    slug: 'ro-water-purifier-filter-membrane-replacement',
+    category: 'Plumbing',
+    categorySlug: 'plumbing',
+    price: 549,
+    basePrice: 549,
+    duration: '50 mins',
+    durationMinutes: 50,
+    rating: 4.8,
+    reviews: 340,
+    reviewCount: 340,
+    description: 'Spun pre-filter cartridge swap, reverse osmosis 75 GPD membrane change, post-carbon polishing, and TDS water test.',
+    image: '/services/plumbing.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  // 5. HAIRCUT & GROOMING / SALON & SPA
+  {
     id: '6abcaea37e2f8b511ac005c4',
-    name: 'Classic Haircut & Styling',
+    _id: '6abcaea37e2f8b511ac005c4',
+    name: 'Classic Precision Haircut & Styling',
     slug: 'classic-haircut-styling',
     category: 'Haircut & Grooming',
     categorySlug: 'haircut-grooming',
@@ -243,14 +444,35 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '45 mins',
     durationMinutes: 45,
     rating: 4.8,
-    reviews: 420,
-    description: 'Personalized hairstyle consultation, precision taper scissor cut, neckline straight razor finish.',
+    reviews: 640,
+    reviewCount: 640,
+    description: 'Detailed facial profile consultation, ergonomic scissor taper, clean straight razor neckline edging, and hair tonic finish.',
     image: '/services/beauty.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
   },
   {
+    id: '6abcaea37e2f8b511ac005c6',
+    _id: '6abcaea37e2f8b511ac005c6',
+    name: 'Premium Scissor Haircut & Beard Sculpting',
+    slug: 'premium-haircut-beard-sculpting',
+    category: 'Haircut & Grooming',
+    categorySlug: 'haircut-grooming',
+    price: 599,
+    basePrice: 599,
+    duration: '60 mins',
+    durationMinutes: 60,
+    rating: 4.9,
+    reviews: 720,
+    reviewCount: 720,
+    description: 'Bespoke fade & scissor haircut, hot towel steaming, razor sharp cheek line trimming, and argan beard oil styling.',
+    image: '/services/beauty.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=85',
+    featured: true,
+  },
+  {
     id: 'srv-detan-facial',
-    name: 'De-Tan Head Massage & Charcoal Facial',
+    _id: 'srv-detan-facial',
+    name: 'Activated Charcoal Detox Facial & Acupressure Head Massage',
     slug: 'detan-head-massage-facial',
     category: 'Haircut & Grooming',
     categorySlug: 'haircut-grooming',
@@ -259,14 +481,54 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '60 mins',
     durationMinutes: 60,
     rating: 4.9,
-    reviews: 175,
-    description: 'Activated charcoal detox skin scrub, cooling aloe vera hydration pack, and acupressure head massage.',
+    reviews: 310,
+    reviewCount: 310,
+    description: 'Activated charcoal micro-exfoliation, blackhead ultrasonic extraction, hydrating aloe face pack, and 20-min head massage.',
     image: '/services/beauty.jpg',
     imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85',
   },
   {
+    id: 'srv-body-massage',
+    _id: 'srv-body-massage',
+    name: 'Deep Tissue Stress Relief Body Massage (60 Mins)',
+    slug: 'deep-tissue-stress-relief-body-massage',
+    category: 'Haircut & Grooming',
+    categorySlug: 'haircut-grooming',
+    price: 1399,
+    basePrice: 1399,
+    duration: '60 mins',
+    durationMinutes: 60,
+    rating: 4.9,
+    reviews: 420,
+    reviewCount: 420,
+    description: 'Warm organic essential oils, neuromuscular trigger point muscle release, back stiffness therapy, and disposable spa kit.',
+    image: '/services/beauty.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85',
+  },
+  {
+    id: 'srv-hair-spa',
+    _id: 'srv-hair-spa',
+    name: 'Luxury Salon Hair Spa Keratin Smoothing Therapy',
+    slug: 'keratin-hair-spa-smoothing-therapy',
+    category: 'Haircut & Grooming',
+    categorySlug: 'haircut-grooming',
+    price: 1599,
+    basePrice: 1599,
+    duration: '90 mins',
+    durationMinutes: 90,
+    rating: 4.9,
+    reviews: 280,
+    reviewCount: 280,
+    description: 'Hydrolyzed keratin protein cream infusion, nano-mist steam treatment, hair fiber seal, and blowout blowdry finish.',
+    image: '/services/beauty.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85',
+  },
+
+  // 6. PEST CONTROL & SAFETY
+  {
     id: 'srv-pest-cockroach',
-    name: 'Cockroach & Ant Shield 2-Stage Gel Treatment',
+    _id: 'srv-pest-cockroach',
+    name: 'Cockroach & Ant Shield 2-Stage Bayer Gel Treatment',
     slug: 'cockroach-ant-pest-treatment',
     category: 'Pest Control & Safety',
     categorySlug: 'pest-control',
@@ -275,10 +537,86 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     duration: '60 mins',
     durationMinutes: 60,
     rating: 4.9,
-    reviews: 160,
-    description: 'Odorless Bayer Maxforce gel baiting, crack & crevice spray, and 90-day pest return guarantee.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1200&q=85',
+    reviews: 350,
+    reviewCount: 350,
+    description: 'Odorless Bayer Maxforce targeted gel dots in kitchen cabinets, crack & crevice anti-ant barrier spray, 90-day warranty.',
+    image: '/services/pest-cockroach.jpg',
+    imageUrl: '/services/pest-cockroach.jpg',
+    featured: true,
+  },
+  {
+    id: 'srv-bed-bug',
+    _id: 'srv-bed-bug',
+    name: 'Bed Bug Thermal & Permethrin Vapor Eradication',
+    slug: 'bed-bug-thermal-vapor-treatment',
+    category: 'Pest Control & Safety',
+    categorySlug: 'pest-control',
+    price: 1499,
+    basePrice: 1499,
+    duration: '90 mins',
+    durationMinutes: 90,
+    rating: 4.8,
+    reviews: 230,
+    reviewCount: 230,
+    description: 'Mattress seam steam heating, synthetic pyrethroid micro-encapsulated spray, baseboard treatment, and 60-day warranty.',
+    image: '/services/pest-bedbug.jpg',
+    imageUrl: '/services/pest-bedbug.jpg',
+  },
+  {
+    id: 'srv-termite-barrier',
+    _id: 'srv-termite-barrier',
+    name: 'Termite Drill & Anti-Termite Chemical Barrier',
+    slug: 'termite-drill-chemical-barrier-treatment',
+    category: 'Pest Control & Safety',
+    categorySlug: 'pest-control',
+    price: 2199,
+    basePrice: 2199,
+    duration: '120 mins',
+    durationMinutes: 120,
+    rating: 4.9,
+    reviews: 190,
+    reviewCount: 190,
+    description: 'Precision drilling at 1-foot intervals along skirting walls, high-pressure termiticide chemical infusion, and wax hole sealing.',
+    image: '/services/pest-termite.jpg',
+    imageUrl: '/services/pest-termite.jpg',
+  },
+
+  // 7. CARPENTRY & FURNITURE ASSEMBLY
+  {
+    id: 'srv-door-lock',
+    _id: 'srv-door-lock',
+    name: 'Door Lock, Brass Handle & Concealed Hinge Repair',
+    slug: 'door-lock-handle-hinge-repair',
+    category: 'Carpentry & Furniture Repair',
+    categorySlug: 'carpentry',
+    price: 299,
+    basePrice: 299,
+    duration: '35 mins',
+    durationMinutes: 35,
+    rating: 4.8,
+    reviews: 270,
+    reviewCount: 270,
+    description: 'Mortise lock cylinder replacement, sagging main door hinge plane alignment, strike plate adjustment, and lubrication.',
+    image: '/services/carpentry-lock.jpg',
+    imageUrl: '/services/carpentry-lock.jpg',
+  },
+  {
+    id: 'srv-wardrobe-channel',
+    _id: 'srv-wardrobe-channel',
+    name: 'Custom Wardrobe Sliding Channel Alignment & Fix',
+    slug: 'wardrobe-sliding-channel-alignment',
+    category: 'Carpentry & Furniture Repair',
+    categorySlug: 'carpentry',
+    price: 499,
+    basePrice: 499,
+    duration: '50 mins',
+    durationMinutes: 50,
+    rating: 4.8,
+    reviews: 215,
+    reviewCount: 215,
+    description: 'Heavy aluminum bottom track de-grit cleaning, ball bearing nylon roller replacement, soft-close dampener alignment.',
+    image: '/services/carpentry-lock.jpg',
+    imageUrl: '/services/carpentry-lock.jpg',
   },
 ];
 
@@ -290,11 +628,16 @@ export const ENTERPRISE_CATEGORIES = [
   { id: 'plumbing', label: 'Plumbing', labelHi: 'प्लंबिंग', icon: '🔧' },
   { id: 'haircut-grooming', label: 'Haircut & Salon', labelHi: 'सैलून व हेयरकट', icon: '✂️' },
   { id: 'pest-control', label: 'Pest Control', labelHi: 'पेस्ट कंट्रोल', icon: '🛡️' },
+  { id: 'carpentry', label: 'Carpentry', labelHi: 'बढ़ई सेवा', icon: '🪚' },
 ];
 
 export const getLocalFallbackUrl = (srv: any): string => {
   const cat = (srv?.category || srv?.categoryId?.name || srv?.name || '').toLowerCase();
+  const name = (srv?.name || srv?.slug || '').toLowerCase();
+  if (cat.includes('pest') || name.includes('cockroach') || name.includes('termite') || name.includes('bug')) return '/services/pest-cockroach.jpg';
+  if (cat.includes('carpent') || name.includes('door') || name.includes('wardrobe') || name.includes('wood')) return '/services/carpentry-lock.jpg';
   if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) return '/services/ac-repair.jpg';
+  if (name.includes('sofa') || name.includes('upholstery')) return '/services/cleaning-sofa.jpg';
   if (cat.includes('clean') || cat.includes('sanit') || cat.includes('wash') || cat.includes('bhk') || cat.includes('house')) return '/services/cleaning.jpg';
   if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire')) return '/services/electrical.jpg';
   if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak') || cat.includes('drain')) return '/services/plumbing.jpg';
@@ -304,10 +647,88 @@ export const getLocalFallbackUrl = (srv: any): string => {
 
 export const getServiceImageUrl = (srv: any): string => {
   if (!srv) return '/services/cleaning.jpg';
-  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/')) return srv.image;
+
+  // 1. Direct explicit local path match
+  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/services/') && !srv.imageUrl.includes('cleaning.jpg')) {
+    return srv.imageUrl;
+  }
+  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/services/') && !srv.image.includes('cleaning.jpg')) {
+    return srv.image;
+  }
+
+  const name = (srv.name || srv.slug || '').toLowerCase();
+  const cat = (srv.category || srv.categorySlug || srv.categoryId?.name || srv.categoryId?.slug || '').toLowerCase();
+
+  // 2. Dedicated Pest Control Routing
+  if (name.includes('termite') || name.includes('drill chemical')) {
+    return '/services/pest-termite.jpg';
+  }
+  if (name.includes('bed bug') || name.includes('bedbug') || name.includes('vapor eradication')) {
+    return '/services/pest-bedbug.jpg';
+  }
+  if (name.includes('cockroach') || name.includes('bayer') || name.includes('ant shield') || cat.includes('pest')) {
+    return '/services/pest-cockroach.jpg';
+  }
+
+  // 3. Dedicated Carpentry & Furniture Routing
+  if (name.includes('lock') || name.includes('hinge') || name.includes('wardrobe') || name.includes('sliding channel') || cat.includes('carpent')) {
+    return '/services/carpentry-lock.jpg';
+  }
+
+  // 4. Dedicated AC & Appliance Routing
+  if (name.includes('pcb') || (name.includes('inverter') && (cat.includes('ac') || name.includes('ac')))) {
+    return '/services/ac-pcb.jpg';
+  }
+  if (name.includes('split ac') || name.includes('ac install') || name.includes('dismantle')) {
+    return '/services/ac-install.jpg';
+  }
+  if (name.includes('jet') || (name.includes('pump') && (cat.includes('ac') || name.includes('ac'))) || (name.includes('deep clean') && cat.includes('ac'))) {
+    return '/services/ac-jet-cleaning.jpg';
+  }
+  if ((name.includes('gas') || name.includes('coolant') || name.includes('leak')) && (name.includes('ac') || name.includes('air conditioner') || (cat.includes('ac') && !name.includes('fridge') && !name.includes('refrigerator')))) {
+    return '/services/ac-gas-leak.jpg';
+  }
+  if (
+    name.includes('fridge') ||
+    name.includes('refrigerator') ||
+    name.includes('washing') ||
+    name.includes('dryer') ||
+    name.includes('microwave') ||
+    name.includes('oven') ||
+    name.includes('drum de-scaling') ||
+    name.includes('appliance')
+  ) {
+    return '/services/appliance.jpg';
+  }
+
+  // 5. Deep Cleaning Routing
+  if (name.includes('sofa') || name.includes('upholstery') || name.includes('foam shampoo')) {
+    return '/services/cleaning-sofa.jpg';
+  }
+  if (cat.includes('clean') || cat.includes('sanit') || cat.includes('wash') || cat.includes('bhk') || cat.includes('house') || cat.includes('chimney')) {
+    return '/services/cleaning.jpg';
+  }
+
+  // 6. Category Fallbacks
+  if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) {
+    return '/services/ac-repair.jpg';
+  }
+  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire') || cat.includes('fan')) {
+    return '/services/electrical.jpg';
+  }
+  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak') || cat.includes('drain') || cat.includes('tank') || cat.includes('tap')) {
+    return '/services/plumbing.jpg';
+  }
+  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beard') || cat.includes('facial') || cat.includes('massage')) {
+    return '/services/beauty.jpg';
+  }
+
   if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/')) return srv.imageUrl;
-  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('http')) return srv.imageUrl;
-  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('http')) return srv.image;
+  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/')) return srv.image;
+
+  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('http') && !srv.imageUrl.includes('photo-1584992236310-6edddc08acff')) {
+    return srv.imageUrl;
+  }
 
   return getLocalFallbackUrl(srv);
 };
@@ -327,4 +748,3 @@ export const matchesFavorite = (srv: any, favoriteIds: string[]): boolean => {
     return false;
   });
 };
-

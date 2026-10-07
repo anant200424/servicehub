@@ -18,18 +18,19 @@ import {
   ProviderReviewsTab,
   ProviderProfileTab,
   ProviderSettingsTab,
+  ProviderMyPerformanceTab,
 } from '../../components/provider/tabs/index.js';
 
 // Modular Modals
 import { ProviderDashboardModals } from '../../components/provider/modals/ProviderDashboardModals.js';
 import {
+  DEFAULT_PROVIDER_SHOP_DATA,
   SEED_PROVIDER_BOOKINGS,
   SEED_PROVIDER_REVIEWS,
   SEED_PROVIDER_TRANSACTIONS,
-  DEFAULT_PROVIDER_SHOP_DATA,
 } from '../../components/provider/providerData.js';
 
-export type ProviderTabType = 'JOBS' | 'EARNINGS' | 'CALENDAR' | 'SERVICES' | 'SHOWCASE' | 'REVIEWS' | 'PROFILE' | 'SETTINGS';
+export type ProviderTabType = 'JOBS' | 'EARNINGS' | 'CALENDAR' | 'SERVICES' | 'SHOWCASE' | 'REVIEWS' | 'PROFILE' | 'SETTINGS' | 'PERFORMANCE';
 export type ProviderTimeframeType = 'TODAY' | '1_WEEK' | '1_MONTH' | '1_YEAR' | 'ALL';
 
 interface ProviderDashboardPageProps {
@@ -53,15 +54,26 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
     }
   }, [initialTab]);
 
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    return localStorage.getItem('sh_provider_sidebar_collapsed') === 'true';
+  });
+
+  const handleToggleSidebar = () => {
+    setIsSidebarCollapsed((prev) => {
+      localStorage.setItem('sh_provider_sidebar_collapsed', String(!prev));
+      return !prev;
+    });
+  };
+
   const [providerTimeframe, setProviderTimeframe] = useState<ProviderTimeframeType>('1_MONTH');
   const [jobStatusFilter, setJobStatusFilter] = useState<string>('ALL');
   const [jobSearchQuery, setJobSearchQuery] = useState<string>('');
   const [isOnline, setIsOnline] = useState(true);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [bookings, setBookings] = useState<any[]>([]);
-  const [reviews, setReviews] = useState<any[]>([]);
-  const [providerTransactions, setProviderTransactions] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [bookings, setBookings] = useState<any[]>(SEED_PROVIDER_BOOKINGS);
+  const [reviews, setReviews] = useState<any[]>(SEED_PROVIDER_REVIEWS);
+  const [providerTransactions, setProviderTransactions] = useState<any[]>(SEED_PROVIDER_TRANSACTIONS);
+  const [isLoading, setIsLoading] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isProviderProfileModalOpen, setIsProviderProfileModalOpen] = useState(false);
   const [isEligibilityModalOpen, setIsEligibilityModalOpen] = useState(false);
@@ -217,7 +229,8 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
     return localStorage.getItem('sh_provider_surge_optin') !== 'false';
   });
   const [payoutFrequency, setPayoutFrequency] = useState<'DAILY' | 'WEEKLY'>(() => {
-    return (localStorage.getItem('sh_provider_payout_freq') as any) || 'DAILY';
+    const stored = localStorage.getItem('sh_provider_payout_freq');
+    return stored === 'WEEKLY' ? 'WEEKLY' : 'DAILY';
   });
   const [providerUpiVpa, setProviderUpiVpa] = useState<string>(() => {
     return localStorage.getItem('sh_provider_upi_vpa') || 'rajesh.care@okhdfcbank';
@@ -240,7 +253,7 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
 
   const handleTestAudioChime = () => {
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
@@ -307,7 +320,6 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
   });
 
   const fetchProviderData = async () => {
-    setIsLoading(true);
     try {
       const [bookingsRes, reviewsRes, txRes] = await Promise.all([
         apiRequest('/providers/me/bookings').catch(() => null),
@@ -315,19 +327,19 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
         apiRequest('/providers/me/transactions').catch(() => null),
       ]);
 
-      if (bookingsRes?.success && Array.isArray(bookingsRes.data)) {
+      if (bookingsRes?.success && Array.isArray(bookingsRes.data) && bookingsRes.data.length > 0) {
         setBookings(bookingsRes.data);
       } else {
         setBookings(SEED_PROVIDER_BOOKINGS);
       }
 
-      if (reviewsRes?.success && Array.isArray(reviewsRes.data)) {
+      if (reviewsRes?.success && Array.isArray(reviewsRes.data) && reviewsRes.data.length > 0) {
         setReviews(reviewsRes.data);
       } else {
         setReviews(SEED_PROVIDER_REVIEWS);
       }
 
-      if (txRes?.success && Array.isArray(txRes.data)) {
+      if (txRes?.success && Array.isArray(txRes.data) && txRes.data.length > 0) {
         setProviderTransactions(txRes.data);
       } else {
         setProviderTransactions(SEED_PROVIDER_TRANSACTIONS);
@@ -564,30 +576,34 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
   });
 
   return (
-    <div className="sh-dashboard-layout" style={{ display: 'flex', minHeight: '100vh', backgroundColor: isDark ? '#060B13' : '#F8FAFC' }}>
+    <div className="sh-dashboard-layout sh-provider-dashboard-layout" style={{ display: 'flex', minHeight: '100vh', backgroundColor: isDark ? '#060B13' : '#F8FAFC' }}>
       {/* Enterprise Modular Provider Sidebar */}
       <ProviderSidebar
         isDark={isDark}
         language={language}
         activeTab={activeTab}
         setActiveTab={(tab: any) => setActiveTab(tab)}
+        isSidebarCollapsed={isSidebarCollapsed}
+        onToggleSidebar={handleToggleSidebar}
         isMobileDrawerOpen={isMobileDrawerOpen}
         setIsMobileDrawerOpen={setIsMobileDrawerOpen}
         isOnline={isOnline}
         user={user}
         logout={logout}
         setIsProviderProfileModalOpen={setIsProviderProfileModalOpen}
-        bookingsCount={bookings.length}
+        bookingsCount={activeBookingsCount || bookings.length}
       />
 
       {/* Main Workspace Body */}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      <div className="sh-dashboard-main" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflowX: 'hidden' }}>
         {/* Enterprise Modular Provider Header */}
         <ProviderHeader
           isDark={isDark}
           language={language}
           activeTab={activeTab}
           setActiveTab={(tab: any) => setActiveTab(tab)}
+          isSidebarCollapsed={isSidebarCollapsed}
+          onToggleSidebar={handleToggleSidebar}
           isOnline={isOnline}
           handleToggleOnline={handleToggleAvailability}
           isUpdating={isUpdating}
@@ -598,10 +614,11 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
           netProviderEarnings={netProviderEarnings}
           inProgressBookings={inProgressBookings}
           bookingsCount={bookings.length}
+          bookings={bookings}
         />
 
         {/* Tab Canvas Content */}
-        <main className="sh-dashboard-content-pad" style={{ flex: 1, padding: '24px 28px', maxWidth: '100%', boxSizing: 'border-box' }}>
+        <main className="sh-dashboard-content-pad" style={{ flex: 1, padding: '14px 18px 36px 18px', maxWidth: '100%', boxSizing: 'border-box' }}>
           {activeTab === 'JOBS' && (
             <ProviderJobsTab
               isDark={isDark}
@@ -692,6 +709,13 @@ export const ProviderDashboardPage: React.FC<ProviderDashboardPageProps> = ({
               kycDocCount={kycDocCount}
               setIsProviderProfileModalOpen={setIsProviderProfileModalOpen}
               handleProfileAvatarUpload={handleProfileAvatarUpload}
+            />
+          )}
+
+          {activeTab === 'PERFORMANCE' && (
+            <ProviderMyPerformanceTab
+              isDark={isDark}
+              language={language}
             />
           )}
 

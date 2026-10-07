@@ -11,14 +11,17 @@ export interface IChatMessageSource {
 
 export interface IChatLatencyBreakdown {
   normalizationMs?: number;
+  guardrailMs?: number;
   gibberishMs?: number;
   intentMs?: number;
   faqMs?: number;
   embeddingMs?: number;
   qdrantMs?: number;
+  rerankerMs?: number;
   llmMs?: number;
   totalMs?: number;
 }
+
 
 export interface IChatMessage extends Document {
   conversationId: mongoose.Types.ObjectId;

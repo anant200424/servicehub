@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../../common/Button.js';
 import { AdminPagination } from '../AdminPagination.js';
+import { DataTable, ColumnDef } from '../../common/DataTable.js';
+import { DataGrid } from '../../common/DataGrid.js';
 
 export interface AdminProvidersTabProps {
   isDark: boolean;
@@ -66,31 +68,302 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
     );
   }, [filteredProviders, providersPage, providersPageSize]);
 
+  const providerColumns: ColumnDef<any>[] = useMemo(() => [
+    {
+      header: 'Specialist Partner',
+      width: '28%',
+      render: (p, index) => {
+        const initials = p.businessName ? p.businessName.split(' ').map((w: string) => w[0]).slice(0, 2).join('').toUpperCase() : 'SP';
+        const colors = [
+          { bg: '#EFF6FF', text: '#2563EB' },
+          { bg: '#EEF2FF', text: '#4F46E5' },
+          { bg: '#ECFDF5', text: '#16A34A' },
+          { bg: '#FFF1F5', text: '#E91E63' },
+        ];
+        const pal = colors[index % colors.length];
+        return (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 8,
+                backgroundColor: pal.bg,
+                color: pal.text,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 700,
+                fontSize: '0.8125rem',
+                flexShrink: 0,
+              }}
+            >
+              {initials}
+            </div>
+            <div>
+              <div style={{ fontWeight: 600, color: isDark ? '#F1F5F9' : '#172033' }}>{p.businessName}</div>
+              <div style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#5F6878', display: 'flex', alignItems: 'center', gap: 6, marginTop: 1 }}>
+                <span>{p.userId?.firstName} {p.userId?.lastName}</span>
+                {p.userId?.email && (
+                  <>
+                    <span>•</span>
+                    <a
+                      href={`mailto:${p.userId.email}`}
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ color: '#2563EB', textDecoration: 'none' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline'; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none'; }}
+                    >
+                      {p.userId.email}
+                    </a>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: 'City',
+      width: '14%',
+      render: (p) => <span style={{ color: isDark ? '#CBD5E1' : '#64748B', fontSize: '0.84rem' }}>{p.city}</span>,
+    },
+    {
+      header: 'Rating',
+      width: '12%',
+      render: (p) => (
+        <span style={{ fontWeight: 700, color: '#D97706', fontSize: '0.84rem' }}>
+          ★ {p.rating?.toFixed(1) || '5.0'}
+        </span>
+      ),
+    },
+    {
+      header: 'Status',
+      width: '14%',
+      render: (p) => {
+        const s = (p.approvalStatus || 'PENDING').toUpperCase();
+        if (s === 'APPROVED') {
+          return (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '3px 10px',
+                borderRadius: 9999,
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ECFDF5',
+                color: '#059669',
+                border: isDark ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid #A7F3D0',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Approved
+            </span>
+          );
+        }
+        if (s === 'PENDING') {
+          return (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '3px 10px',
+                borderRadius: 9999,
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                backgroundColor: isDark ? 'rgba(245, 158, 11, 0.15)' : '#FFFBEB',
+                color: '#D97706',
+                border: isDark ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid #FDE68A',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Pending
+            </span>
+          );
+        }
+        if (s === 'SUSPENDED') {
+          return (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '3px 10px',
+                borderRadius: 9999,
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                backgroundColor: isDark ? 'rgba(245, 158, 11, 0.15)' : '#FFFBEB',
+                color: '#D97706',
+                border: isDark ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid #FDE68A',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Suspended
+            </span>
+          );
+        }
+        return (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '3px 10px',
+              borderRadius: 9999,
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              backgroundColor: isDark ? 'rgba(239, 68, 68, 0.15)' : '#FEF2F2',
+              color: '#DC2626',
+              border: isDark ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid #FECACA',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {s}
+          </span>
+        );
+      },
+    },
+    {
+      header: 'Actions',
+      align: 'right',
+      width: '32%',
+      render: (p) => {
+        const id = p.id || p._id;
+        return (
+          <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', alignItems: 'center' }}>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconLeft={<Eye size={13} />}
+              onClick={() => onOpenProviderDetail(p)}
+              style={{ padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+            >
+              Details
+            </Button>
+
+            <Button
+              variant="outline"
+              size="sm"
+              iconLeft={<Edit3 size={13} />}
+              onClick={() => onOpenEditProvider(p)}
+              style={{ borderColor: isDark ? '#334155' : '#CBD5E1', padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+            >
+              Edit
+            </Button>
+
+            {p.approvalStatus === 'APPROVED' && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  iconLeft={<AlertTriangle size={13} />}
+                  style={{ color: '#D97706', backgroundColor: isDark ? 'rgba(245, 158, 11, 0.1)' : '#FEF3C7', padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                  onClick={() => onOpenBlockModal(p, 'SUSPEND')}
+                >
+                  Suspend
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  iconLeft={<Ban size={13} />}
+                  style={{ color: '#EF4444', backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : '#FEE2E2', padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                  onClick={() => onOpenBlockModal(p, 'BLOCK')}
+                >
+                  Block
+                </Button>
+              </>
+            )}
+
+            {p.approvalStatus === 'SUSPENDED' && (
+              <>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  iconLeft={<CheckCircle2 size={13} />}
+                  onClick={() => onProviderApproval(id, 'APPROVED', 'Restored by admin')}
+                  style={{ padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                >
+                  Restore
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  iconLeft={<Ban size={13} />}
+                  style={{ color: '#EF4444', backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : '#FEE2E2', padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                  onClick={() => onOpenBlockModal(p, 'BLOCK')}
+                >
+                  Block
+                </Button>
+              </>
+            )}
+
+            {p.approvalStatus === 'BLOCKED' && (
+              <Button
+                variant="primary"
+                size="sm"
+                iconLeft={<CheckCircle2 size={13} />}
+                onClick={() => onProviderApproval(id, 'APPROVED', 'Unblocked by admin')}
+                style={{ padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+              >
+                Unblock
+              </Button>
+            )}
+
+            {(p.approvalStatus === 'PENDING' || p.approvalStatus === 'REJECTED') && (
+              <>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  iconLeft={<CheckCircle2 size={13} />}
+                  onClick={() => onProviderApproval(id, 'APPROVED')}
+                  style={{ padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                >
+                  Approve
+                </Button>
+                {p.approvalStatus !== 'REJECTED' && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    style={{ color: '#DC2626', padding: '5px 8px', fontSize: '0.75rem', height: 28, flexShrink: 0 }}
+                    onClick={() => onProviderApproval(id, 'REJECTED')}
+                  >
+                    Reject
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
+        );
+      },
+    },
+  ], [isDark, onOpenProviderDetail, onOpenEditProvider, onOpenBlockModal, onProviderApproval]);
+
   return (
     <div
+      className="sh-admin-card"
       style={{
-        backgroundColor: isDark ? '#162032' : '#FFFFFF',
-        borderRadius: 16,
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-        boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+        backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+        borderRadius: 12,
+        border: isDark ? '1px solid #1E293B' : '1px solid #E9ECF1',
+        boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03)',
         overflow: 'hidden',
       }}
     >
-      <div style={{ padding: '24px 24px 20px 24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
+      <div style={{ padding: '20px 22px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 18 }}>
           <div>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: 0 }}>
-              Service Specialist Partners ({filteredProviders.length})
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', margin: 0, letterSpacing: '-0.02em' }}>
+              Service Providers ({filteredProviders.length})
             </h3>
-            <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#64748B', marginTop: 4, marginBottom: 0 }}>
-              Review credentialed professionals, operational ratings, background checks, and approval status.
+            <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#5F6878', marginTop: 4, marginBottom: 0 }}>
+              Manage verified service providers, performance ratings, and onboarding approvals.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <select
               value={providerFilter}
               onChange={(e) => {
-                setProviderFilter(e.target.value as any);
+                setProviderFilter(e.target.value as 'ALL' | 'APPROVED' | 'PENDING' | 'SUSPENDED' | 'BLOCKED' | 'REJECTED');
                 setProvidersPage(1);
               }}
               style={{
@@ -115,10 +388,10 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
             </select>
             <input
               type="text"
-              placeholder="Search provider (name, email, city)..."
+              placeholder="Search name, email, city..."
               value={searchQuery}
               maxLength={60}
-              title="Search provider (max 60 characters)"
+              title="Search provider"
               onChange={(e) => {
                 setSearchQuery(e.target.value.slice(0, 60));
                 setProvidersPage(1);
@@ -126,7 +399,8 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
               style={{
                 height: 38,
                 fontSize: '0.8125rem',
-                width: 220,
+                width: 250,
+                minWidth: 200,
                 padding: '0 12px',
                 borderRadius: 8,
                 border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
@@ -193,7 +467,7 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
-                  backgroundColor: adminProviderViewMode === 'LIST' ? '#E11D48' : 'transparent',
+                  backgroundColor: adminProviderViewMode === 'LIST' ? (isDark ? '#1E293B' : '#0F172A') : 'transparent',
                   color: adminProviderViewMode === 'LIST' ? '#FFFFFF' : (isDark ? '#94A3B8' : '#64748B'),
                   transition: 'all 0.15s ease',
                 }}
@@ -214,7 +488,7 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
-                  backgroundColor: adminProviderViewMode === 'GRID' ? '#E11D48' : 'transparent',
+                  backgroundColor: adminProviderViewMode === 'GRID' ? (isDark ? '#1E293B' : '#0F172A') : 'transparent',
                   color: adminProviderViewMode === 'GRID' ? '#FFFFFF' : (isDark ? '#94A3B8' : '#64748B'),
                   transition: 'all 0.15s ease',
                 }}
@@ -227,189 +501,52 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
         </div>
 
         {adminProviderViewMode === 'LIST' ? (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-              <thead>
-                <tr style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6', color: isDark ? '#94A3B8' : '#64748B' }}>
-                  <th style={{ padding: '12px 14px', fontWeight: 700 }}>Business / Specialist</th>
-                  <th style={{ padding: '12px 14px', fontWeight: 700 }}>City</th>
-                  <th style={{ padding: '12px 14px', fontWeight: 700 }}>Rating</th>
-                  <th style={{ padding: '12px 14px', fontWeight: 700 }}>Status</th>
-                  <th style={{ padding: '12px 14px', fontWeight: 700, textAlign: 'right' }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {paginatedProviders.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} style={{ padding: '36px', textAlign: 'center', color: '#94A3B8' }}>
-                      No service specialists found matching criteria.
-                    </td>
-                  </tr>
-                ) : (
-                  paginatedProviders.map((p: any) => {
-                    const id = p.id || p._id;
-                    return (
-                      <tr key={id} style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9' }}>
-                        <td style={{ padding: '12px 14px' }}>
-                          <div style={{ fontWeight: 700, color: isDark ? '#F1F5F9' : '#1E293B' }}>{p.businessName}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>
-                            {p.userId?.firstName} {p.userId?.lastName} ({p.userId?.email})
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 14px', color: isDark ? '#CBD5E1' : '#64748B' }}>{p.city}</td>
-                        <td style={{ padding: '12px 14px', fontWeight: 700, color: '#D97706' }}>
-                          ★ {p.rating?.toFixed(1) || '5.0'}
-                        </td>
-                        <td style={{ padding: '12px 14px' }}>
-                          <span
-                            className={`sh-badge ${
-                              p.approvalStatus === 'APPROVED'
-                                ? 'sh-badge-completed'
-                                : p.approvalStatus === 'PENDING'
-                                ? 'sh-badge-pending'
-                                : 'sh-badge-cancelled'
-                            }`}
-                            style={
-                              p.approvalStatus === 'SUSPENDED'
-                                ? { background: 'rgba(245, 158, 11, 0.15)', color: '#D97706', border: '1px solid rgba(245, 158, 11, 0.3)', fontWeight: 700 }
-                                : p.approvalStatus === 'BLOCKED'
-                                ? { background: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.3)', fontWeight: 700 }
-                                : undefined
-                            }
-                          >
-                            {p.approvalStatus}
-                          </span>
-                        </td>
-                        <td style={{ padding: '12px 14px', textAlign: 'right' }}>
-                          <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              iconLeft={<Eye size={13} />}
-                              onClick={() => onOpenProviderDetail(p)}
-                            >
-                              Details
-                            </Button>
-
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              iconLeft={<Edit3 size={13} />}
-                              onClick={() => onOpenEditProvider(p)}
-                              style={{ borderColor: isDark ? '#334155' : '#CBD5E1' }}
-                            >
-                              Edit
-                            </Button>
-
-                            {p.approvalStatus === 'APPROVED' && (
-                              <>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  iconLeft={<AlertTriangle size={13} />}
-                                  style={{ color: '#D97706', backgroundColor: isDark ? 'rgba(245, 158, 11, 0.1)' : '#FEF3C7' }}
-                                  onClick={() => onOpenBlockModal(p, 'SUSPEND')}
-                                >
-                                  Suspend
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  iconLeft={<Ban size={13} />}
-                                  style={{ color: '#EF4444', backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : '#FEE2E2' }}
-                                  onClick={() => onOpenBlockModal(p, 'BLOCK')}
-                                >
-                                  Block
-                                </Button>
-                              </>
-                            )}
-
-                            {p.approvalStatus === 'SUSPENDED' && (
-                              <>
-                                <Button
-                                  variant="primary"
-                                  size="sm"
-                                  iconLeft={<CheckCircle2 size={13} />}
-                                  onClick={() => onProviderApproval(id, 'APPROVED', 'Restored by admin')}
-                                >
-                                  Restore
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  iconLeft={<Ban size={13} />}
-                                  style={{ color: '#EF4444', backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : '#FEE2E2' }}
-                                  onClick={() => onOpenBlockModal(p, 'BLOCK')}
-                                >
-                                  Block
-                                </Button>
-                              </>
-                            )}
-
-                            {p.approvalStatus === 'BLOCKED' && (
-                              <Button
-                                variant="primary"
-                                size="sm"
-                                iconLeft={<CheckCircle2 size={13} />}
-                                onClick={() => onProviderApproval(id, 'APPROVED', 'Unblocked by admin')}
-                              >
-                                Unblock
-                              </Button>
-                            )}
-
-                            {(p.approvalStatus === 'PENDING' || p.approvalStatus === 'REJECTED') && (
-                              <>
-                                <Button
-                                  variant="primary"
-                                  size="sm"
-                                  iconLeft={<CheckCircle2 size={13} />}
-                                  onClick={() => onProviderApproval(id, 'APPROVED')}
-                                >
-                                  Approve
-                                </Button>
-                                {p.approvalStatus !== 'REJECTED' && (
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    style={{ color: '#E11D48' }}
-                                    onClick={() => onProviderApproval(id, 'REJECTED')}
-                                  >
-                                    Reject
-                                  </Button>
-                                )}
-                              </>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
+          <div style={{ marginTop: 16 }}>
+            <DataTable
+              columns={providerColumns}
+              data={paginatedProviders}
+              keyExtractor={(p) => p.id || p._id}
+              isDark={isDark}
+              emptyTitle="No specialists found"
+              emptyDescription="No service specialists found matching criteria."
+              cellPadding="8px 10px"
+              headerPadding="9px 10px"
+              containerStyle={{
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+                background: 'transparent',
+                borderRadius: 8,
+              }}
+              tableStyle={{ width: '100%', tableLayout: 'fixed' }}
+              headerRowStyle={{
+                background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#F8FAFC',
+                borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+              }}
+            />
           </div>
         ) : (
-          /* CARD GRID VIEW FOR SERVICE SPECIALIST PARTNERS */
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 18 }}>
-            {paginatedProviders.length === 0 ? (
-              <div style={{ gridColumn: '1 / -1', padding: '36px', textAlign: 'center', color: '#94A3B8' }}>
-                No service specialists found matching criteria.
-              </div>
-            ) : (
-              paginatedProviders.map((p: any) => {
+          <div style={{ marginTop: 16 }}>
+            <DataGrid
+              data={paginatedProviders}
+              keyExtractor={(p) => p.id || p._id}
+              isDark={isDark}
+              minColWidth="340px"
+              gap="18px"
+              emptyTitle="No specialists found"
+              emptyDescription="No service specialists found matching criteria."
+              renderItem={(p: any) => {
                 const id = p.id || p._id;
                 return (
                   <div
                     key={id}
                     style={{
                       borderRadius: 14,
-                      border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-                      backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
+                      border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+                      backgroundColor: isDark ? '#111827' : '#FFFFFF',
                       overflow: 'hidden',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
-                      boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.2)' : '0 1px 3px rgba(0,0,0,0.03)',
+                      boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                     }}
                   >
                     {/* Card Body */}
@@ -513,7 +650,7 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                         display: 'flex',
                         gap: 6,
                         padding: '10px 16px',
-                        borderTop: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                        borderTop: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
                         backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : '#FFFFFF',
                         justifyContent: 'flex-end',
                         flexWrap: 'wrap',
@@ -607,7 +744,7 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                             <Button
                               variant="ghost"
                               size="sm"
-                              style={{ color: '#E11D48' }}
+                              style={{ color: '#DC2626' }}
                               onClick={() => onProviderApproval(id, 'REJECTED')}
                             >
                               Reject
@@ -618,8 +755,8 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                     </div>
                   </div>
                 );
-              })
-            )}
+              }}
+            />
           </div>
         )}
       </div>

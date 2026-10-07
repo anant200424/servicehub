@@ -35,9 +35,9 @@ export const VelocityMonthDossier: React.FC<VelocityMonthDossierProps> = ({
     <div
       style={{
         backgroundColor: isDark ? 'rgba(15, 23, 42, 0.7)' : '#F8FAFC',
-        borderRadius: 16,
-        border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid #E2E8F0',
-        padding: '10px 16px',
+        borderRadius: 12,
+        border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+        padding: '12px 18px',
         marginBottom: 8,
         display: 'flex',
         alignItems: 'center',
@@ -49,41 +49,52 @@ export const VelocityMonthDossier: React.FC<VelocityMonthDossierProps> = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <div
           style={{
-            width: 40,
-            height: 40,
-            borderRadius: 12,
-            backgroundColor: isDark ? 'rgba(225, 29, 72, 0.2)' : '#FFF1F2',
+            width: 38,
+            height: 38,
+            borderRadius: 10,
+            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#FFFFFF',
+            border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid #E2E8F0',
             color: '#E11D48',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            border: '1px solid rgba(225, 29, 72, 0.3)',
             flexShrink: 0,
+            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
           }}
         >
-          <Calendar size={18} />
+          <Calendar size={17} />
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: '0.875rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A' }}>
-              {sel.month} Performance Dossier
+            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#0F172A' }}>
+              {sel.month} Summary
             </span>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 6, backgroundColor: '#10B981', color: '#FFFFFF' }}>
-              ACTIVE PERFORMANCE PIN
+            <span
+              style={{
+                fontSize: '0.6875rem',
+                fontWeight: 600,
+                padding: '2px 8px',
+                borderRadius: 6,
+                backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
+                color: isDark ? '#CBD5E1' : '#475569',
+                border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #E2E8F0',
+              }}
+            >
+              Selected Month
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 4, flexWrap: 'wrap', fontSize: '0.78rem' }}>
             <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>
-              Gross GMV: <strong style={{ color: '#10B981' }}>₹{sel.gmv.toLocaleString('en-IN')}</strong>
+              Gross GMV: <strong style={{ color: isDark ? '#F1F5F9' : '#0F172A', fontWeight: 700 }}>₹{sel.gmv.toLocaleString('en-IN')}</strong>
             </span>
             <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>
-              Platform Margin: <strong style={{ color: '#2563EB' }}>₹{sel.cut.toLocaleString('en-IN')}</strong>
+              Platform Cut: <strong style={{ color: isDark ? '#F1F5F9' : '#0F172A', fontWeight: 700 }}>₹{sel.cut.toLocaleString('en-IN')}</strong>
             </span>
             <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>
-              Completed: <strong style={{ color: '#E11D48' }}>{sel.volume} orders</strong>
+              Completed: <strong style={{ color: isDark ? '#F1F5F9' : '#0F172A', fontWeight: 700 }}>{sel.volume} orders</strong>
             </span>
             <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>
-              Avg Ticket: <strong style={{ color: isDark ? '#F1F5F9' : '#0F172A' }}>₹{aov.toLocaleString('en-IN')}</strong>
+              Avg Ticket: <strong style={{ color: isDark ? '#F1F5F9' : '#0F172A', fontWeight: 700 }}>₹{aov.toLocaleString('en-IN')}</strong>
             </span>
           </div>
         </div>
@@ -99,38 +110,56 @@ export const VelocityMonthDossier: React.FC<VelocityMonthDossierProps> = ({
           }}
           style={{
             padding: '7px 14px',
-            borderRadius: 10,
-            border: '1px solid #10B981',
-            backgroundColor: isDark ? 'rgba(16, 185, 129, 0.16)' : '#ECFDF5',
-            color: isDark ? '#34D399' : '#059669',
+            borderRadius: 8,
+            border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid #CBD5E1',
+            backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+            color: isDark ? '#F1F5F9' : '#334155',
             fontSize: '0.76rem',
-            fontWeight: 800,
+            fontWeight: 700,
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
             transition: 'all 0.15s ease',
+            boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = isDark ? '#334155' : '#F1F5F9';
+            e.currentTarget.style.borderColor = isDark ? '#475569' : '#94A3B8';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#FFFFFF';
+            e.currentTarget.style.borderColor = isDark ? 'rgba(255, 255, 255, 0.12)' : '#CBD5E1';
           }}
         >
           <Search size={13} />
-          <span>Filter Ledger ({sel.month})</span>
+          <span>View Ledger ({sel.month})</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('BOOKINGS')}
           style={{
             padding: '7px 14px',
-            borderRadius: 10,
-            border: '1px solid #E11D48',
-            backgroundColor: isDark ? 'rgba(225, 29, 72, 0.16)' : '#FFF1F2',
-            color: '#E11D48',
+            borderRadius: 8,
+            border: '1px solid #0F172A',
+            backgroundColor: isDark ? '#334155' : '#0F172A',
+            color: '#FFFFFF',
             fontSize: '0.76rem',
-            fontWeight: 800,
+            fontWeight: 700,
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
             transition: 'all 0.15s ease',
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.12)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = isDark ? '#475569' : '#1E293B';
+            e.currentTarget.style.borderColor = isDark ? '#475569' : '#1E293B';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = isDark ? '#334155' : '#0F172A';
+            e.currentTarget.style.borderColor = isDark ? '#334155' : '#0F172A';
           }}
         >
           <Calendar size={13} />

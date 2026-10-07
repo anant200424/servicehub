@@ -159,11 +159,11 @@ export const ProviderKycManager: React.FC = () => {
   const loadKycOverview = async () => {
     setIsLoading(true);
     try {
-      const res = (await apiRequest('/providers/kyc/overview')) as any;
+      const res = (await apiRequest('/providers/kyc/overview')) as ({ overview?: KycOverviewData } & Partial<KycOverviewData>);
       if (res && res.overview) {
         setOverview(res.overview);
       } else if (res && res.kycStatus) {
-        setOverview(res);
+        setOverview(res as KycOverviewData);
       }
     } catch {
       // Fallback state

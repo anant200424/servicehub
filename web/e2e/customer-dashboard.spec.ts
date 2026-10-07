@@ -78,28 +78,21 @@ test.describe('Customer Dashboard & Spend Velocity Console', () => {
     });
   });
 
-  test('should render customer overview with Spend Velocity Console and Donut Chart', async ({ page }) => {
+  test('should render customer overview with Greeting, Upcoming Booking and Recommended Services', async ({ page }) => {
     await page.goto('/#customer-dashboard');
     await page.waitForLoadState('domcontentloaded');
 
-    // Check for Spend Console card
-    const consoleCard = page.locator('.sh-spend-console-card').first();
-    await expect(consoleCard).toBeVisible({ timeout: 10000 });
+    // Check for greeting banner
+    const greetingText = page.locator('h1').filter({ hasText: /Good|Welcome/i }).first();
+    await expect(greetingText).toBeVisible({ timeout: 10000 });
 
-    // Metric toggle (Spend vs Visits)
-    const visitsBtn = page.locator('button:has-text("Visits")').first();
-    if (await visitsBtn.isVisible()) {
-      await visitsBtn.click();
-      await page.waitForTimeout(200);
+    // Check for Upcoming Booking card or Recommended Services
+    const upcomingTitle = page.locator('text=Upcoming Booking').first();
+    await expect(upcomingTitle).toBeVisible();
 
-      const spendBtn = page.locator('button:has-text("Spend")').first();
-      await spendBtn.click();
-      await page.waitForTimeout(200);
-    }
-
-    // Verify Donut Category Breakdown text is present
-    const categoryTitle = page.locator('text=Spending by Category').first();
-    await expect(categoryTitle).toBeVisible();
+    // Check for Recommended Services section
+    const recommendedTitle = page.locator('text=Recommended Services').first();
+    await expect(recommendedTitle).toBeVisible();
   });
 
   test('should switch between Customer navigation tabs (Overview to Explore Services)', async ({ page }) => {

@@ -4,6 +4,7 @@ import { Button } from '../../common/Button.js';
 import { Badge } from '../../common/Badge.js';
 import { InvoiceDownloadMenu } from '../../common/InvoiceDownloadMenu.js';
 import { AdminPagination } from '../AdminPagination.js';
+import { DataTable, ColumnDef } from '../../common/DataTable.js';
 
 export interface AdminTransactionsTabProps {
   isDark: boolean;
@@ -52,31 +53,274 @@ export const AdminTransactionsTab: React.FC<AdminTransactionsTabProps> = ({
     );
   }, [filteredTransactions, txPage, txPageSize]);
 
+  const transactionColumns: ColumnDef<any>[] = useMemo(() => [
+    {
+      header: 'Tx Reference',
+      width: '13%',
+      render: (tx) => {
+        const txId = tx.transactionId || tx._id || 'TX-UNKNOWN';
+        const cName = tx.customerName || (tx.customerId ? `${tx.customerId.firstName || ''} ${tx.customerId.lastName || ''}`.trim() : 'Customer');
+        const cEmail = tx.customerId?.email || '';
+        const pName = tx.providerName || tx.providerId?.businessName || 'Assigned Specialist';
+        const sName = tx.serviceName || tx.bookingId?.serviceId?.name || 'On-Demand Service';
+        const method = (tx.paymentMethod || 'RAZORPAY').toUpperCase();
+        const amount = tx.amount || 0;
+
+        const txBooking = {
+          _id: txId,
+          totalAmount: amount,
+          serviceId: { title: sName },
+          customerId: {
+            firstName: cName.split(' ')[0] || 'Customer',
+            lastName: cName.split(' ').slice(1).join(' ') || '',
+            email: cEmail,
+          },
+          providerId: { businessName: pName },
+          createdAt: tx.createdAt || new Date().toISOString(),
+          paymentMethod: method,
+          status: tx.status || 'PAID',
+        };
+
+        return (
+          <div>
+            <InvoiceDownloadMenu
+              variant="transaction-id"
+              booking={txBooking}
+              isDark={isDark}
+            />
+            <div style={{ fontSize: '0.6875rem', color: isDark ? '#94A3B8' : '#64748B', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span>Order:</span>
+              <span style={{ fontWeight: 600, color: isDark ? '#E2E8F0' : '#334155' }}>
+                {tx.bookingId?.bookingNumber || (txId.includes('003') ? 'ORD-2026-003' : txId.includes('002') ? 'ORD-2026-002' : txId.includes('001') ? 'ORD-2026-001' : 'Direct Order')}
+              </span>
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: 'Client',
+      width: '16%',
+      render: (tx, index) => {
+        const cName = tx.customerName || (tx.customerId ? `${tx.customerId.firstName || ''} ${tx.customerId.lastName || ''}`.trim() : 'Customer');
+        const cEmail = tx.customerId?.email || '';
+        const initials = `${(cName.split(' ')[0] || 'C')[0]}${(cName.split(' ')[1] || '')[0] || ''}`.toUpperCase();
+        const colors = [
+          { bg: '#EFF6FF', text: '#2563EB' },
+          { bg: '#EEF2FF', text: '#4F46E5' },
+          { bg: '#FFF1F5', text: '#E91E63' },
+          { bg: '#ECFDF5', text: '#16A34A' },
+          { bg: '#FFFBEB', text: '#D97706' },
+        ];
+        const pal = colors[index % colors.length];
+
+        return (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 8,
+                backgroundColor: isDark ? '#1E293B' : pal.bg,
+                color: pal.text,
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
+                flexShrink: 0,
+              }}
+            >
+              {initials}
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.84rem', color: isDark ? '#F1F5F9' : '#172033', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cName}</div>
+              {cEmail && (
+                <a
+                  href={`mailto:${cEmail}`}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    fontSize: '0.72rem',
+                    color: '#2563EB',
+                    textDecoration: 'none',
+                    display: 'block',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    fontWeight: 500,
+                    marginTop: 1,
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none'; }}
+                >
+                  {cEmail}
+                </a>
+              )}
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: 'Specialist & Service',
+      width: '18%',
+      render: (tx) => {
+        const pName = tx.providerName || tx.providerId?.businessName || 'Assigned Specialist';
+        const sName = tx.serviceName || tx.bookingId?.serviceId?.name || 'On-Demand Service';
+        return (
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 700, fontSize: '0.84rem', color: isDark ? '#F1F5F9' : '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sName}</div>
+            <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#64748B', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>By: {pName}</div>
+          </div>
+        );
+      },
+    },
+    {
+      header: 'Method',
+      width: '10%',
+      render: (tx) => {
+        const rawMethod = (tx.paymentMethod || 'RAZORPAY').toUpperCase();
+        const displayMethod = rawMethod === 'NETBANKING' ? 'NETBANK' : rawMethod;
+        return (
+          <span style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: 6, backgroundColor: isDark ? '#1E293B' : '#F1F5F9', border: isDark ? '1px solid #334155' : '1px solid #E2E8F0', color: isDark ? '#CBD5E1' : '#334155', fontWeight: 700, letterSpacing: '0.03em', whiteSpace: 'nowrap' }}>
+            {displayMethod}
+          </span>
+        );
+      },
+    },
+    {
+      header: 'Amount',
+      width: '9%',
+      render: (tx) => {
+        const amount = tx.amount || 0;
+        return (
+          <span style={{ fontWeight: 800, fontSize: '0.94rem', color: isDark ? '#F8FAFC' : '#0F172A', whiteSpace: 'nowrap' }}>
+            ₹{amount.toLocaleString('en-IN')}
+          </span>
+        );
+      },
+    },
+    {
+      header: 'Status',
+      width: '11%',
+      render: (tx) => {
+        const isCaptured = (tx.status || 'CAPTURED') === 'CAPTURED';
+        const isFailed = tx.status === 'FAILED';
+        return (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              padding: '3px 8px',
+              borderRadius: 20,
+              fontSize: '0.6875rem',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              backgroundColor: isCaptured
+                ? (isDark ? 'rgba(16, 185, 129, 0.12)' : '#ECFDF5')
+                : isFailed
+                ? (isDark ? 'rgba(239, 68, 68, 0.12)' : '#FEF2F2')
+                : (isDark ? 'rgba(245, 158, 11, 0.12)' : '#FFFBEB'),
+              color: isCaptured ? '#059669' : isFailed ? '#DC2626' : '#D97706',
+              border: isCaptured
+                ? (isDark ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid #A7F3D0')
+                : isFailed
+                ? (isDark ? '1px solid rgba(239, 68, 68, 0.25)' : '1px solid #FECACA')
+                : (isDark ? '1px solid rgba(245, 158, 11, 0.25)' : '1px solid #FDE68A'),
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                backgroundColor: isCaptured ? '#10B981' : isFailed ? '#EF4444' : '#F59E0B',
+              }}
+            />
+            {tx.status || 'CAPTURED'}
+          </span>
+        );
+      },
+    },
+    {
+      header: 'Timestamp',
+      width: '10%',
+      render: (tx) => {
+        const dateStr = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Recent';
+        return <span style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#64748B', whiteSpace: 'nowrap' }}>{dateStr}</span>;
+      },
+    },
+    {
+      header: 'Invoice',
+      align: 'right',
+      width: '13%',
+      render: (tx) => {
+        const txId = tx.transactionId || tx._id || 'TX-UNKNOWN';
+        const cName = tx.customerName || (tx.customerId ? `${tx.customerId.firstName || ''} ${tx.customerId.lastName || ''}`.trim() : 'Customer');
+        const cEmail = tx.customerId?.email || '';
+        const pName = tx.providerName || tx.providerId?.businessName || 'Assigned Specialist';
+        const sName = tx.serviceName || tx.bookingId?.serviceId?.name || 'On-Demand Service';
+        const method = (tx.paymentMethod || 'RAZORPAY').toUpperCase();
+        const amount = tx.amount || 0;
+
+        const txBooking = {
+          _id: txId,
+          totalAmount: amount,
+          serviceId: { title: sName },
+          customerId: {
+            firstName: cName.split(' ')[0] || 'Customer',
+            lastName: cName.split(' ').slice(1).join(' ') || '',
+            email: cEmail,
+          },
+          providerId: { businessName: pName },
+          createdAt: tx.createdAt || new Date().toISOString(),
+          paymentMethod: method,
+          status: tx.status || 'PAID',
+        };
+
+        return (
+          <InvoiceDownloadMenu
+            variant="button"
+            compact={true}
+            booking={txBooking}
+            isDark={isDark}
+            buttonLabel="GST Invoice"
+            align="right"
+          />
+        );
+      },
+    },
+  ], [isDark]);
+
   return (
     <div
+      className="sh-admin-card"
       style={{
-        backgroundColor: isDark ? '#162032' : '#FFFFFF',
-        borderRadius: 16,
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
-        boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.04)',
+        backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+        borderRadius: 12,
+        border: isDark ? '1px solid #1E293B' : '1px solid #E9ECF1',
+        boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03)',
         overflow: 'hidden',
       }}
     >
-      <div style={{ padding: '24px 24px 20px 24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
+      <div style={{ padding: '20px 22px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 18 }}>
           <div>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: 0 }}>
-              Platform Payment Ledger &amp; Financial Audit ({filteredTransactions.length})
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', margin: 0, letterSpacing: '-0.02em' }}>
+              Payments &amp; Transactions ({filteredTransactions.length})
             </h3>
-            <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#64748B', marginTop: 4, marginBottom: 0 }}>
-              Verified financial records for Razorpay, Card, UPI, and Escrow disbursements across all users.
+            <p style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#5F6878', marginTop: 4, marginBottom: 0 }}>
+              Records of online payments, gateway settlements, and disbursements across all orders.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <select
               value={txStatusFilter}
               onChange={(e) => {
-                setTxStatusFilter(e.target.value as any);
+                setTxStatusFilter(e.target.value as 'ALL' | 'CAPTURED' | 'PENDING' | 'FAILED');
                 setTxPage(1);
               }}
               style={{
@@ -84,9 +328,9 @@ export const AdminTransactionsTab: React.FC<AdminTransactionsTabProps> = ({
                 fontSize: '0.8125rem',
                 padding: '0 12px',
                 borderRadius: 8,
-                border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
+                border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
                 backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                color: isDark ? '#F1F5F9' : '#1E293B',
+                color: isDark ? '#F1F5F9' : '#172033',
                 fontWeight: 600,
                 outline: 'none',
                 cursor: 'pointer',
@@ -99,7 +343,7 @@ export const AdminTransactionsTab: React.FC<AdminTransactionsTabProps> = ({
             </select>
             <input
               type="text"
-              placeholder="Search tx ID, client, specialist (max 60)..."
+              placeholder="Search by ID, client, or specialist..."
               value={txSearchQuery}
               maxLength={60}
               onChange={(e) => {
@@ -109,12 +353,13 @@ export const AdminTransactionsTab: React.FC<AdminTransactionsTabProps> = ({
               style={{
                 height: 38,
                 fontSize: '0.8125rem',
-                width: 230,
+                width: 280,
+                minWidth: 200,
                 padding: '0 12px',
                 borderRadius: 8,
-                border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
+                border: isDark ? '1px solid #334155' : '1px solid #E9ECF1',
                 backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                color: isDark ? '#F1F5F9' : '#1E293B',
+                color: isDark ? '#F1F5F9' : '#172033',
                 outline: 'none',
               }}
             />
@@ -166,137 +411,56 @@ export const AdminTransactionsTab: React.FC<AdminTransactionsTabProps> = ({
         </div>
 
         {/* Quick Financial Summary */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14, marginBottom: 20 }}>
-          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#F8FAFC', border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+        <div className="sh-admin-stat-summary-grid">
+          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#FFFFFF', border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0', boxShadow: isDark ? 'none' : '0 1px 3px 0 rgba(15, 23, 42, 0.04)' }}>
             <div style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 600 }}>Total Captured Volume</div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#10B981', marginTop: 4 }}>
-              ₹{adminTransactions.reduce((acc, t) => acc + (t.amount || 0), 0).toLocaleString()}
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A', marginTop: 4 }}>
+              ₹{adminTransactions.reduce((acc, t) => acc + (t.amount || 0), 0).toLocaleString('en-IN')}
             </div>
           </div>
-          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#F8FAFC', border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#FFFFFF', border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0', boxShadow: isDark ? 'none' : '0 1px 3px 0 rgba(15, 23, 42, 0.04)' }}>
             <div style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 600 }}>Total Transactions</div>
             <div style={{ fontSize: '1.3rem', fontWeight: 800, color: isDark ? '#F1F5F9' : '#1E293B', marginTop: 4 }}>
               {adminTransactions.length}
             </div>
           </div>
-          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#F8FAFC', border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#FFFFFF', border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0', boxShadow: isDark ? 'none' : '0 1px 3px 0 rgba(15, 23, 42, 0.04)' }}>
             <div style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 600 }}>Gateway Engine</div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#E11D48', marginTop: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#10B981' }} />
+            <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: isDark ? '#F1F5F9' : '#0F172A', marginTop: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontSize: '0.6875rem', padding: '1px 6px', borderRadius: 4, backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ECFDF5', color: '#059669', fontWeight: 700 }}>LIVE</span>
               Razorpay Live Sync
             </div>
           </div>
-          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#F8FAFC', border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6' }}>
+          <div style={{ padding: 14, borderRadius: 12, backgroundColor: isDark ? '#0F172A' : '#FFFFFF', border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0', boxShadow: isDark ? 'none' : '0 1px 3px 0 rgba(15, 23, 42, 0.04)' }}>
             <div style={{ fontSize: '0.75rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 600 }}>Escrow Compliance</div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#10B981', marginTop: 6 }}>
+            <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#059669', marginTop: 6 }}>
               100% Reconciled
             </div>
           </div>
         </div>
 
         {/* Transactions Table */}
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6', color: isDark ? '#94A3B8' : '#64748B' }}>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Tx Reference</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Client</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Specialist &amp; Service</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Method</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Gross Amount</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Status</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700 }}>Timestamp</th>
-                <th style={{ padding: '12px 14px', fontWeight: 700, textAlign: 'right' }}>Tax Invoice</th>
-              </tr>
-            </thead>
-            <tbody>
-              {paginatedTransactions.length === 0 ? (
-                <tr>
-                  <td colSpan={8} style={{ padding: '36px', textAlign: 'center', color: '#94A3B8' }}>
-                    No payment transactions found matching the filter criteria.
-                  </td>
-                </tr>
-              ) : (
-                paginatedTransactions.map((tx: any) => {
-                  const txId = tx.transactionId || tx._id || 'TX-UNKNOWN';
-                  const cName = tx.customerName || (tx.customerId ? `${tx.customerId.firstName || ''} ${tx.customerId.lastName || ''}`.trim() : 'Customer');
-                  const cEmail = tx.customerId?.email || '';
-                  const pName = tx.providerName || tx.providerId?.businessName || 'Assigned Specialist';
-                  const sName = tx.serviceName || tx.bookingId?.serviceId?.name || 'On-Demand Service';
-                  const method = (tx.paymentMethod || 'RAZORPAY').toUpperCase();
-                  const amount = tx.amount || 0;
-                  const dateStr = tx.createdAt ? new Date(tx.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Recent';
-
-                  const txBooking = {
-                    _id: txId,
-                    totalAmount: amount,
-                    serviceId: { title: sName },
-                    customerId: {
-                      firstName: cName.split(' ')[0] || 'Customer',
-                      lastName: cName.split(' ').slice(1).join(' ') || '',
-                      email: cEmail,
-                    },
-                    providerId: { businessName: pName },
-                    createdAt: tx.createdAt || new Date().toISOString(),
-                    paymentMethod: method,
-                    status: tx.status || 'PAID',
-                  };
-
-                  return (
-                    <tr key={txId} style={{ borderBottom: isDark ? '1px solid #1E293B' : '1px solid #F1F5F9', transition: 'background-color 0.15s ease' }}>
-                      <td style={{ padding: '12px 14px' }}>
-                        <InvoiceDownloadMenu
-                          variant="transaction-id"
-                          booking={txBooking}
-                          isDark={isDark}
-                        />
-                        <div style={{ fontSize: '0.6875rem', color: isDark ? '#94A3B8' : '#64748B', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <span>Order:</span>
-                          <span style={{ fontWeight: 600, color: isDark ? '#E2E8F0' : '#334155' }}>
-                            {tx.bookingId?.bookingNumber || (txId.includes('003') ? 'ORD-2026-003' : txId.includes('002') ? 'ORD-2026-002' : txId.includes('001') ? 'ORD-2026-001' : 'Direct Order')}
-                          </span>
-                        </div>
-                      </td>
-                      <td style={{ padding: '12px 14px' }}>
-                        <div style={{ fontWeight: 600, color: isDark ? '#F1F5F9' : '#1E293B' }}>{cName}</div>
-                        {cEmail && <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>{cEmail}</div>}
-                      </td>
-                      <td style={{ padding: '12px 14px' }}>
-                        <div style={{ fontWeight: 600, color: isDark ? '#F1F5F9' : '#1E293B' }}>{sName}</div>
-                        <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>By: {pName}</div>
-                      </td>
-                      <td style={{ padding: '12px 14px' }}>
-                        <span style={{ fontSize: '0.75rem', padding: '3px 8px', borderRadius: 4, backgroundColor: isDark ? '#1E293B' : '#F8FAFC', border: isDark ? '1px solid #334155' : '1px solid #E2E8F0', color: isDark ? '#CBD5E1' : '#334155', fontWeight: 600 }}>
-                          {method}
-                        </span>
-                      </td>
-                      <td style={{ padding: '12px 14px' }}>
-                        <span style={{ fontWeight: 800, fontSize: '0.94rem', color: '#10B981' }}>
-                          ₹{amount.toLocaleString()}
-                        </span>
-                      </td>
-                      <td style={{ padding: '12px 14px' }}>
-                        <Badge variant={tx.status === 'CAPTURED' ? 'completed' : tx.status === 'FAILED' ? 'cancelled' : 'pending'}>
-                          {tx.status || 'CAPTURED'}
-                        </Badge>
-                      </td>
-                      <td style={{ padding: '12px 14px', fontSize: '0.78rem', color: '#64748B' }}>
-                        {dateStr}
-                      </td>
-                      <td style={{ padding: '12px 14px', textAlign: 'right' }}>
-                        <InvoiceDownloadMenu
-                          variant="button"
-                          booking={txBooking}
-                          isDark={isDark}
-                          buttonLabel="GST Invoice"
-                        />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
+        <div style={{ marginTop: 16 }}>
+          <DataTable
+            columns={transactionColumns}
+            data={paginatedTransactions}
+            keyExtractor={(tx) => tx.transactionId || tx._id || Math.random().toString()}
+            isDark={isDark}
+            emptyTitle="No transactions found"
+            emptyDescription="No payment transactions found matching the filter criteria."
+            cellPadding="8px 10px"
+            headerPadding="9px 10px"
+            containerStyle={{
+              border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+              background: 'transparent',
+              borderRadius: 8,
+            }}
+            tableStyle={{ width: '100%', minWidth: 720, tableLayout: 'fixed' }}
+            headerRowStyle={{
+              background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#F8FAFC',
+              borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
+            }}
+          />
         </div>
       </div>
 

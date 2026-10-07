@@ -149,28 +149,13 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
           {/* Header Banner */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14 }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: theme === 'dark' ? '#F8FAFC' : '#1E293B', margin: 0 }}>
-                  {language === 'hi' ? 'घरेलू सेवाएं खोजें एवं विशेषज्ञ चुनें' : 'Explore & Book Services'}
-                </h2>
-                <span
-                  style={{
-                    backgroundColor: '#E11D48',
-                    color: '#FFFFFF',
-                    fontSize: '0.6875rem',
-                    fontWeight: 800,
-                    padding: '2px 8px',
-                    borderRadius: 999,
-                    letterSpacing: '0.04em',
-                  }}
-                >
-                  {servicesList.length} SERVICES
-                </span>
-              </div>
-              <p style={{ fontSize: '0.84rem', color: theme === 'dark' ? '#94A3B8' : '#64748B', marginTop: 4, marginBottom: 0 }}>
+              <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: theme === 'dark' ? '#F8FAFC' : '#1E293B', margin: '0 0 4px 0' }}>
+                {language === 'hi' ? 'घरेलू सेवाएं खोजें एवं विशेषज्ञ चुनें' : 'Explore & Book Services'}
+              </h2>
+              <p style={{ fontSize: '0.84rem', color: theme === 'dark' ? '#94A3B8' : '#64748B', margin: 0 }}>
                 {language === 'hi'
-                  ? 'किसी भी सेवा पर क्लिक करके सत्यापित सर्विस प्रोवाइडर / विशेषज्ञों की सूची देखें और अपनी पसंद के अनुसार बुक करें।'
-                  : 'Select any doorstep service below to inspect verified specialists, live pricing, and client ratings.'}
+                  ? 'अपनी पसंद के अनुसार सत्यापित सर्विस प्रोवाइडर और लाइव दरें देखें।'
+                  : 'Select any doorstep service to inspect verified specialists, upfront pricing, and reviews.'}
               </p>
             </div>
 
@@ -183,38 +168,20 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
                   alignItems: 'center',
                   gap: 6,
                   padding: '8px 14px',
-                  borderRadius: 10,
-                  backgroundColor: '#E11D48',
+                  borderRadius: 8,
+                  backgroundColor: '#E91E63',
                   color: '#FFFFFF',
                   border: 'none',
                   fontSize: '0.8125rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 8px rgba(225, 29, 72, 0.25)',
+                  boxShadow: '0 2px 6px rgba(233, 30, 99, 0.22)',
                   transition: 'opacity 0.2s',
                 }}
               >
                 <MapPin size={15} />
-                <span>{language === 'hi' ? 'लाइव मैप रडार' : '🗺️ Live Radar Map'}</span>
+                <span>{language === 'hi' ? 'मानचित्र देखें' : 'View on Map'}</span>
               </button>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '7px 12px',
-                  borderRadius: 10,
-                  background: theme === 'dark' ? '#162032' : '#EFF6FF',
-                  border: theme === 'dark' ? '1px solid #1E293B' : '1px solid #DBEAFE',
-                  color: '#2563EB',
-                  fontSize: '0.8125rem',
-                  fontWeight: 700,
-                }}
-              >
-                <ShieldCheck size={16} />
-                <span>{language === 'hi' ? '100% सत्यापित व बीमित विशेषज्ञ' : '100% Background-Checked'}</span>
-              </div>
             </div>
           </div>
 
@@ -232,7 +199,7 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
 
           {/* Results Summary Bar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px' }}>
-            <span style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#64748B', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.8125rem', color: isDark ? '#94A3B8' : '#5F6878', fontWeight: 600 }}>
               {language === 'hi'
                 ? `${filteredServices.length} सेवाएं उपलब्ध (कुल ${servicesList.length} में से)`
                 : `Showing ${filteredServices.length} of ${servicesList.length} verified services`}
@@ -244,7 +211,7 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#E11D48',
+                  color: '#E91E63',
                   fontSize: '0.8125rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -263,15 +230,15 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
                 padding: '60px 20px',
                 textAlign: 'center',
                 backgroundColor: isDark ? '#162032' : '#FFFFFF',
-                borderRadius: 20,
-                border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+                borderRadius: 14,
+                border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
               }}
             >
               <Sparkles size={40} color="#94A3B8" style={{ margin: '0 auto 12px auto' }} />
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#1E293B', margin: '0 0 6px 0' }}>
+              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: isDark ? '#F8FAFC' : '#172033', margin: '0 0 6px 0' }}>
                 {language === 'hi' ? 'कोई सेवा आपकी खोज से मेल नहीं खाती' : 'No Services Match Your Active Filters'}
               </h4>
-              <p style={{ fontSize: '0.84rem', color: isDark ? '#94A3B8' : '#64748B', margin: '0 0 16px 0' }}>
+              <p style={{ fontSize: '0.84rem', color: isDark ? '#94A3B8' : '#5F6878', margin: '0 0 16px 0' }}>
                 {language === 'hi'
                   ? 'कृपया फ़िल्टर रीसेट करें या कोई अन्य श्रेणी चुनें।'
                   : 'Try loosening your price, amenities, or speed filters to view available services.'}
@@ -281,19 +248,20 @@ export const CustomerServicesTab: React.FC<CustomerServicesTabProps> = ({
                 onClick={() => setFilters(INITIAL_FILTER_STATE)}
                 style={{
                   padding: '9px 18px',
-                  borderRadius: 10,
-                  backgroundColor: '#E11D48',
+                  borderRadius: 8,
+                  backgroundColor: '#E91E63',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
+                  boxShadow: '0 2px 6px rgba(233, 30, 99, 0.22)',
                 }}
               >
                 {language === 'hi' ? 'फ़िल्टर रीसेट करें' : 'Reset All Filters'}
               </button>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 22 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16 }}>
               {filteredServices.map((srv) => (
                 <CustomerServiceCard
                   key={srv.id || srv._id}

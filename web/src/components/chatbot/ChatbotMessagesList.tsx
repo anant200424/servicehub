@@ -92,10 +92,10 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
               padding: 16,
               display: 'flex',
               flexDirection: 'column',
-              gap: 14,
               backgroundColor: 'var(--sh-bg-canvas, #F8FAFC)',
             }}
           >
+            <div style={{ maxWidth: 840, width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
             {messages.map((m) => {
               const isUser = m.sender === 'user';
               return (
@@ -111,24 +111,27 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                 >
                   {/* Sender Label */}
                   {!isUser && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, paddingLeft: 2 }}>
-                      <ServiceHubAgentLogo size={18} />
-                      <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--sh-text-secondary, #475569)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 5, paddingLeft: 2 }}>
+                      <ServiceHubAgentLogo size={20} showStatusBadge status="online" />
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--sh-text-primary, #0F172A)' }}>
                         Nova
+                      </span>
+                      <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '1px 5px', borderRadius: 4 }}>
+                        {isHindi ? 'सपोर्ट एजेंट' : 'Care Agent'}
                       </span>
                     </div>
                   )}
 
                   <div
                     style={{
-                      padding: '11px 15px',
+                      padding: '12px 16px',
                       borderRadius: isUser ? '16px 16px 2px 16px' : '16px 16px 16px 2px',
-                      backgroundColor: isUser ? 'var(--sh-primary, #E11D48)' : 'var(--sh-bg-surface, #FFFFFF)',
+                      backgroundColor: isUser ? 'var(--sh-primary, #E91E63)' : 'var(--sh-bg-surface, #FFFFFF)',
                       color: isUser ? '#FFFFFF' : 'var(--sh-text-primary, #0F172A)',
                       fontSize: '0.875rem',
                       lineHeight: 1.5,
                       boxShadow: isUser 
-                        ? '0 2px 8px rgba(225, 29, 72, 0.25)' 
+                        ? '0 2px 8px rgba(233, 30, 99, 0.25)' 
                         : '0 2px 6px rgba(15, 23, 42, 0.06)',
                       border: isUser ? 'none' : '1px solid var(--sh-border, #E2E8F0)',
                       wordBreak: 'break-word',
@@ -174,12 +177,12 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                           marginTop: 12,
                           padding: 12,
                           borderRadius: 10,
-                          backgroundColor: '#FFF1F2',
-                          border: '1.5px solid #FECDD3',
-                          boxShadow: '0 2px 8px rgba(225, 29, 72, 0.08)',
+                          backgroundColor: '#FFF5F8',
+                          border: '1.5px solid #FCE4EC',
+                          boxShadow: '0 2px 8px rgba(233, 30, 99, 0.08)',
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#E11D48', fontWeight: 800, fontSize: '0.8125rem', marginBottom: 6 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#E91E63', fontWeight: 800, fontSize: '0.8125rem', marginBottom: 6 }}>
                           <AlertTriangle size={15} />
                           <span>{isHindi ? 'पुष्टि आवश्यक' : 'Confirmation Required'}</span>
                         </div>
@@ -187,7 +190,7 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                           {m.confirmationCard.title}
                         </div>
                         {m.confirmationCard.items && m.confirmationCard.items.length > 0 && (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12, backgroundColor: '#FFFFFF', padding: '8px 10px', borderRadius: 6, border: '1px solid #FFE4E6' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12, backgroundColor: '#FFFFFF', padding: '8px 10px', borderRadius: 6, border: '1px solid #FCE4EC' }}>
                             {m.confirmationCard.items.map((it, idx) => {
                               let displayVal = it.value;
                               if (it.label.toLowerCase().includes('date') || it.label.toLowerCase().includes('तारीख')) {
@@ -333,7 +336,7 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                               padding: '7px 10px',
                               borderRadius: 6,
                               border: 'none',
-                              backgroundColor: '#E11D48',
+                              backgroundColor: '#E91E63',
                               color: '#FFFFFF',
                               fontSize: '0.75rem',
                               fontWeight: 700,
@@ -417,49 +420,71 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
 
 
 
-                    {/* Action Buttons inside Bot Message */}
+                    {/* Action Buttons inside Bot Message - Compact 2-column Button Card Grid */}
                     {m.actions && m.actions.length > 0 && (
                       <div
                         style={{
                           marginTop: 8,
                           paddingTop: 8,
                           borderTop: '1px dashed var(--sh-border, #E2E8F0)',
-                          display: 'flex',
-                          flexWrap: 'wrap',
+                          display: 'grid',
+                          gridTemplateColumns: m.actions.length >= 3 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
                           gap: 6,
+                          width: '100%',
+                          boxSizing: 'border-box',
                         }}
                       >
                         {m.actions.map((act, actIdx) => (
                           <button
                             key={actIdx}
+                            type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               onActionClick(act);
                             }}
                             style={{
-                              display: 'inline-flex',
+                              display: 'flex',
                               alignItems: 'center',
-                              padding: '5px 12px',
-                              borderRadius: '16px',
-                              backgroundColor: 'var(--sh-primary-light, #FFF1F2)',
-                              color: 'var(--sh-primary, #E11D48)',
-                              border: '1px solid var(--sh-primary-border, #FECDD3)',
-                              fontSize: '0.78rem',
+                              justifyContent: 'flex-start',
+                              gap: 6,
+                              padding: '6px 10px',
+                              borderRadius: '8px',
+                              backgroundColor: 'var(--sh-bg-canvas, #F8FAFC)',
+                              color: 'var(--sh-text-primary, #0F172A)',
+                              border: '1px solid var(--sh-border, #E2E8F0)',
+                              fontSize: '0.74rem',
                               fontWeight: 600,
                               cursor: 'pointer',
-                              transition: 'all 160ms ease',
-                              whiteSpace: 'nowrap',
+                              transition: 'all 160ms cubic-bezier(0.16, 1, 0.3, 1)',
+                              boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
+                              minWidth: 0,
+                              textAlign: 'left',
+                              userSelect: 'none',
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = 'var(--sh-primary, #E11D48)';
-                              e.currentTarget.style.color = '#FFFFFF';
+                              e.currentTarget.style.backgroundColor = '#FFF5F8';
+                              e.currentTarget.style.borderColor = '#E91E63';
+                              e.currentTarget.style.color = '#E91E63';
+                              e.currentTarget.style.transform = 'translateY(-1px)';
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = 'var(--sh-primary-light, #FFF1F2)';
-                              e.currentTarget.style.color = 'var(--sh-primary, #E11D48)';
+                              e.currentTarget.style.backgroundColor = 'var(--sh-bg-canvas, #F8FAFC)';
+                              e.currentTarget.style.borderColor = 'var(--sh-border, #E2E8F0)';
+                              e.currentTarget.style.color = 'var(--sh-text-primary, #0F172A)';
+                              e.currentTarget.style.transform = 'none';
                             }}
                           >
-                            <span>{act.label}</span>
+                            <span
+                              style={{
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap',
+                                width: '100%',
+                              }}
+                              title={act.label}
+                            >
+                              {act.label}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -477,7 +502,7 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                             {isSpeakingPaused ? (
                               <button
                                 onClick={() => resumeSpeaking()}
-                                style={{ border: 'none', background: 'none', color: '#E11D48', cursor: 'pointer', padding: 2 }}
+                                style={{ border: 'none', background: 'none', color: '#E91E63', cursor: 'pointer', padding: 2 }}
                                 title="Resume Voice"
                               >
                                 <Play size={13} />
@@ -485,7 +510,7 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                             ) : (
                               <button
                                 onClick={() => pauseSpeaking()}
-                                style={{ border: 'none', background: 'none', color: '#E11D48', cursor: 'pointer', padding: 2 }}
+                                style={{ border: 'none', background: 'none', color: '#E91E63', cursor: 'pointer', padding: 2 }}
                                 title="Pause Voice"
                               >
                                 <Pause size={13} />
@@ -498,7 +523,7 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                             >
                               <Square size={13} />
                             </button>
-                            <span style={{ fontSize: '0.625rem', color: '#E11D48', fontWeight: 700 }}>Speaking...</span>
+                            <span style={{ fontSize: '0.625rem', color: '#E91E63', fontWeight: 700 }}>Speaking...</span>
                           </div>
                         ) : (
                           <button
@@ -561,16 +586,17 @@ export const ChatbotMessagesList: React.FC<ChatbotMessagesListProps> = ({
                   boxShadow: '0 2px 6px rgba(15, 23, 42, 0.05)',
                 }}
               >
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--sh-primary, #E11D48)', marginRight: 4 }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--sh-primary, #E91E63)', marginRight: 4 }}>
                   {typingStatusText || t('chat.typing', 'Typing...')}
                 </span>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E11D48)', animation: 'bounce 1s infinite 0.1s' }} />
-                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E11D48)', animation: 'bounce 1s infinite 0.2s' }} />
-                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E11D48)', animation: 'bounce 1s infinite 0.3s' }} />
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E91E63)', animation: 'bounce 1s infinite 0.1s' }} />
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E91E63)', animation: 'bounce 1s infinite 0.2s' }} />
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--sh-primary, #E91E63)', animation: 'bounce 1s infinite 0.3s' }} />
               </div>
             )}
 
             <div ref={messagesEndRef} />
+            </div>
           </div>
 
   );

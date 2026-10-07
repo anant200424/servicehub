@@ -9,9 +9,10 @@ import { BookingCardSkeleton } from '../../components/common/CardSkeletons.js';
 import { EmptyState } from '../../components/common/EmptyState.js';
 import { ErrorState } from '../../components/common/ErrorState.js';
 import { apiRequest } from '../../services/apiClient.js';
-import { Calendar, Clock, MapPin, Star, AlertCircle, RefreshCw, XCircle } from 'lucide-react';
+import { Calendar, Clock, MapPin, Star, AlertCircle, RefreshCw, XCircle, RotateCcw } from 'lucide-react';
 import { ActiveBookingTrackerCard } from '../../components/customer/ActiveBookingTrackerCard.js';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
+import { RequestRefundModal } from '../../components/customer/modals/RequestRefundModal.js';
 
 interface MyBookingsPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -20,7 +21,7 @@ interface MyBookingsPageProps {
 export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) => {
   const { user, isAuthenticated } = useAuth();
   const { showToast } = useToast();
-  const { language, t } = useThemeLanguage();
+  const { language, theme, t } = useThemeLanguage();
 
   const [bookings, setBookings] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<'ALL' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED'>('ALL');
@@ -39,6 +40,10 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
   const [selectedBookingForCancel, setSelectedBookingForCancel] = useState<any>(null);
   const [cancelReason, setCancelReason] = useState<string>('');
   const [isSubmittingCancel, setIsSubmittingCancel] = useState(false);
+
+  // Refund Modal State
+  const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
+  const [selectedBookingForRefund, setSelectedBookingForRefund] = useState<any>(null);
 
   const fetchBookings = async () => {
     if (!isAuthenticated) return;
@@ -207,15 +212,15 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
           marginBottom: 28,
         }}
       >
-        {[
+        {([
           { key: 'ALL', label: language === 'hi' ? 'सभी Bookings' : 'All Bookings' },
           { key: 'ACTIVE', label: language === 'hi' ? 'Active Bookings' : 'Active Appointments' },
           { key: 'COMPLETED', label: language === 'hi' ? 'पूरी हुई Services' : 'Completed' },
           { key: 'CANCELLED', label: language === 'hi' ? 'Cancelled' : 'Cancelled' },
-        ].map((tab) => (
+        ] as const).map((tab) => (
           <button
             key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
+            onClick={() => setActiveTab(tab.key)}
             style={{
               background: 'none',
               border: 'none',
@@ -321,7 +326,7 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
               >
                 <div style={{ textAlign: 'right' }}>
                   <span style={{ fontSize: '0.75rem', color: 'var(--sh-text-muted)', display: 'block' }}>
-                    {language === 'hi' ? 'कुल कीमत' : 'Total Authoritative'}
+                    {language === 'hi' ? 'कुल कीमत' : 'Total Price'}
                   </span>
                   <span style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--sh-text-primary)' }}>
                     ₹{b.totalAmount}
@@ -352,6 +357,20 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
                       onClick={() => handleOpenCancel(b)}
                     >
                       {language === 'hi' ? 'Booking Cancel करें' : 'Cancel'}
+                    </Button>
+                  )}
+
+                  {['COMPLETED', 'CANCELLED'].includes(b.status) && b.paymentStatus === 'PAID' && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      iconLeft={<RotateCcw size={14} />}
+                      onClick={() => {
+                        setSelectedBookingForRefund(b);
+                        setIsRefundModalOpen(true);
+                      }}
+                    >
+                      {language === 'hi' ? 'रिफंड अनुरोध' : 'Request Refund'}
                     </Button>
                   )}
                 </div>
@@ -477,6 +496,19 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
           </form>
         )}
       </Modal>
+
+      <RequestRefundModal
+        isOpen={isRefundModalOpen}
+        onClose={() => {
+          setIsRefundModalOpen(false);
+          setSelectedBookingForRefund(null);
+        }}
+        booking={selectedBookingForRefund}
+        isDark={theme === 'dark'}
+        onSuccess={() => {
+          fetchBookings();
+        }}
+      />
     </div>
   );
 };

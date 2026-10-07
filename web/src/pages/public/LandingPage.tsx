@@ -17,8 +17,12 @@ import { LandingHeroSection } from '../../components/landing/LandingHeroSection.
 import { LandingPopularServices } from '../../components/landing/LandingPopularServices.js';
 import { LandingHowItWorks } from '../../components/landing/LandingHowItWorks.js';
 import { LandingWhyChooseUs } from '../../components/landing/LandingWhyChooseUs.js';
+import { LandingHelpVideoSection } from '../../components/landing/LandingHelpVideoSection.js';
 import { LandingTestimonials } from '../../components/landing/LandingTestimonials.js';
+import { LandingFaqSection } from '../../components/landing/LandingFaqSection.js';
+import { LandingBottomCta } from '../../components/landing/LandingBottomCta.js';
 import { LandingTrustModal, TrustModalTab } from '../../components/landing/LandingTrustModal.js';
+
 
 interface LandingPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -88,12 +92,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, initialSec
     if (initialSection === 'how-it-works') {
       setTimeout(() => {
         const el = document.getElementById('how-it-works-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
       }, 100);
     } else if (initialSection === 'about') {
       setTimeout(() => {
         const el = document.getElementById('about-why-us-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
       }, 100);
     }
   }, [initialSection]);
@@ -234,12 +244,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, initialSec
         onNavigate={onNavigate}
       />
 
-      {/* 5. Customer Testimonials & 6. Bottom CTA Banner */}
+      {/* 4.5 Enterprise Help & Video Guide Section */}
+      <LandingHelpVideoSection
+        language={language}
+        onNavigate={onNavigate}
+        onOpenHelpModal={() => setIsHelpModalOpen(true)}
+      />
+
+      {/* 5. Customer Testimonials */}
       <LandingTestimonials
         language={language}
         onNavigate={onNavigate}
         testimonialIndex={testimonialIndex}
         setTestimonialIndex={setTestimonialIndex}
+      />
+
+      {/* 5.5 Frequently Asked Questions */}
+      <LandingFaqSection
+        language={language}
+        onNavigate={onNavigate}
+        onOpenHelpModal={() => setIsHelpModalOpen(true)}
+      />
+
+      {/* 6. Bottom CTA Banner */}
+      <LandingBottomCta
+        language={language}
+        onNavigate={onNavigate}
       />
 
       {/* Help & Support Modal */}

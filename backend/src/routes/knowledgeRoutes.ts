@@ -3,6 +3,8 @@ import multer from 'multer';
 import { KnowledgeController } from '../controllers/knowledgeController.js';
 import { authenticate } from '../middlewares/auth.js';
 import { requireRole } from '../middlewares/rbac.js';
+import { apiLimiter } from '../middlewares/rateLimiter.js';
+import { validateObjectIdParam } from '../middlewares/validate.js';
 import { ROLES } from '../constants/roles.js';
 import { env } from '../config/env.js';
 
@@ -34,8 +36,8 @@ const upload = multer({
   },
 });
 
-// 1. Public Chatbot Health Check
-knowledgeRouter.get('/health', KnowledgeController.getHealth);
+// 1. Public Chatbot Health Check (Protected with Rate Limiter)
+knowledgeRouter.get('/health', apiLimiter, KnowledgeController.getHealth);
 
 // 2. Admin Knowledge Management Routes (Strict RBAC: ADMIN or SUPER_ADMIN required)
 knowledgeRouter.post(
@@ -57,6 +59,7 @@ knowledgeRouter.get(
   '/knowledge/:id',
   authenticate,
   requireRole(ROLES.ADMIN, ROLES.SUPER_ADMIN),
+  validateObjectIdParam('id'),
   KnowledgeController.getDocumentById
 );
 
@@ -64,6 +67,7 @@ knowledgeRouter.post(
   '/knowledge/:id/reindex',
   authenticate,
   requireRole(ROLES.ADMIN, ROLES.SUPER_ADMIN),
+  validateObjectIdParam('id'),
   KnowledgeController.reindexDocument
 );
 
@@ -71,5 +75,7 @@ knowledgeRouter.delete(
   '/knowledge/:id',
   authenticate,
   requireRole(ROLES.ADMIN, ROLES.SUPER_ADMIN),
+  validateObjectIdParam('id'),
   KnowledgeController.deleteDocument
 );
+

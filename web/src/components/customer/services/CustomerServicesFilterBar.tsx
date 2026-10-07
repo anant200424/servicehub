@@ -57,8 +57,8 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
         gap: 16,
         backgroundColor: isDark ? '#162032' : '#FFFFFF',
         padding: '18px 20px',
-        borderRadius: 18,
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+        borderRadius: 16,
+        border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
         boxShadow: isDark ? '0 4px 12px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.03)',
       }}
     >
@@ -66,11 +66,12 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
       <div style={{ position: 'relative', width: '100%' }}>
         <Search
           size={18}
-          color={isDark ? '#64748B' : '#94A3B8'}
-          style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)' }}
+          color={isDark ? '#94A3B8' : '#64748B'}
+          style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
         />
         <input
           type="text"
+          className="sh-search-input"
           value={filters.searchQuery}
           onChange={(e) => onUpdateFilters((prev) => ({ ...prev, searchQuery: e.target.value }))}
           placeholder={
@@ -81,48 +82,56 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
           style={{
             width: '100%',
             boxSizing: 'border-box',
-            padding: '11px 40px 11px 42px',
+            padding: '12px 42px 12px 46px',
             borderRadius: 12,
             border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
             backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
             color: isDark ? '#F8FAFC' : '#0F172A',
             fontSize: '0.875rem',
+            fontWeight: 500,
             outline: 'none',
-            transition: 'border-color 0.2s',
+            transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
           }}
         />
         {filters.searchQuery && (
           <button
             type="button"
             onClick={() => onUpdateFilters((prev) => ({ ...prev, searchQuery: '' }))}
+            aria-label="Clear search"
             style={{
               position: 'absolute',
-              right: 12,
+              right: 14,
               top: '50%',
               transform: 'translateY(-50%)',
-              background: 'none',
+              background: isDark ? '#1E293B' : '#E2E8F0',
               border: 'none',
               cursor: 'pointer',
-              color: '#94A3B8',
+              color: isDark ? '#94A3B8' : '#64748B',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: 4,
+              width: 22,
+              height: 22,
+              borderRadius: '50%',
+              padding: 0,
+              transition: 'all 0.15s ease',
             }}
           >
-            <X size={16} />
+            <X size={13} />
           </button>
         )}
       </div>
 
       {/* Row 2: Category Filter Pills */}
       <div
+        className="sh-category-pills-row"
         style={{
           display: 'flex',
           alignItems: 'center',
+          flexWrap: 'wrap',
           gap: 8,
-          overflowX: 'auto',
-          paddingBottom: 4,
+          width: '100%',
+          paddingBottom: 2,
         }}
       >
         {ENTERPRISE_CATEGORIES.map((cat: any) => {
@@ -135,40 +144,42 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
               type="button"
               onClick={() => onUpdateFilters((prev) => ({ ...prev, selectedCategory: cat.id }))}
               style={{
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
                 padding: '8px 14px',
-                borderRadius: 10,
+                borderRadius: 9999,
                 border: isActive
-                  ? '1px solid #E11D48'
+                  ? '1px solid #E91E63'
                   : isDark
                   ? '1px solid #334155'
                   : '1px solid #E2E8F0',
                 backgroundColor: isActive
-                  ? '#E11D48'
+                  ? '#E91E63'
                   : isDark
                   ? '#0F172A'
-                  : '#F8FAFC',
+                  : '#FFFFFF',
                 color: isActive
                   ? '#FFFFFF'
                   : isDark
-                  ? '#CBD5E1'
-                  : '#475569',
+                  ? '#E2E8F0'
+                  : '#334155',
                 fontWeight: isActive ? 700 : 500,
                 fontSize: '0.8125rem',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease',
+                transition: 'all 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
                 flexShrink: 0,
+                boxShadow: isActive ? '0 2px 8px rgba(233, 30, 99, 0.28)' : '0 1px 2px rgba(0,0,0,0.02)',
               }}
             >
-              <span>{cat.icon}</span>
+              <span style={{ fontSize: '0.9rem' }}>{cat.icon}</span>
               <span>{language === 'hi' ? cat.labelHi : cat.label}</span>
               {count > 0 && (
                 <span
                   style={{
-                    backgroundColor: isActive ? 'rgba(255,255,255,0.25)' : isDark ? '#1E293B' : '#E2E8F0',
+                    backgroundColor: isActive ? 'rgba(255,255,255,0.28)' : isDark ? '#1E293B' : '#F1F5F9',
+                    color: isActive ? '#FFFFFF' : isDark ? '#94A3B8' : '#64748B',
                     padding: '1px 6px',
                     borderRadius: 999,
                     fontSize: '0.6875rem',
@@ -197,7 +208,7 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
       >
         {/* Price Bucket Quick Chips */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B', marginRight: 4 }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#5F6878', marginRight: 4 }}>
             {language === 'hi' ? 'बजट:' : 'Budget:'}
           </span>
           {PRICE_BUCKETS.map((b) => {
@@ -209,7 +220,7 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
                 onClick={() =>
                   onUpdateFilters((prev) => ({
                     ...prev,
-                    priceBucket: prev.priceBucket === b.id ? 'any' : (b.id as any),
+                    priceBucket: prev.priceBucket === b.id ? 'any' : b.id,
                   }))
                 }
                 style={{
@@ -218,14 +229,14 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
                   fontSize: '0.75rem',
                   fontWeight: isSelected ? 700 : 500,
                   border: isSelected
-                    ? '1px solid #E11D48'
+                    ? '1px solid #E91E63'
                     : isDark
                     ? '1px solid #334155'
-                    : '1px solid #E2E8F0',
+                    : '1px solid #E8EBF0',
                   backgroundColor: isSelected
-                    ? (isDark ? 'rgba(225,29,72,0.18)' : '#FFE4E6')
+                    ? (isDark ? 'rgba(233,30,99,0.18)' : '#FFF5F8')
                     : (isDark ? '#0F172A' : '#FFFFFF'),
-                  color: isSelected ? '#E11D48' : (isDark ? '#94A3B8' : '#64748B'),
+                  color: isSelected ? '#E91E63' : (isDark ? '#94A3B8' : '#5F6878'),
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
@@ -247,31 +258,31 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
               alignItems: 'center',
               gap: 6,
               padding: '7px 13px',
-              borderRadius: 10,
+              borderRadius: 8,
               backgroundColor:
                 activeAmenitiesCount > 0
-                  ? (isDark ? 'rgba(225,29,72,0.2)' : '#FFE4E6')
+                  ? (isDark ? 'rgba(233,30,99,0.2)' : '#FFF5F8')
                   : (isDark ? '#0F172A' : '#F8FAFC'),
               border:
                 activeAmenitiesCount > 0
-                  ? '1px solid #E11D48'
-                  : (isDark ? '1px solid #334155' : '1px solid #E2E8F0'),
+                  ? '1px solid #E91E63'
+                  : (isDark ? '1px solid #334155' : '1px solid #E8EBF0'),
               color:
                 activeAmenitiesCount > 0
-                  ? '#E11D48'
-                  : (isDark ? '#F1F5F9' : '#1E293B'),
+                  ? '#E91E63'
+                  : (isDark ? '#F8FAFC' : '#172033'),
               fontSize: '0.8125rem',
               fontWeight: 700,
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
           >
-            <SlidersHorizontal size={14} color="#E11D48" />
+            <SlidersHorizontal size={14} color="#E91E63" />
             <span>{language === 'hi' ? 'विशेष सुविधाएं एवं सुरक्षा (18+)' : 'Amenities & Guarantees (18+)'}</span>
             {activeAmenitiesCount > 0 && (
               <span
                 style={{
-                  backgroundColor: '#E11D48',
+                  backgroundColor: '#E91E63',
                   color: '#FFFFFF',
                   borderRadius: 999,
                   padding: '1px 6px',
@@ -286,16 +297,16 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
 
           {/* Sort Dropdown */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <ArrowUpDown size={14} color={isDark ? '#94A3B8' : '#64748B'} />
+            <ArrowUpDown size={14} color={isDark ? '#94A3B8' : '#5F6878'} />
             <select
               value={filters.sortBy}
-              onChange={(e) => onUpdateFilters((prev) => ({ ...prev, sortBy: e.target.value as any }))}
+              onChange={(e) => onUpdateFilters((prev) => ({ ...prev, sortBy: e.target.value }))}
               style={{
                 padding: '7px 10px',
-                borderRadius: 10,
-                border: isDark ? '1px solid #334155' : '1px solid #E2E8F0',
+                borderRadius: 8,
+                border: isDark ? '1px solid #334155' : '1px solid #E8EBF0',
                 backgroundColor: isDark ? '#0F172A' : '#F8FAFC',
-                color: isDark ? '#F1F5F9' : '#1E293B',
+                color: isDark ? '#F8FAFC' : '#172033',
                 fontSize: '0.8125rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -321,39 +332,44 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
             gap: 8,
             flexWrap: 'wrap',
             paddingTop: 10,
-            borderTop: isDark ? '1px dashed #334155' : '1px dashed #E2E8F0',
+            borderTop: isDark ? '1px dashed #334155' : '1px dashed #E8EBF0',
           }}
         >
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#E11D48' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#E91E63' }}>
             {language === 'hi' ? 'लागू फ़िल्टर:' : 'Active Filters:'}
           </span>
 
           {/* Category chip */}
-          {filters.selectedCategory !== 'all' && (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-                padding: '3px 9px',
-                borderRadius: 999,
-                fontSize: '0.75rem',
-                backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
-                border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
-                color: isDark ? '#F8FAFC' : '#1E293B',
-                fontWeight: 600,
-              }}
-            >
-              <span>Category: {filters.selectedCategory}</span>
-              <button
-                type="button"
-                onClick={() => onUpdateFilters((prev) => ({ ...prev, selectedCategory: 'all' }))}
-                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: '#94A3B8' }}
+          {filters.selectedCategory !== 'all' && (() => {
+            const currentCat = ENTERPRISE_CATEGORIES.find((c: any) => c.id === filters.selectedCategory);
+            const catLabel = (language === 'hi' ? currentCat?.labelHi : currentCat?.label) || filters.selectedCategory;
+            return (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  padding: '3px 9px',
+                  borderRadius: 999,
+                  fontSize: '0.75rem',
+                  backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
+                  border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
+                  color: isDark ? '#F8FAFC' : '#1E293B',
+                  fontWeight: 600,
+                }}
               >
-                <X size={12} />
-              </button>
-            </span>
-          )}
+                <span>{language === 'hi' ? `श्रेणी: ${catLabel}` : `Category: ${catLabel}`}</span>
+                <button
+                  type="button"
+                  onClick={() => onUpdateFilters((prev) => ({ ...prev, selectedCategory: 'all' }))}
+                  aria-label="Remove category filter"
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: '#94A3B8' }}
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            );
+          })()}
 
           {/* Price chip */}
           {filters.priceBucket !== 'any' && (
@@ -463,9 +479,9 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
                 padding: '3px 9px',
                 borderRadius: 999,
                 fontSize: '0.75rem',
-                backgroundColor: isDark ? 'rgba(225,29,72,0.15)' : '#FFF1F2',
-                border: '1px solid #FECDD3',
-                color: '#E11D48',
+                backgroundColor: isDark ? 'rgba(233,30,99,0.15)' : '#FFF5F8',
+                border: isDark ? '1px solid rgba(233,30,99,0.3)' : '1px solid #FCE4EC',
+                color: '#E91E63',
                 fontWeight: 600,
               }}
             >
@@ -478,7 +494,7 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
                     amenities: prev.amenities.filter((id) => id !== a),
                   }))
                 }
-                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: '#E11D48' }}
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: '#E91E63' }}
               >
                 <X size={12} />
               </button>
@@ -508,7 +524,7 @@ export const CustomerServicesFilterBar: React.FC<CustomerServicesFilterBarProps>
               borderRadius: 8,
               background: 'none',
               border: 'none',
-              color: '#E11D48',
+              color: '#E91E63',
               fontSize: '0.75rem',
               fontWeight: 700,
               cursor: 'pointer',

@@ -1,0 +1,11 @@
+Key Name,File:Line,Type,Masked Value,Committed to Git?,Present in .env.example?,Used in Code?,Environment-Specific?
+PORT,backend/src/config/env.ts:10,Server Config,50...,No (in .gitignore),Yes,Yes,Yes
+NODE_ENV,backend/src/config/env.ts:11,Runtime Mode,pr...,No (in .gitignore),Yes,Yes,Yes
+MONGODB_URI,backend/src/config/env.ts:12,Database URL,mo...,No (in .gitignore),Yes,Yes,Yes
+JWT_SECRET,backend/src/config/env.ts:14,JWT Secret,sh...,No (in .gitignore),Yes,Yes,Yes
+JWT_EXPIRES_IN,backend/src/config/env.ts:15,JWT Config,7d...,No (in .gitignore),Yes,Yes,Yes
+CORS_ORIGIN,backend/src/config/env.ts:17,Network Security,ht...,No (in .gitignore),Yes,Yes,Yes
+QDRANT_URL,backend/src/config/env.ts:22,Vector DB URL,ht...,No (in .gitignore),Yes,Yes,Yes
+QDRANT_API_KEY,backend/src/config/env.ts:23,Vector DB Key,qd...,No (in .gitignore),Yes,Yes,Yes
+OLLAMA_BASE_URL,backend/src/config/env.ts:25,LLM URL,ht...,No (in .gitignore),Yes,Yes,Yes
+VITE_API_URL,web/.env.example:1,Frontend API URL,ht...,No (in .gitignore),Yes,Yes,Yes

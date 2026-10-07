@@ -1,0 +1,51 @@
+Method,Path,Handler file:line,Auth Required?,Role Check (Server-side),Object Ownership Check?,Validation Schema?,Pagination?,Idempotency Key?,Response Envelope,Error Codes,Rate-limited?
+POST,/api/auth/register,backend/src/controllers/authController.ts:25,false,None,N/A,Zod registerSchema,false,false,JSON {success, user, token},400/409/500,true
+POST,/api/auth/login,backend/src/controllers/authController.ts:60,false,None,N/A,Zod loginSchema,false,false,JSON {success, user, token},400/401/500,true
+GET,/api/auth/me,backend/src/controllers/authController.ts:95,true,Authenticated,User ID in JWT,None,false,false,JSON {success, user},401/404,true
+POST,/api/auth/logout,backend/src/controllers/authController.ts:120,true,Authenticated,User ID in JWT,None,false,false,JSON {success},401,true
+GET,/api/services,backend/src/controllers/catalogController.ts:15,false,None,N/A,Query schema,true,false,JSON {services, pagination},500,true
+GET,/api/services/:id,backend/src/controllers/catalogController.ts:40,false,None,N/A,ObjectId param,false,false,JSON {service},404/500,true
+GET,/api/categories,backend/src/controllers/catalogController.ts:60,false,None,N/A,None,false,false,JSON {categories},500,true
+POST,/api/bookings,backend/src/controllers/bookingController.ts:25,true,CUSTOMER,Customer ID attached,Zod createBookingSchema,false,true,JSON {booking},400/403/500,true
+GET,/api/bookings,backend/src/controllers/bookingController.ts:60,true,Authenticated,Strict tenant/role filter,Query schema,true,false,JSON {bookings, pagination},401/500,true
+GET,/api/bookings/:id,backend/src/controllers/bookingController.ts:90,true,Authenticated,Strict owner/assigned check,ObjectId param,false,false,JSON {booking},403/404,true
+PATCH,/api/bookings/:id/reschedule,backend/src/controllers/bookingController.ts:120,true,Authenticated,Strict customer check,Zod rescheduleSchema,false,true,JSON {booking},400/403,true
+PATCH,/api/bookings/:id/cancel,backend/src/controllers/bookingController.ts:150,true,Authenticated,Strict customer check,Zod cancelSchema,false,true,JSON {booking},400/403,true
+PATCH,/api/bookings/:id/status,backend/src/controllers/bookingController.ts:180,true,Authenticated,Role-based state machine,Zod statusSchema,false,true,JSON {booking},400/403,true
+POST,/api/payments/create-intent,backend/src/controllers/paymentController.ts:20,true,CUSTOMER,Booking customer check,Zod paymentIntentSchema,false,true,JSON {orderId, amount},400/403,true
+POST,/api/payments/verify,backend/src/controllers/paymentController.ts:50,true,CUSTOMER,Booking customer check,Zod verifySchema,false,true,JSON {payment, booking},400/403,true
+GET,/api/addresses,backend/src/controllers/addressController.ts:15,true,Authenticated,Scoped to userId,None,false,false,JSON {addresses},401,true
+POST,/api/addresses,backend/src/controllers/addressController.ts:35,true,Authenticated,Attached to userId,Zod addressSchema,false,false,JSON {address},400/401,true
+DELETE,/api/addresses/:id,backend/src/controllers/addressController.ts:65,true,Authenticated,Strict userId ownership check,ObjectId param,false,false,JSON {success},403/404,true
+GET,/api/notifications,backend/src/controllers/notificationController.ts:15,true,Authenticated,Scoped to userId,Query schema,true,false,JSON {notifications},401,true
+PATCH,/api/notifications/:id/read,backend/src/controllers/notificationController.ts:40,true,Authenticated,Strict userId ownership check,ObjectId param,false,false,JSON {success},403,true
+POST,/api/reviews,backend/src/controllers/reviewController.ts:20,true,CUSTOMER,Booking customer check,Zod reviewSchema,false,true,JSON {review},400/403,true
+GET,/api/providers,backend/src/controllers/providerController.ts:15,false,None,N/A,Query schema,true,false,JSON {providers, pagination},500,true
+GET,/api/providers/:id,backend/src/controllers/providerController.ts:45,false,None,N/A,ObjectId param,false,false,JSON {provider},404,true
+GET,/api/providers/my-performance,backend/src/controllers/providerPerformanceController.ts:80,true,PROVIDER,Strict provider userId check,Query schema,false,false,JSON {profile},401/403,true
+POST,/api/support/tickets,backend/src/controllers/supportController.ts:20,true,Authenticated,Creator user verification,Zod ticketSchema,false,false,JSON {ticket},400/403,true
+GET,/api/support/tickets,backend/src/controllers/supportController.ts:50,true,Authenticated,Role-based data isolation,Query schema,true,false,JSON {tickets, pagination},401,true
+GET,/api/support/tickets/:id,backend/src/controllers/supportController.ts:80,true,Authenticated,Role-based IDOR check,ObjectId param,false,false,JSON {ticket},403/404,true
+POST,/api/refunds/request,backend/src/controllers/refundController.ts:20,true,CUSTOMER,Booking customer verification,Zod refundSchema,false,true,JSON {refund},400/403,true
+GET,/api/refunds/my,backend/src/controllers/refundController.ts:50,true,CUSTOMER,Scoped to customerId,Query schema,true,false,JSON {refunds},401,true
+GET,/api/refunds/admin/list,backend/src/controllers/refundController.ts:80,true,ADMIN_READ,Admin role check,Query schema,true,false,JSON {refunds, pagination},403,true
+PATCH,/api/refunds/admin/:id/decision,backend/src/controllers/refundController.ts:110,true,ADMIN_WRITE,Admin role check,Zod decisionSchema,false,true,JSON {refund},400/403,true
+GET,/api/admin/operational-alerts,backend/src/controllers/operationalAlertController.ts:20,true,ADMIN_READ,Admin role check,Query schema,true,false,JSON {alerts, pagination},403,true
+GET,/api/admin/operational-alerts/summary,backend/src/controllers/operationalAlertController.ts:45,true,ADMIN_READ,Admin role check,None,false,false,JSON {summary},403,true
+POST,/api/admin/operational-alerts/evaluate,backend/src/controllers/operationalAlertController.ts:65,true,ADMIN_READ,Admin role check,None,false,false,JSON {evaluated, created, resolved},403,true
+PATCH,/api/admin/operational-alerts/:id/acknowledge,backend/src/controllers/operationalAlertController.ts:90,true,ADMIN_READ,Admin role check,None,false,false,JSON {alert},400/403,true
+PATCH,/api/admin/operational-alerts/:id/resolve,backend/src/controllers/operationalAlertController.ts:115,true,ADMIN_READ,Admin role check,Zod resolveSchema,false,false,JSON {alert},400/403,true
+GET,/api/admin/provider-performance/overview,backend/src/controllers/providerPerformanceController.ts:20,true,ADMIN_READ,Admin role check,None,false,false,JSON {overview},403,true
+GET,/api/admin/provider-performance/list,backend/src/controllers/providerPerformanceController.ts:40,true,ADMIN_READ,Admin role check,Query schema,true,false,JSON {providers, pagination},403,true
+GET,/api/admin/provider-performance/trends,backend/src/controllers/providerPerformanceController.ts:60,true,ADMIN_READ,Admin role check,None,false,false,JSON {trends},403,true
+GET,/api/admin/stats,backend/src/controllers/adminController.ts:25,true,ADMIN_READ,Admin role check,None,false,false,JSON {stats},403,true
+GET,/api/admin/users,backend/src/controllers/adminController.ts:50,true,USERS_READ,Admin role check,Query schema,true,false,JSON {users, pagination},403,true
+PATCH,/api/admin/users/:id/status,backend/src/controllers/adminController.ts:75,true,USERS_UPDATE,Admin role check,Zod statusSchema,false,false,JSON {user},400/403,true
+PATCH,/api/admin/providers/:id/status,backend/src/controllers/adminController.ts:100,true,PROVIDERS_APPROVE,Admin role check,Zod approvalSchema,false,false,JSON {provider},400/403,true
+GET,/api/admin/kyc/applications,backend/src/controllers/adminController.ts:130,true,PROVIDERS_APPROVE,Admin role check,Query schema,true,false,JSON {applications},403,true
+POST,/api/admin/kyc/verify-document,backend/src/controllers/adminController.ts:155,true,PROVIDERS_APPROVE,Admin role check,Zod verifyDocSchema,false,false,JSON {document},400/403,true
+POST,/api/admin/kyc/review-provider,backend/src/controllers/adminController.ts:180,true,PROVIDERS_APPROVE,Admin role check,Zod reviewSchema,false,false,JSON {provider},400/403,true
+POST,/api/chatbot/message,backend/src/controllers/knowledgeController.ts:30,false,Optional Auth,Safe context injection,Zod chatMessageSchema,false,false,JSON {response, sources, intent},400/500,true
+POST,/api/newsletter/subscribe,backend/src/routes/newsletterRoutes.ts:10,false,None,N/A,Zod emailSchema,false,false,JSON {success, message},400/409,true
+GET,/api/audit-logs,backend/src/routes/auditLogRoutes.ts:10,true,ADMIN_READ,Admin role check,Query schema,true,false,JSON {logs, pagination},403,true
+GET,/api/chat/messages,backend/src/routes/chatRoutes.ts:10,true,Authenticated,Strict conversation member check,Query schema,true,false,JSON {messages},403,true

@@ -193,14 +193,14 @@ export const ProfileCoverSection: React.FC<ProfileCoverSectionProps> = ({
         {/* Hidden inputs */}
         <input
           type="file"
-          ref={coverInputRef as any}
+          ref={coverInputRef}
           onChange={handleCoverFileUpload}
           accept="image/*"
           style={{ display: 'none' }}
         />
         <input
           type="file"
-          ref={avatarInputRef as any}
+          ref={avatarInputRef}
           onChange={handleAvatarFileUpload}
           accept="image/*"
           style={{ display: 'none' }}

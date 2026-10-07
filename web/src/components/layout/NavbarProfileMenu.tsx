@@ -16,7 +16,7 @@ interface NavbarProfileMenuProps {
   currentRoute?: string;
   isMenuOpen: boolean;
   setIsMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
-  profileDropdownRef?: React.RefObject<HTMLDivElement | null>;
+  profileDropdownRef?: React.Ref<HTMLDivElement>;
   setIsNavProfileModalOpen: (open: boolean) => void;
   onNavigate: (route: string) => void;
   handleLogout: () => void;
@@ -39,7 +39,7 @@ export const NavbarProfileMenu: React.FC<NavbarProfileMenuProps> = ({
 }) => {
   if (isAuthenticated && user) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, position: 'relative' }} ref={profileDropdownRef as any}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, position: 'relative' }} ref={profileDropdownRef}>
         {/* Notification Bell with Badge */}
         <button
           onClick={() => onNavigate('customer-notifications')}
@@ -111,10 +111,10 @@ export const NavbarProfileMenu: React.FC<NavbarProfileMenuProps> = ({
               user.firstName ? user.firstName.charAt(0).toUpperCase() : 'A'
             )}
           </div>
-          <span style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--sh-text-primary)' }}>
+          <span className="sh-profile-name-desktop" style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--sh-text-primary)' }}>
             {user.firstName || 'Anant'}
           </span>
-          <ChevronDown size={14} color="#94A3B8" />
+          <ChevronDown className="sh-profile-chevron-desktop" size={14} color="#94A3B8" />
         </div>
 
         {/* Dropdown Menu when clicked */}

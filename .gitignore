@@ -68,4 +68,8 @@ web/certs/
 # Playwright generated test artifacts
 web/playwright-report/
 web/test-results/
+test-results/
 screenshots_verification/
+web/tests/*.png
+scripts/screenshots/
+scripts/landing_audit.png

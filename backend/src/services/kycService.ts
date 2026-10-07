@@ -6,7 +6,7 @@ import { KycDocumentModel, IKycDocument, KycDocumentType, KycDocumentStatus } fr
 import { ProviderModel } from '../models/Provider.js';
 import { AuditLogModel } from '../models/AuditLog.js';
 import { ROLES, UserRole } from '../constants/roles.js';
-import { PROVIDER_STATUS } from '../constants/status.js';
+import { PROVIDER_STATUS, ProviderApprovalStatus } from '../constants/status.js';
 
 export class KycService {
   private static readonly STORAGE_DIR = path.resolve(process.cwd(), 'private_storage', 'kyc');
@@ -144,6 +144,11 @@ export class KycService {
     }
 
     const filePath = path.join(this.STORAGE_DIR, doc.storageKey);
+    const resolvedPath = path.resolve(filePath);
+    const resolvedBase = path.resolve(this.STORAGE_DIR);
+    if (!resolvedPath.startsWith(resolvedBase + path.sep)) {
+      throw new Error('ACCESS DENIED: Illegal file path traversal detected.');
+    }
     if (!fs.existsSync(filePath)) {
       throw new Error('Document file missing from secure storage.');
     }
@@ -236,7 +241,7 @@ export class KycService {
       throw new Error('Provider record not found.');
     }
 
-    provider.approvalStatus = params.approvalStatus as any;
+    provider.approvalStatus = params.approvalStatus as ProviderApprovalStatus;
     if (params.approvalStatus === 'APPROVED') {
       provider.isSuspended = false;
       provider.kycStatus = 'VERIFIED';

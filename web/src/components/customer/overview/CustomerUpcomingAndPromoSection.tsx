@@ -64,9 +64,9 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 9999,
-                backgroundColor: isDark ? 'rgba(225, 29, 72, 0.16)' : '#FFF1F2',
-                color: '#E11D48',
-                border: isDark ? '1px solid rgba(225, 29, 72, 0.3)' : '1px solid #FECDD3',
+                backgroundColor: isDark ? 'rgba(233, 30, 99, 0.16)' : '#FFF5F8',
+                color: '#E91E63',
+                border: isDark ? '1px solid rgba(233, 30, 99, 0.3)' : '1px solid #FCE4EC',
               }}
             >
               2 Scheduled
@@ -79,7 +79,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
             style={{
               background: 'none',
               border: 'none',
-              color: '#E11D48',
+              color: '#E91E63',
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -334,8 +334,8 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
           borderRadius: 16,
           background: isDark
             ? 'linear-gradient(145deg, #0F172A 0%, #162032 100%)'
-            : 'linear-gradient(145deg, #FFFFFF 0%, #FFF5F7 100%)',
-          border: isDark ? '1px solid rgba(225, 29, 72, 0.28)' : '1px solid rgba(225, 29, 72, 0.18)',
+            : 'linear-gradient(145deg, #FFFFFF 0%, #FFF5F8 100%)',
+          border: isDark ? '1px solid rgba(233, 30, 99, 0.28)' : '1px solid #FCE4EC',
           color: textPrimary,
           padding: '18px 20px',
           display: 'flex',
@@ -345,7 +345,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
           overflow: 'hidden',
           boxShadow: isDark
             ? '0 8px 24px -6px rgba(0, 0, 0, 0.45)'
-            : '0 4px 16px -4px rgba(225, 29, 72, 0.06)',
+            : '0 4px 16px -4px rgba(233, 30, 99, 0.06)',
         }}
       >
         {/* Subtle Ambient Glow */}
@@ -357,7 +357,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
             width: 140,
             height: 140,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(233, 30, 99, 0.12) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -371,9 +371,9 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  backgroundColor: isDark ? 'rgba(225, 29, 72, 0.15)' : '#FFF1F2',
-                  border: isDark ? '1px solid rgba(225, 29, 72, 0.3)' : '1px solid #FECDD3',
-                  color: '#E11D48',
+                  backgroundColor: isDark ? 'rgba(233, 30, 99, 0.15)' : '#FFF5F8',
+                  border: isDark ? '1px solid rgba(233, 30, 99, 0.3)' : '1px solid #FCE4EC',
+                  color: '#E91E63',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -398,9 +398,9 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                 fontWeight: 800,
                 padding: '2px 8px',
                 borderRadius: 9999,
-                backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ECFDF5',
-                color: '#10B981',
-                border: isDark ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid #A7F3D0',
+                backgroundColor: isDark ? 'rgba(22, 163, 74, 0.15)' : '#DCFCE7',
+                color: '#16A34A',
+                border: isDark ? '1px solid rgba(22, 163, 74, 0.3)' : '1px solid #BBF7D0',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 4,
@@ -422,7 +422,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                 padding: '10px 12px',
                 borderRadius: 10,
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0.8)',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(226, 232, 240, 0.8)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(232, 235, 240, 0.8)',
               }}
             >
               <div
@@ -430,8 +430,8 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                   width: 28,
                   height: 28,
                   borderRadius: 8,
-                  backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ECFDF5',
-                  color: '#10B981',
+                  backgroundColor: isDark ? 'rgba(22, 163, 74, 0.15)' : '#DCFCE7',
+                  color: '#16A34A',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -460,7 +460,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                 padding: '10px 12px',
                 borderRadius: 10,
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0.8)',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(226, 232, 240, 0.8)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(232, 235, 240, 0.8)',
               }}
             >
               <div
@@ -468,8 +468,8 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                   width: 28,
                   height: 28,
                   borderRadius: 8,
-                  backgroundColor: isDark ? 'rgba(59, 130, 246, 0.15)' : '#EFF6FF',
-                  color: '#3B82F6',
+                  backgroundColor: isDark ? 'rgba(37, 99, 235, 0.15)' : '#EFF6FF',
+                  color: '#2563EB',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -498,7 +498,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                 padding: '10px 12px',
                 borderRadius: 10,
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0.8)',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(226, 232, 240, 0.8)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(232, 235, 240, 0.8)',
               }}
             >
               <div
@@ -506,8 +506,8 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
                   width: 28,
                   height: 28,
                   borderRadius: 8,
-                  backgroundColor: isDark ? 'rgba(225, 29, 72, 0.12)' : '#FFF1F2',
-                  color: '#E11D48',
+                  backgroundColor: isDark ? 'rgba(233, 30, 99, 0.12)' : '#FFF5F8',
+                  color: '#E91E63',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -537,10 +537,10 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
             style={{
               flex: 1,
               padding: '9px 14px',
-              borderRadius: 10,
-              border: isDark ? '1px solid rgba(225, 29, 72, 0.35)' : '1px solid #FECDD3',
-              backgroundColor: isDark ? 'rgba(225, 29, 72, 0.15)' : '#FFF1F2',
-              color: '#E11D48',
+              borderRadius: 8,
+              border: isDark ? '1px solid rgba(233, 30, 99, 0.35)' : '1px solid #FCE4EC',
+              backgroundColor: isDark ? 'rgba(233, 30, 99, 0.15)' : '#FFF5F8',
+              color: '#E91E63',
               fontWeight: 700,
               fontSize: '0.78rem',
               cursor: 'pointer',
@@ -561,9 +561,9 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
             style={{
               flex: 1,
               padding: '9px 14px',
-              borderRadius: 10,
+              borderRadius: 8,
               border: 'none',
-              backgroundColor: '#E11D48',
+              backgroundColor: '#E91E63',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.78rem',
@@ -572,7 +572,7 @@ export const CustomerUpcomingAndPromoSection: React.FC<CustomerUpcomingAndPromoS
               alignItems: 'center',
               justifyContent: 'center',
               gap: 6,
-              boxShadow: '0 2px 8px rgba(225, 29, 72, 0.25)',
+              boxShadow: '0 2px 8px rgba(233, 30, 99, 0.22)',
               transition: 'all 0.15s ease',
             }}
           >

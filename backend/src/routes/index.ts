@@ -13,6 +13,8 @@ import { auditLogRouter } from './auditLogRoutes.js';
 import { chatRouter } from './chatRoutes.js';
 import { knowledgeRouter } from './knowledgeRoutes.js';
 import newsletterRouter from './newsletterRoutes.js';
+import { supportRouter } from './supportRoutes.js';
+import { refundRouter } from './refundRoutes.js';
 
 export const apiRouter = Router();
 
@@ -30,5 +32,7 @@ apiRouter.use('/audit-logs', auditLogRouter);
 apiRouter.use('/chat', chatRouter);
 apiRouter.use('/chatbot', knowledgeRouter);
 apiRouter.use('/newsletter', newsletterRouter);
+apiRouter.use('/support', supportRouter);
+apiRouter.use('/refunds', refundRouter);
 
 

@@ -14,12 +14,13 @@ import {
 import { Button } from '../common/Button.js';
 import { Input } from '../common/Input.js';
 import { ServiceHubLogo } from '../common/ServiceHubLogo.js';
+import { validateEmailFormat } from '../../utils/validation.js';
 
 export type SelectedRole = 'CUSTOMER' | 'PROVIDER' | 'ADMIN';
 
 export interface LoginFormProps {
-  selectedRole: SelectedRole;
-  handleRoleSelect: (role: SelectedRole) => void;
+  selectedRole?: SelectedRole;
+  handleRoleSelect?: (role: SelectedRole) => void;
   errorMessage: string;
   email: string;
   handleEmailChange: (val: string) => void;
@@ -68,31 +69,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 }) => {
   return (
     <>
-      {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <div
-          style={{
-            width: 52,
-            height: 52,
-            borderRadius: 'var(--sh-radius-lg)',
-            backgroundColor: 'rgba(225, 29, 72, 0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 14px auto',
-            border: '1px solid rgba(225, 29, 72, 0.2)',
-            boxShadow: '0 4px 14px rgba(225, 29, 72, 0.1)',
-          }}
+      {/* Clean Auth Card Header */}
+      <header className="sh-auth-card-header">
+        <h1
+          id="sh-login-main-heading"
+          className="sh-auth-main-title"
         >
-          <ServiceHubLogo size="md" iconOnly />
-        </div>
-        <h1 style={{ fontSize: '1.625rem', marginBottom: 6 }}>
-          {t('auth.signin_title', 'Sign in to ServiceHub')}
+          {t('auth.signin_title', 'Sign in to your Account')}
         </h1>
-        <p style={{ color: 'var(--sh-text-secondary)', fontSize: '0.875rem' }}>
+        <p className="sh-auth-main-subtitle">
           {t('auth.signin_subtitle', 'Enter your credentials to access your appointments and dashboard.')}
         </p>
-      </div>
+      </header>
 
 
       {errorMessage && (
@@ -254,7 +242,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               style={{
                 width: 16,
                 height: 16,
-                accentColor: '#E11D48',
+                accentColor: '#E91E63',
                 cursor: 'pointer',
                 borderRadius: 4,
               }}
@@ -292,18 +280,31 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             <span>{t('auth.secure_signin', 'Secure Sign-In')}</span>
           </span>
         </div>
+ 
+        {(() => {
+          const isLoginFormValid = Boolean(
+            email.trim() &&
+            validateEmailFormat(email.trim()) &&
+            password &&
+            password.length >= 6
+          );
 
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          style={{ width: '100%', marginTop: 12 }}
-          isLoading={isLoading}
-          id="login-submit-btn"
-          iconRight={<ArrowRight size={16} />}
-        >
-          {t('auth.signin_btn', 'Sign In')}
-        </Button>
+          return (
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              style={{ width: '100%', marginTop: 12 }}
+              isLoading={isLoading}
+              disabled={!isLoginFormValid || isLoading}
+              className="sh-login-submit-btn"
+              id="login-submit-btn"
+              iconRight={<ArrowRight size={16} />}
+            >
+              {isLoading ? (language === 'hi' ? 'साइन इन हो रहा है...' : 'Signing in...') : t('auth.signin_btn', 'Sign In')}
+            </Button>
+          );
+        })()}
       </form>
 
       {/* Footer Registration Link */}

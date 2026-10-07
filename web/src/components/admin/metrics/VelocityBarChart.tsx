@@ -16,91 +16,102 @@ export const VelocityBarChart: React.FC<VelocityBarChartProps> = ({
   setKpiSelectedMonth,
 }) => {
   const statsData = [
-    { month: 'Jan', orders: 16800, color: '#BAE6FD', gmv: '₹1.17 Cr', growth: '+14.2%', topService: 'AC Jet Cleaning' },
-    { month: 'Feb', orders: 6400, color: '#93C5FD', gmv: '₹44.8 L', growth: '-61.9%', topService: 'Switchboard Repair' },
-    { month: 'Mar', orders: 22800, color: '#DDD6FE', gmv: '₹1.59 Cr', growth: '+256.2%', topService: 'Deep Home Cleaning' },
-    { month: 'April', orders: 19200, color: '#F472B6', gmv: '₹1.34 Cr', growth: '-15.8%', topService: 'AC Gas Recharging' },
-    { month: 'May', orders: 13600, color: '#FB7185', gmv: '₹95.2 L', growth: '-29.2%', topService: 'Plumbing Emergency' },
-    { month: 'June', orders: 19800, color: '#FDA4AF', gmv: '₹1.38 Cr', growth: '+45.6%', topService: 'Kitchen Degreasing' },
-    { month: 'July', orders: 7600, color: '#FDBA74', gmv: '₹53.2 L', growth: '-61.6%', topService: 'Sofa Shampooing' },
-    { month: 'Aug', orders: 450, color: '#FEF08A', gmv: '₹3.15 L', growth: '-94.1%', topService: 'Locksmith Support' },
-    { month: 'Sep', orders: 16400, color: '#FDE68A', gmv: '₹1.14 Cr', growth: '+3544%', topService: 'Salon Haircut & Spa' },
-    { month: 'Oct', orders: 28000, color: '#FBBF24', gmv: '₹1.96 Cr', growth: '+70.7% (Peak)', topService: 'Festival Full Deep Cleaning' },
-    { month: 'Nov', orders: 15900, color: '#FECDD3', gmv: '₹1.11 Cr', growth: '-43.2%', topService: 'Appliance Diagnostics' },
-    { month: 'Dec', orders: 13200, color: '#FBCFE8', gmv: '₹92.4 L', growth: '-17.0%', topService: 'Geyser & Winter Care' },
+    { month: 'Jan', orders: 16800, gmv: '₹1.17 Cr', growth: '+14.2%', topService: 'AC Jet Cleaning' },
+    { month: 'Feb', orders: 6400, gmv: '₹44.8 L', growth: '-61.9%', topService: 'Switchboard Repair' },
+    { month: 'Mar', orders: 22800, gmv: '₹1.59 Cr', growth: '+256.2%', topService: 'Deep Home Cleaning' },
+    { month: 'Apr', orders: 19200, gmv: '₹1.34 Cr', growth: '-15.8%', topService: 'AC Gas Recharging' },
+    { month: 'May', orders: 13600, gmv: '₹95.2 L', growth: '-29.2%', topService: 'Plumbing Emergency' },
+    { month: 'Jun', orders: 19800, gmv: '₹1.38 Cr', growth: '+45.6%', topService: 'Kitchen Degreasing' },
+    { month: 'Jul', orders: 7600, gmv: '₹53.2 L', growth: '-61.6%', topService: 'Sofa Shampooing' },
+    { month: 'Aug', orders: 450, gmv: '₹3.15 L', growth: '-94.1%', topService: 'Locksmith Support' },
+    { month: 'Sep', orders: 16400, gmv: '₹1.14 Cr', growth: '+35.4%', topService: 'Salon Haircut & Spa' },
+    { month: 'Oct', orders: 28000, gmv: '₹1.96 Cr', growth: '+70.7% (Peak)', topService: 'Festival Full Deep Cleaning' },
+    { month: 'Nov', orders: 15900, gmv: '₹1.11 Cr', growth: '-43.2%', topService: 'Appliance Diagnostics' },
+    { month: 'Dec', orders: 13200, gmv: '₹92.4 L', growth: '-17.0%', topService: 'Geyser & Winter Care' },
   ];
 
   const maxVal = 28000;
-  const chartTop = 35;
-  const chartBottom = 215;
-  const chartHeight = chartBottom - chartTop; // 180px
-  const startX = 75;
-  const endX = 805;
-  const colWidth = (endX - startX) / statsData.length; // ~60.83px
-  const barWidth = 38;
+  const svgWidth = 800;
+  const svgHeight = 170;
+  const chartTop = 16;
+  const chartBottom = 138;
+  const chartHeight = chartBottom - chartTop; // 122px
+  const startX = 46;
+  const endX = 784;
+  const colWidth = (endX - startX) / statsData.length; // ~61.5px
+  const barWidth = 30;
+
+  // Grid tick values (0, 7k, 14k, 21k, 28k)
+  const gridTicks = [0, 7000, 14000, 21000, 28000];
 
   return (
-    <div style={{ position: 'relative', width: '100%', marginBottom: 20 }}>
+    <div style={{ position: 'relative', width: '100%', maxHeight: 165, marginBottom: 4, overflow: 'hidden' }}>
       <svg
-        viewBox="0 0 820 260"
-        style={{ width: '100%', height: 260, overflow: 'visible' }}
+        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+        style={{ width: '100%', height: 'auto', maxHeight: 165, display: 'block', overflow: 'hidden' }}
         preserveAspectRatio="none"
       >
-        {/* Horizontal Reference Grid Lines */}
-        {[
-          { val: '28000', y: 35 },
-          { val: '21000', y: 80 },
-          { val: '14000', y: 125 },
-          { val: '7000', y: 170 },
-          { val: '0', y: 215 },
-        ].map((grid) => (
-          <g key={grid.val}>
-            <line
-              x1={startX}
-              y1={grid.y}
-              x2={endX}
-              y2={grid.y}
-              stroke={isDark ? 'rgba(255, 255, 255, 0.08)' : '#E2E8F0'}
-              strokeWidth="1"
-            />
-            <text
-              x={startX - 10}
-              y={grid.y + 3.5}
-              textAnchor="end"
-              fontSize="10"
-              fontWeight="600"
-              fill={isDark ? '#64748B' : '#94A3B8'}
-              fontFamily="system-ui, -apple-system, sans-serif"
-            >
-              {grid.val}
-            </text>
-          </g>
-        ))}
+        <defs>
+          <linearGradient id="shActiveBarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E91E63" />
+            <stop offset="100%" stopColor="#C2185B" />
+          </linearGradient>
+          <linearGradient id="shDefaultBarGradLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#CBD5E1" />
+            <stop offset="100%" stopColor="#E2E8F0" />
+          </linearGradient>
+          <linearGradient id="shDefaultBarGradDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#334155" />
+            <stop offset="100%" stopColor="#1E293B" />
+          </linearGradient>
+        </defs>
 
-        {/* Vertical Grid Lines between Month Columns */}
-        {Array.from({ length: 13 }).map((_, idx) => {
-          const vx = startX + idx * colWidth;
+        {/* Subtle Horizontal Gridlines & Y-Axis Labels */}
+        {gridTicks.map((val) => {
+          const y = chartBottom - (val / maxVal) * chartHeight;
+          const label = val === 0 ? '0' : `${val / 1000}k`;
           return (
-            <line
-              key={idx}
-              x1={vx}
-              y1={chartTop}
-              x2={vx}
-              y2={chartBottom}
-              stroke={isDark ? 'rgba(255, 255, 255, 0.04)' : '#F1F5F9'}
-              strokeWidth="1"
-            />
+            <g key={val}>
+              <line
+                x1={startX}
+                y1={y}
+                x2={endX}
+                y2={y}
+                stroke={isDark ? 'rgba(255, 255, 255, 0.06)' : '#F1F5F9'}
+                strokeWidth="1"
+                strokeDasharray={val === 0 ? 'none' : '3 3'}
+              />
+              <text
+                x={startX - 8}
+                y={y + 3}
+                textAnchor="end"
+                fontSize="9.5"
+                fontWeight="500"
+                fill={isDark ? '#64748B' : '#94A3B8'}
+                fontFamily="system-ui, -apple-system, sans-serif"
+              >
+                {label}
+              </text>
+            </g>
           );
         })}
 
-        {/* 12 Pastel Multi-Colored Bars */}
+        {/* Minimal Bars */}
         {statsData.map((d, idx) => {
-          const bHeight = Math.max(4, (d.orders / maxVal) * chartHeight);
+          const bHeight = Math.max(6, (d.orders / maxVal) * chartHeight);
           const by = chartBottom - bHeight;
           const colCenter = startX + idx * colWidth + colWidth / 2;
           const bx = colCenter - barWidth / 2;
           const isHovered = statHoveredIndex === idx;
           const isSelected = kpiSelectedMonth === idx;
+
+          const barFill = isSelected
+            ? 'url(#shActiveBarGrad)'
+            : isHovered
+            ? (isDark ? '#F48FB1' : '#E91E63')
+            : isDark
+            ? 'url(#shDefaultBarGradDark)'
+            : 'url(#shDefaultBarGradLight)';
 
           return (
             <g
@@ -115,65 +126,64 @@ export const VelocityBarChart: React.FC<VelocityBarChartProps> = ({
                 x={startX + idx * colWidth}
                 y={chartTop}
                 width={colWidth}
-                height={chartHeight + 35}
+                height={chartHeight + 25}
                 fill="transparent"
               />
 
-              {/* Selected / Hover Column Aura */}
+              {/* Hover / Selected subtle column aura */}
               {(isHovered || isSelected) && (
                 <rect
                   x={bx - 4}
                   y={chartTop}
                   width={barWidth + 8}
                   height={chartHeight}
-                  fill={d.color}
-                  opacity="0.12"
-                  rx="8"
+                  fill="#E91E63"
+                  opacity={isDark ? '0.09' : '0.05'}
+                  rx="6"
                 />
               )}
 
-              {/* Main Bar with Rounded Top */}
+              {/* Production Rounded Bar */}
               <rect
                 x={bx}
                 y={by}
                 width={barWidth}
                 height={bHeight}
-                fill={d.color}
-                rx="6"
-                ry="6"
+                fill={barFill}
+                rx="5"
+                ry="5"
                 style={{
-                  transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-                  filter: isHovered
-                    ? 'drop-shadow(0 4px 12px rgba(0,0,0,0.18)) brightness(1.05)'
-                    : isSelected
-                    ? 'drop-shadow(0 4px 10px rgba(0,0,0,0.14))'
+                  transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
+                  filter: isHovered || isSelected
+                    ? 'drop-shadow(0 2px 6px rgba(233, 30, 99, 0.22))'
                     : 'none',
-                  opacity: statHoveredIndex !== null && !isHovered ? 0.75 : 1,
+                  opacity: statHoveredIndex !== null && !isHovered && !isSelected ? 0.65 : 1,
                 }}
               />
 
               {/* Month Label on X-Axis */}
               <text
                 x={colCenter}
-                y={236}
+                y={156}
                 textAnchor="middle"
-                fontSize="11"
-                fontWeight={isSelected ? 900 : isHovered ? 800 : 600}
+                fontSize="10"
+                fontWeight={isSelected ? 700 : isHovered ? 700 : 500}
                 fill={isSelected ? (isDark ? '#F8FAFC' : '#0F172A') : isHovered ? (isDark ? '#E2E8F0' : '#1E293B') : (isDark ? '#94A3B8' : '#64748B')}
                 fontFamily="system-ui, -apple-system, sans-serif"
               >
                 {d.month}
               </text>
 
-              {/* Floating Value on Bar Top when hovered or selected */}
-              {(isHovered || isSelected || idx === 9) && (
+              {/* Value Indicator on Bar Top when hovered or selected */}
+              {(isHovered || isSelected) && (
                 <text
                   x={colCenter}
-                  y={Math.max(22, by - 6)}
+                  y={Math.max(12, by - 4)}
                   textAnchor="middle"
                   fontSize="9.5"
-                  fontWeight="800"
-                  fill={isDark ? '#F1F5F9' : '#1E293B'}
+                  fontWeight="700"
+                  fill={isDark ? '#F1F5F9' : '#0F172A'}
+                  fontFamily="system-ui, -apple-system, sans-serif"
                 >
                   {d.orders >= 1000 ? `${(d.orders / 1000).toFixed(d.orders % 1000 === 0 ? 0 : 1)}k` : d.orders}
                 </text>
@@ -188,62 +198,51 @@ export const VelocityBarChart: React.FC<VelocityBarChartProps> = ({
         <div
           style={{
             position: 'absolute',
-            left: `${((startX + statHoveredIndex * colWidth + colWidth / 2) / 820) * 100}%`,
-            top: `${(Math.max(chartTop, chartBottom - (statsData[statHoveredIndex].orders / maxVal) * chartHeight) / 260) * 100}%`,
+            left: `${Math.max(12, Math.min(88, ((startX + statHoveredIndex * colWidth + colWidth / 2) / svgWidth) * 100))}%`,
+            top: `${(Math.max(chartTop, chartBottom - (statsData[statHoveredIndex].orders / maxVal) * chartHeight) / svgHeight) * 100}%`,
             transform: 'translate(-50%, -115%)',
-            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.97)' : 'rgba(255, 255, 255, 0.98)',
-            backdropFilter: 'blur(12px)',
-            padding: '12px 16px',
-            borderRadius: 12,
-            border: isDark ? '1px solid rgba(255, 255, 255, 0.16)' : '1px solid #CBD5E1',
-            boxShadow: '0 12px 28px rgba(0, 0, 0, 0.22)',
+            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.98)',
+            backdropFilter: 'blur(10px)',
+            padding: '10px 14px',
+            borderRadius: 10,
+            border: isDark ? '1px solid #1E293B' : '1px solid #E9ECF1',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
             pointerEvents: 'none',
             zIndex: 30,
-            minWidth: 200,
+            minWidth: 190,
+            boxSizing: 'border-box',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: '50%',
-                  backgroundColor: statsData[statHoveredIndex].color,
-                  display: 'inline-block',
-                  border: '1px solid rgba(0,0,0,0.1)',
-                }}
-              />
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                {statsData[statHoveredIndex].month} 2026
-              </span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              {statsData[statHoveredIndex].month} 2026
+            </span>
             <span
               style={{
                 fontSize: '0.625rem',
-                fontWeight: 800,
+                fontWeight: 700,
                 padding: '1px 6px',
                 borderRadius: 9999,
-                backgroundColor: statHoveredIndex === 9 ? 'rgba(251, 191, 36, 0.2)' : 'rgba(16, 185, 129, 0.12)',
-                color: statHoveredIndex === 9 ? '#D97706' : '#10B981',
+                backgroundColor: statHoveredIndex === 9 ? 'rgba(233, 30, 99, 0.12)' : 'rgba(22, 163, 74, 0.12)',
+                color: statHoveredIndex === 9 ? '#E91E63' : '#16A34A',
               }}
             >
               {statsData[statHoveredIndex].growth}
             </span>
           </div>
-          <div style={{ fontSize: '0.8125rem', display: 'flex', justifyContent: 'space-between', gap: 14 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Total Bookings:</span>
-            <strong style={{ color: isDark ? '#F8FAFC' : '#0F172A', fontWeight: 800 }}>
-              {statsData[statHoveredIndex].orders.toLocaleString('en-IN')} orders
+          <div style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Bookings:</span>
+            <strong style={{ color: isDark ? '#F8FAFC' : '#172033', fontWeight: 700 }}>
+              {statsData[statHoveredIndex].orders.toLocaleString('en-IN')}
             </strong>
           </div>
-          <div style={{ fontSize: '0.8125rem', display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 3 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Gross GMV:</span>
-            <strong style={{ color: '#10B981', fontWeight: 800 }}>{statsData[statHoveredIndex].gmv}</strong>
+          <div style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 2 }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Gross GMV:</span>
+            <strong style={{ color: '#16A34A', fontWeight: 700 }}>{statsData[statHoveredIndex].gmv}</strong>
           </div>
-          <div style={{ fontSize: '0.8125rem', display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 3 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Top Demand:</span>
-            <strong style={{ color: '#6366F1', fontWeight: 700, fontSize: '0.75rem' }}>{statsData[statHoveredIndex].topService}</strong>
+          <div style={{ fontSize: '0.75rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 2 }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Top Service:</span>
+            <strong style={{ color: '#2563EB', fontWeight: 600 }}>{statsData[statHoveredIndex].topService}</strong>
           </div>
         </div>
       )}

@@ -50,7 +50,7 @@ export class LLMService {
         throw new Error(`Ollama returned HTTP ${response.status}: ${response.statusText}`);
       }
 
-      const data = (await response.json()) as any;
+      const data = (await response.json()) as { response?: string };
       return (data.response || '').trim();
 
     } catch (error: any) {

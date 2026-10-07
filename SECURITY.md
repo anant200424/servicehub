@@ -90,3 +90,83 @@ ServiceHub is engineered to meet enterprise banking, consumer data protection, a
 
 ### 5.3 Audit Logging
 - Every sensitive action (`LOGIN_SUCCESS`, `LOGIN_FAILED`, `BOOKING_CREATED`, `STATUS_CHANGED`, `PAYMENT_CAPTURED`, `PROVIDER_APPROVED`) produces an immutable record in `auditlogs` containing actor ID, role, resource type, IP address, user-agent, timestamp, and metadata diff.
+
+---
+
+## 6. Secrets & Environment Configuration Policy (Phase 1A Hardening)
+
+### 6.1 Environment Variable Matrix
+
+| Variable | Classification | Environments | Description / Constraints |
+| :--- | :--- | :--- | :--- |
+| `NODE_ENV` | System | Dev, Test, Prod | Runtime environment (`development`, `test`, `production`). Defaults to `development`. |
+| `PORT` | System | Dev, Test, Prod | Backend HTTP listening port. Defaults to `5000`. |
+| `MONGODB_URI` | **Required** | Dev, Test, Prod | Database connection string. In production, localhost/127.0.0.1 is blocked, requires secure replica/Atlas URI. |
+| `ACCESS_TOKEN_SECRET` / `JWT_SECRET` | **Required** | Dev, Test, Prod | Cryptographic signing key for short-lived access JWTs. Minimum 32 chars in production. Known weak defaults are rejected. |
+| `REFRESH_TOKEN_SECRET` / `JWT_REFRESH_SECRET` | **Required** | Dev, Test, Prod | Cryptographic signing key for refresh tokens. Minimum 32 chars in production. Must differ from access token secret. |
+| `PAYLOAD_ENCRYPTION_KEY` | Optional | Dev, Test, Prod | 256-bit key for client-to-server AES transit payload encryption. In dev, falls back to standard client key; production must provide 32+ char key. |
+| `PAYMENT_KEY_ID` | Optional / Conditional | Dev, Test, Prod | Razorpay Key ID. If provided, `PAYMENT_KEY_SECRET` must also be supplied. Default placeholder keys are rejected in prod. |
+| `PAYMENT_KEY_SECRET` | Optional / Conditional | Dev, Test, Prod | Razorpay HMAC Secret. Evaluated only if payment integration is active. Minimum 16 chars in prod. |
+| `PAYMENT_WEBHOOK_SECRET` | Optional | Dev, Test, Prod | Secret for webhook signature verification. |
+| `SMTP_HOST` | Optional / Conditional | Dev, Test, Prod | SMTP hostname. Required only if email notifications are enabled. |
+| `SMTP_PORT` | Optional / Conditional | Dev, Test, Prod | SMTP server port (e.g. 587 or 465). |
+| `SMTP_USER` | Optional / Conditional | Dev, Test, Prod | SMTP username/address. Required if SMTP host is specified. |
+| `SMTP_PASSWORD` / `SMTP_PASS` | Optional / Conditional | Dev, Test, Prod | SMTP authentication password / App Password. |
+| `REDIS_URL` | Optional | Dev, Test, Prod | Distributed caching / rate limiting store. If absent, fallback in-memory stores are safely utilized. |
+| `QDRANT_URL` / `QDRANT_API_KEY` | Optional | Dev, Test, Prod | Vector database for RAG embeddings. RAG safely falls back to text search if unreachable. |
+| `FAST2SMS_API_KEY` | Optional | Dev, Test, Prod | SMS OTP gateway key. If absent, OTPs are routed to email/console in development. |
+| `JINA_API_KEY` | Optional | Dev, Test, Prod | Neural reranker API key. Optional fallback to lexical scoring. |
+
+### 6.2 Production Startup Behavior (Fail-Fast)
+
+When `NODE_ENV === "production"`, `validateEnv()` executes before any services, databases, or HTTP listeners bind:
+
+1. **Mandatory Secrets Check**:
+   - `MONGODB_URI`: Must be set and must not point to `localhost` or `127.0.0.1`.
+   - `ACCESS_TOKEN_SECRET` / `JWT_SECRET`: Must be set and have >= 32 characters of entropy.
+   - `REFRESH_TOKEN_SECRET` / `JWT_REFRESH_SECRET`: Must be set, have >= 32 characters, and cannot match the access token secret.
+2. **Rejection of Insecure Fallbacks**:
+   - The server inspects secrets against a blacklist of known insecure strings (`secret`, `dev_secret`, `test`, `password`, `changeme`, etc.). If detected, the application logs a fatal error and terminates immediately with `process.exit(1)`.
+3. **Conditional Integration Validation**:
+   - If payment is enabled via `PAYMENT_KEY_ID`, `PAYMENT_KEY_SECRET` is strictly verified.
+   - If email is enabled via `SMTP_HOST` or `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` are validated. Optional services never block boot unless partially configured in a broken state.
+4. **Disabled Demo Seeding**:
+   - Automatic seeding of demo credentials (`admin@servicehub.com`, etc.) is strictly disabled in production environments.
+5. **Development & Testing Safety**:
+   - In `development`, sensible defaults are permitted for rapid iteration with explicit warning logs.
+   - In `test` environments, validation permits mocking without requiring production infrastructure.
+
+### 6.3 Secret Rotation & Compromise Remediation
+
+> [!WARNING]
+> Removing or sanitizing credentials from local configuration files or current working trees does **NOT** invalidate previously generated or committed credentials. Real secrets exposed to version control or local environments must be revoked at their originating authority.
+
+#### Manual Rotation Checklist
+Administrators and DevOps personnel must manually rotate the following services:
+
+1. **MongoDB Atlas**:
+   - Log into MongoDB Atlas Console.
+   - Under **Database Access**, create a new database user with strong random password or rotate existing user credentials.
+   - Update connection URI in deployment secrets manager (AWS Secrets Manager / Vault / Docker Swarm / Kubernetes Secrets).
+   - Terminate active connections from the old user.
+2. **Razorpay API Keys**:
+   - Log into the Razorpay Dashboard.
+   - Navigate to **Settings > API Keys**.
+   - Generate a new Key Pair (`rzp_live_...` or `rzp_test_...`).
+   - Deploy new key ID and secret to production environment.
+   - Revoke the previously active key pair after verifying zero failed captures.
+3. **Gmail / SMTP App Passwords**:
+   - Log into Google Account Security for the dispatching email address.
+   - Revoke existing **App Password** for ServiceHub mailer.
+   - Generate a fresh 16-character App Password.
+   - Update `SMTP_PASSWORD` in the environment secrets store.
+4. **Fast2SMS / SMS Gateways**:
+   - Log into Fast2SMS dashboard.
+   - Regenerate the authorization key and update `FAST2SMS_API_KEY`.
+5. **JWT Token Signing Keys**:
+   - Generate new 256-bit cryptographically secure strings:
+     ```bash
+     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+     ```
+   - Update `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET`. Note: Rotating JWT secrets invalidates all active client sessions, requiring users to log in again.
+

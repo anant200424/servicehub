@@ -19,7 +19,8 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
   onNavigate,
 }) => {
   return (
-    <section className="sh-popular-services-container">
+    <section className="sh-container" style={{ marginTop: 36, marginBottom: 8 }}>
+      <div className="sh-popular-services-container">
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         <div>
           <span className="sh-section-tag-pill" style={{ marginBottom: 8 }}>
@@ -241,6 +242,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -6,13 +6,17 @@ import {
   customerRegisterZodSchema,
   providerRegisterZodSchema,
   validateEmailFormat,
+  validateFirstName,
+  validateLastName,
+  indianPhoneRegex,
 } from '../../utils/validation.js';
-import { ArrowLeft } from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
+import { AuthShell } from '../../components/auth/AuthShell.js';
 
 import { RegisterProgressHeader } from '../../components/auth/RegisterProgressHeader.js';
 import { RegisterFormFields } from '../../components/auth/RegisterFormFields.js';
 import { RegisterOtpVerification } from '../../components/auth/RegisterOtpVerification.js';
+import { RegisterShowcaseHero } from '../../components/auth/RegisterShowcaseHero.js';
 
 interface RegisterPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -67,15 +71,22 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   const pwdScore = Object.values(pwdChecks).filter(Boolean).length;
 
   // Real-time validation checks to control Create Account button appearance
-  const isFirstNameValid = firstName.trim().length >= 2 && !fieldErrors.firstName;
-  const isLastNameValid = lastName.trim().length >= 2 && !fieldErrors.lastName;
-  const isEmailValid = email.trim().length > 0 && validateEmailFormat(email.trim()) && !fieldErrors.email;
-  const isPhoneValid = phone.trim().length === 10 && !fieldErrors.phone;
-  const isPasswordValid = password.length >= 8 && pwdChecks.length && pwdChecks.upper && pwdChecks.lower && pwdChecks.number && pwdChecks.special && !fieldErrors.password;
-  const isConfirmPasswordValid = confirmPassword.length >= 8 && confirmPassword === password && !fieldErrors.confirmPassword;
+  const isFirstNameValid = validateFirstName(firstName);
+  const isLastNameValid = validateLastName(lastName);
+  const isEmailValid = validateEmailFormat(email);
+  const isPhoneValid = indianPhoneRegex.test(phone);
+  const isPasswordValid =
+    password.length >= 8 &&
+    password.length <= 64 &&
+    pwdChecks.length &&
+    pwdChecks.upper &&
+    pwdChecks.lower &&
+    pwdChecks.number &&
+    pwdChecks.special;
+  const isConfirmPasswordValid = confirmPassword.length >= 8 && confirmPassword === password;
   const isTermsValid = termsAccepted === true;
-  const isBusinessNameValid = role === 'PROVIDER' ? (businessName.trim().length >= 3 && !fieldErrors.businessName) : true;
-  const isCityValid = role === 'PROVIDER' ? (city.trim().length >= 2 && !fieldErrors.city) : true;
+  const isBusinessNameValid = role === 'PROVIDER' ? (businessName.trim().length >= 3 && businessName.trim().length <= 60) : true;
+  const isCityValid = role === 'PROVIDER' ? (city.trim().length >= 2 && city.trim().length <= 50) : true;
 
   const totalFields = role === 'PROVIDER' ? 9 : 7;
   const validFieldsCount = [
@@ -89,26 +100,69 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
     ...(role === 'PROVIDER' ? [isBusinessNameValid, isCityValid] : []),
   ].filter(Boolean).length;
 
-  const isFormFullyValid = validFieldsCount === totalFields;
+  const isFormFullyValid =
+    validFieldsCount === totalFields &&
+    !fieldErrors.firstName &&
+    !fieldErrors.lastName &&
+    !fieldErrors.email &&
+    !fieldErrors.phone &&
+    !fieldErrors.password &&
+    !fieldErrors.confirmPassword &&
+    (role !== 'PROVIDER' || (!fieldErrors.businessName && !fieldErrors.city));
 
-  // Field change sanitizers
+  // Field change sanitizers with automatic first-character capitalization
   const handleNameChange = (field: 'firstName' | 'lastName', value: string) => {
-    const clean = value.replace(/[^a-zA-Z\s'-]/g, '').slice(0, 30);
-    if (field === 'firstName') setFirstName(clean);
-    else setLastName(clean);
+    if (field === 'firstName') {
+      // First name: letters only, reject spaces, auto-capitalize initial letter
+      let clean = value.replace(/[^a-zA-Z]/g, '').slice(0, 30);
+      if (clean.length > 0) {
+        clean = clean.charAt(0).toUpperCase() + clean.slice(1);
+      }
+      setFirstName(clean);
 
-    if (touched[field]) {
-      if (clean.trim().length < 2) {
-        setFieldErrors((prev) => ({
-          ...prev,
-          [field]: t('validation.name_too_short', 'Must be at least 2 alphabetic characters'),
-        }));
-      } else {
-        setFieldErrors((prev) => {
-          const next = { ...prev };
-          delete next[field];
-          return next;
-        });
+      if (touched.firstName) {
+        if (clean.length < 2) {
+          setFieldErrors((prev) => ({
+            ...prev,
+            firstName: t('validation.first_name_required', 'First name must be at least 2 characters.'),
+          }));
+        } else if (!validateFirstName(clean)) {
+          setFieldErrors((prev) => ({
+            ...prev,
+            firstName: t('validation.first_name_letters_only', 'Only letters are allowed with no spaces.'),
+          }));
+        } else {
+          setFieldErrors((prev) => {
+            const next = { ...prev };
+            delete next.firstName;
+            return next;
+          });
+        }
+      }
+    } else {
+      // Last name: letters and single spaces between words, auto-capitalize each word's initial
+      let clean = value.replace(/[^a-zA-Z\s]/g, '').replace(/\s{2,}/g, ' ').slice(0, 30);
+      clean = clean.replace(/\b[a-zA-Z]/g, (c) => c.toUpperCase());
+      setLastName(clean);
+
+      if (touched.lastName) {
+        if (clean.trim().length < 1) {
+          setFieldErrors((prev) => ({
+            ...prev,
+            lastName: t('validation.last_name_required', 'Last name is required.'),
+          }));
+        } else if (!validateLastName(clean)) {
+          setFieldErrors((prev) => ({
+            ...prev,
+            lastName: t('validation.last_name_invalid', 'Last name can only contain letters with single spaces between words.'),
+          }));
+        } else {
+          setFieldErrors((prev) => {
+            const next = { ...prev };
+            delete next.lastName;
+            return next;
+          });
+        }
       }
     }
   };
@@ -120,7 +174,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (!validateEmailFormat(clean)) {
         setFieldErrors((prev) => ({
           ...prev,
-          email: t('validation.email_invalid', 'Please enter a valid email address (e.g. name@domain.com)'),
+          email: t('validation.email_invalid', 'Please enter a valid email address (e.g. name@domain.com).'),
         }));
       } else {
         setFieldErrors((prev) => {
@@ -136,10 +190,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
     const clean = val.replace(/\D/g, '').slice(0, 10);
     setPhone(clean);
     if (touched.phone) {
-      if (clean.length !== 10) {
+      if (!indianPhoneRegex.test(clean)) {
         setFieldErrors((prev) => ({
           ...prev,
-          phone: t('validation.phone_invalid', 'Must be exactly 10 numeric digits'),
+          phone: t('validation.phone_invalid', 'Must be a valid 10-digit mobile number.'),
         }));
       } else {
         setFieldErrors((prev) => {
@@ -158,12 +212,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (clean.length < 8) {
         setFieldErrors((prev) => ({
           ...prev,
-          password: t('validation.password_too_short', 'Password must be at least 8 characters'),
+          password: t('validation.password_too_short', 'Password must be at least 8 characters.'),
         }));
       } else if (!pwdChecks.upper || !pwdChecks.lower || !pwdChecks.number || !pwdChecks.special) {
         setFieldErrors((prev) => ({
           ...prev,
-          password: t('validation.password_requirements', 'Must contain uppercase, lowercase, number and special character'),
+          password: t('validation.password_requirements', 'Must contain uppercase, lowercase, number and special character.'),
         }));
       } else {
         setFieldErrors((prev) => {
@@ -177,7 +231,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (confirmPassword !== clean) {
         setFieldErrors((prev) => ({
           ...prev,
-          confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match'),
+          confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match.'),
         }));
       } else {
         setFieldErrors((prev) => {
@@ -196,7 +250,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (clean !== password) {
         setFieldErrors((prev) => ({
           ...prev,
-          confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match'),
+          confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match.'),
         }));
       } else {
         setFieldErrors((prev) => {
@@ -210,22 +264,104 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
   const handleBlur = (field: string) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
-    if (field === 'firstName' && firstName.trim().length < 2) {
-      setFieldErrors((prev) => ({ ...prev, firstName: t('validation.first_name_required', 'First name must be at least 2 characters') }));
-    } else if (field === 'lastName' && lastName.trim().length < 2) {
-      setFieldErrors((prev) => ({ ...prev, lastName: t('validation.last_name_required', 'Last name must be at least 2 characters') }));
-    } else if (field === 'email' && !validateEmailFormat(email)) {
-      setFieldErrors((prev) => ({ ...prev, email: t('validation.email_invalid', 'Please enter a valid email address') }));
-    } else if (field === 'phone' && phone.trim().length !== 10) {
-      setFieldErrors((prev) => ({ ...prev, phone: t('validation.phone_invalid', 'Must be exactly 10 digits') }));
-    } else if (field === 'password' && (password.length < 8 || pwdScore < 5)) {
-      setFieldErrors((prev) => ({ ...prev, password: t('validation.password_requirements', 'Must meet all password strength criteria') }));
-    } else if (field === 'confirmPassword' && confirmPassword !== password) {
-      setFieldErrors((prev) => ({ ...prev, confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match') }));
-    } else if (field === 'businessName' && role === 'PROVIDER' && businessName.trim().length < 3) {
-      setFieldErrors((prev) => ({ ...prev, businessName: t('validation.business_name_required', 'Business name must be at least 3 characters') }));
-    } else if (field === 'city' && role === 'PROVIDER' && city.trim().length < 2) {
-      setFieldErrors((prev) => ({ ...prev, city: t('validation.city_required', 'City must be at least 2 characters') }));
+    if (field === 'firstName') {
+      if (!firstName || firstName.length === 0) {
+        setFieldErrors((prev) => ({ ...prev, firstName: t('validation.first_name_required', 'First name is required.') }));
+      } else if (firstName.length < 2) {
+        setFieldErrors((prev) => ({ ...prev, firstName: t('validation.first_name_too_short', 'First name must be at least 2 characters.') }));
+      } else if (!validateFirstName(firstName)) {
+        setFieldErrors((prev) => ({ ...prev, firstName: t('validation.first_name_letters_only', 'Only letters are allowed with no spaces.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.firstName;
+          return next;
+        });
+      }
+    } else if (field === 'lastName') {
+      if (!lastName || lastName.length === 0) {
+        setFieldErrors((prev) => ({ ...prev, lastName: t('validation.last_name_required', 'Last name is required.') }));
+      } else if (lastName.startsWith(' ') || lastName.endsWith(' ')) {
+        setFieldErrors((prev) => ({ ...prev, lastName: t('validation.last_name_spaces', 'Last name cannot contain leading or trailing spaces.') }));
+      } else if (/\s{2,}/.test(lastName)) {
+        setFieldErrors((prev) => ({ ...prev, lastName: t('validation.last_name_double_spaces', 'Last name cannot contain multiple consecutive spaces.') }));
+      } else if (!validateLastName(lastName)) {
+        setFieldErrors((prev) => ({ ...prev, lastName: t('validation.last_name_invalid', 'Last name can only contain letters with single spaces between words.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.lastName;
+          return next;
+        });
+      }
+    } else if (field === 'email') {
+      if (!email || email.length === 0) {
+        setFieldErrors((prev) => ({ ...prev, email: t('validation.email_required', 'Email address is required.') }));
+      } else if (!validateEmailFormat(email)) {
+        setFieldErrors((prev) => ({ ...prev, email: t('validation.email_invalid', 'Please enter a valid email address.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.email;
+          return next;
+        });
+      }
+    } else if (field === 'phone') {
+      if (!phone || phone.length === 0) {
+        setFieldErrors((prev) => ({ ...prev, phone: t('validation.phone_required', 'Mobile number is required.') }));
+      } else if (!indianPhoneRegex.test(phone)) {
+        setFieldErrors((prev) => ({ ...prev, phone: t('validation.phone_invalid', 'Enter a valid 10-digit mobile number.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.phone;
+          return next;
+        });
+      }
+    } else if (field === 'password') {
+      if (!password) {
+        setFieldErrors((prev) => ({ ...prev, password: t('validation.password_required', 'Password is required.') }));
+      } else if (password.length < 8 || pwdScore < 5) {
+        setFieldErrors((prev) => ({ ...prev, password: t('validation.password_requirements', 'Must meet all password strength criteria.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.password;
+          return next;
+        });
+      }
+    } else if (field === 'confirmPassword') {
+      if (!confirmPassword) {
+        setFieldErrors((prev) => ({ ...prev, confirmPassword: t('validation.confirm_password_required', 'Please confirm your password.') }));
+      } else if (confirmPassword !== password) {
+        setFieldErrors((prev) => ({ ...prev, confirmPassword: t('validation.passwords_do_not_match', 'Passwords do not match.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.confirmPassword;
+          return next;
+        });
+      }
+    } else if (field === 'businessName' && role === 'PROVIDER') {
+      if (!businessName || businessName.trim().length < 3) {
+        setFieldErrors((prev) => ({ ...prev, businessName: t('validation.business_name_required', 'Business name must be at least 3 characters.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.businessName;
+          return next;
+        });
+      }
+    } else if (field === 'city' && role === 'PROVIDER') {
+      if (!city || city.trim().length < 2) {
+        setFieldErrors((prev) => ({ ...prev, city: t('validation.city_required', 'City must be at least 2 characters.') }));
+      } else {
+        setFieldErrors((prev) => {
+          const next = { ...prev };
+          delete next.city;
+          return next;
+        });
+      }
     }
   };
 
@@ -432,153 +568,110 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: 'calc(100vh - 120px)',
-        padding: '36px 16px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+    <AuthShell
+      backButtonId="register-back-to-home-btn"
+      onNavigate={onNavigate}
+      maxWidth={step === 'OTP' ? 480 : 1200}
+      showcaseHero={
+        step === 'FORM' ? (
+          <RegisterShowcaseHero
+            role={role}
+            language={language}
+            isDark={theme === 'dark'}
+          />
+        ) : undefined
+      }
     >
-      {/* Ambient Pink Blobs */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '8%',
-          right: '5%',
-          width: 320,
-          height: 320,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(225, 29, 72, 0.08) 0%, rgba(254, 226, 234, 0.25) 50%, transparent 70%)',
-          filter: 'blur(32px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '5%',
-          left: '4%',
-          width: 280,
-          height: 280,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(225, 29, 72, 0.06) 0%, rgba(254, 226, 234, 0.2) 50%, transparent 70%)',
-          filter: 'blur(30px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
+      {/* Clean Auth Card Header */}
+      <header className="sh-auth-card-header">
+        <h1 id="sh-register-main-heading" className="sh-register-main-title sh-auth-main-title">
+          {step === 'OTP'
+            ? t('auth.verify_title', 'Verify your account')
+            : t('auth.create_account_title', 'Create your account')}
+        </h1>
+        <p className="sh-register-main-subtitle sh-auth-main-subtitle">
+          {step === 'OTP'
+            ? t('auth.verify_subtitle', 'Enter the 6-digit verification code sent to your email and phone.')
+            : (role === 'CUSTOMER'
+                ? (language === 'hi'
+                    ? 'विश्वसनीय घरेलू सेवाओं के लिए आज ही ServiceHub शुरू करें।'
+                    : 'Start using ServiceHub today for verified home services')
+                : (language === 'hi'
+                    ? 'पेशेवर नेटवर्क से जुड़ें और अपनी सेवाएं बढ़ाएं।'
+                    : 'Join our professional network and grow your service trade'))}
+        </p>
+      </header>
+
+      {/* Stepper Progress Indicator Inside Card */}
+      <RegisterProgressHeader
+        step={step}
+        theme={theme}
+        t={t}
       />
 
-      <div
-        className="sh-card"
-        style={{
-          width: '100%',
-          maxWidth: 580,
-          padding: '28px 32px',
-          boxShadow: 'var(--sh-shadow-lg)',
-          borderRadius: 20,
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        {/* Top Back to Home Button */}
-        {step === 'FORM' && (
-          <button
-            onClick={() => onNavigate('home')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              background: 'none',
-              border: 'none',
-              color: 'var(--sh-text-secondary)',
-              fontSize: '0.8125rem',
-              cursor: 'pointer',
-              marginBottom: 10,
-              fontWeight: 600,
-            }}
-          >
-            <ArrowLeft size={16} /> {t('common.back_to_home', 'Back to Home')}
-          </button>
-        )}
-
-        {/* Stepper Progress Indicator */}
-        <RegisterProgressHeader
-          step={step}
-          theme={theme}
+      {step === 'FORM' && (
+        <RegisterFormFields
+          role={role}
+          setRole={setRole}
+          apiError={apiError}
+          firstName={firstName}
+          lastName={lastName}
+          handleNameChange={handleNameChange}
+          email={email}
+          handleEmailChange={handleEmailChange}
+          phone={phone}
+          handlePhoneChange={handlePhoneChange}
+          businessName={businessName}
+          setBusinessName={setBusinessName}
+          city={city}
+          setCity={setCity}
+          password={password}
+          handlePasswordChange={handlePasswordChange}
+          confirmPassword={confirmPassword}
+          handleConfirmPasswordChange={handleConfirmPasswordChange}
+          showPassword={showPassword}
+          setShowPassword={setShowPassword}
+          showConfirmPassword={showConfirmPassword}
+          setShowConfirmPassword={setShowConfirmPassword}
+          pwdChecks={pwdChecks}
+          pwdScore={pwdScore}
+          termsAccepted={termsAccepted}
+          setTermsAccepted={setTermsAccepted}
+          touched={touched}
+          fieldErrors={fieldErrors}
+          setFieldErrors={setFieldErrors}
+          handleBlur={handleBlur}
+          isFormFullyValid={isFormFullyValid}
+          validFieldsCount={validFieldsCount}
+          totalFields={totalFields}
+          isLoading={isLoading}
+          handleInitiateRegistration={handleInitiateRegistration}
+          onNavigate={onNavigate}
+          language={language}
           t={t}
         />
+      )}
 
-        {/* STEP 1: Registration Form */}
-        {step === 'FORM' && (
-          <RegisterFormFields
-            role={role}
-            setRole={setRole}
-            apiError={apiError}
-            firstName={firstName}
-            lastName={lastName}
-            handleNameChange={handleNameChange}
-            email={email}
-            handleEmailChange={handleEmailChange}
-            phone={phone}
-            handlePhoneChange={handlePhoneChange}
-            businessName={businessName}
-            setBusinessName={setBusinessName}
-            city={city}
-            setCity={setCity}
-            password={password}
-            handlePasswordChange={handlePasswordChange}
-            confirmPassword={confirmPassword}
-            handleConfirmPasswordChange={handleConfirmPasswordChange}
-            showPassword={showPassword}
-            setShowPassword={setShowPassword}
-            showConfirmPassword={showConfirmPassword}
-            setShowConfirmPassword={setShowConfirmPassword}
-            pwdChecks={pwdChecks}
-            pwdScore={pwdScore}
-            termsAccepted={termsAccepted}
-            setTermsAccepted={setTermsAccepted}
-            touched={touched}
-            fieldErrors={fieldErrors}
-            setFieldErrors={setFieldErrors}
-            handleBlur={handleBlur}
-            isFormFullyValid={isFormFullyValid}
-            validFieldsCount={validFieldsCount}
-            totalFields={totalFields}
-            isLoading={isLoading}
-            handleInitiateRegistration={handleInitiateRegistration}
-            onNavigate={onNavigate}
-            language={language}
-            t={t}
-          />
-        )}
-
-        {/* STEP 2: Email OTP Verification Screen */}
-        {step === 'OTP' && (
-          <RegisterOtpVerification
-            phone={phone}
-            email={email}
-            otpDigits={otpDigits}
-            otpError={otpError}
-            resendTimer={resendTimer}
-            canResend={canResend}
-            isVerifyingOtp={isVerifyingOtp}
-            otpInputRefs={otpInputRefs}
-            handleOtpChange={handleOtpChange}
-            handleOtpKeyDown={handleOtpKeyDown}
-            handleResendOtp={handleResendOtp}
-            handleVerifyOtp={handleVerifyOtp}
-            onBackToForm={() => setStep('FORM')}
-            getMaskedEmail={getMaskedEmail}
-            language={language}
-            t={t}
-          />
-        )}
-      </div>
-    </div>
+      {step === 'OTP' && (
+        <RegisterOtpVerification
+          phone={phone}
+          email={email}
+          otpDigits={otpDigits}
+          otpError={otpError}
+          resendTimer={resendTimer}
+          canResend={canResend}
+          isVerifyingOtp={isVerifyingOtp}
+          otpInputRefs={otpInputRefs}
+          handleOtpChange={handleOtpChange}
+          handleOtpKeyDown={handleOtpKeyDown}
+          handleResendOtp={handleResendOtp}
+          handleVerifyOtp={handleVerifyOtp}
+          onBackToForm={() => setStep('FORM')}
+          getMaskedEmail={getMaskedEmail}
+          language={language}
+          t={t}
+        />
+      )}
+    </AuthShell>
   );
 };

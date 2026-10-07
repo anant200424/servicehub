@@ -1,9 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, ViewStyle } from 'react-native';
+import React, { useRef, useEffect } from 'react';
+import { Animated, DimensionValue, StyleSheet, ViewStyle } from 'react-native';
 
 interface ShimmerPlaceholderProps {
-  width?: number | string;
-  height?: number | string;
+  width?: DimensionValue;
+  height?: DimensionValue;
   borderRadius?: number;
   style?: ViewStyle;
 }
@@ -45,8 +45,8 @@ export const ShimmerPlaceholder: React.FC<ShimmerPlaceholderProps> = ({
       style={[
         styles.skeleton,
         {
-          width: width as any,
-          height: height as any,
+          width,
+          height,
           borderRadius,
           opacity,
         },

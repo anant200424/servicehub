@@ -8,7 +8,7 @@ interface ServiceHubAgentLogoProps {
 }
 
 export const ServiceHubAgentLogo: React.FC<ServiceHubAgentLogoProps> = ({
-  size = 32,
+  size = 34,
   className = '',
   showStatusBadge = false,
   status = 'online',
@@ -28,49 +28,84 @@ export const ServiceHubAgentLogo: React.FC<ServiceHubAgentLogoProps> = ({
         flexShrink: 0,
       }}
     >
-      {/* Sleek Enterprise AI Concierge Emblem */}
+      {/* Sleek Production Support Specialist Agent Emblem */}
       <div
         style={{
           width: size,
           height: size,
-          borderRadius: Math.round(size * 0.32), // Modern squirclish-round curvature
-          background: 'linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #06B6D4 100%)',
+          borderRadius: Math.round(size * 0.34),
+          background: 'linear-gradient(140deg, #1E1B4B 0%, #0F172A 50%, #BE185D 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           color: '#FFFFFF',
-          boxShadow: '0 3px 12px rgba(79, 70, 229, 0.35)',
-          border: '1.5px solid rgba(255, 255, 255, 0.32)',
+          boxShadow: '0 4px 14px rgba(15, 23, 42, 0.35)',
+          border: '1.5px solid rgba(255, 255, 255, 0.28)',
           overflow: 'hidden',
           transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <svg
-          width={Math.round(size * 0.6)}
-          height={Math.round(size * 0.6)}
-          viewBox="0 0 24 24"
+          width={Math.round(size * 0.68)}
+          height={Math.round(size * 0.68)}
+          viewBox="0 0 28 28"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <linearGradient id="aiCoreGlow" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <linearGradient id="agentHeadGlow" x1="8" y1="5" x2="20" y2="18" gradientUnits="userSpaceOnUse">
               <stop stopColor="#FFFFFF" />
-              <stop offset="0.7" stopColor="#E0E7FF" />
-              <stop offset="1" stopColor="#A5B4FC" />
+              <stop offset="1" stopColor="#E2E8F0" />
+            </linearGradient>
+            <linearGradient id="headsetGrad" x1="4" y1="3" x2="24" y2="16" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#38BDF8" />
+              <stop offset="1" stopColor="#818CF8" />
             </linearGradient>
           </defs>
 
-          {/* Intelligent AI Concierge Capsule / Spark Geometry */}
-          {/* Main Intelligent Spark Core */}
+          {/* Support Specialist Head & Hair Contour */}
           <path
-            d="M12 2.5C12 7.5 16 11.5 21 12C16 12.5 12 16.5 12 21.5C12 16.5 8 12.5 3 12C8 11.5 12 7.5 12 2.5Z"
-            fill="url(#aiCoreGlow)"
+            d="M14 6C10.6863 6 8.5 8.2 8.5 11.5C8.5 14.5 10.5 16.8 14 16.8C17.5 16.8 19.5 14.5 19.5 11.5C19.5 8.2 17.3137 6 14 6Z"
+            fill="url(#agentHeadGlow)"
           />
-          {/* Subtle orbiting neural nodes for depth */}
-          <circle cx="18.5" cy="5.5" r="1.5" fill="#FFFFFF" fillOpacity="0.9" />
-          <circle cx="5.5" cy="18.5" r="1.2" fill="#FFFFFF" fillOpacity="0.8" />
-          {/* Ambient inner nucleus */}
-          <circle cx="12" cy="12" r="1.8" fill="#4F46E5" fillOpacity="0.6" />
+
+          {/* Professional Uniform / Shoulders */}
+          <path
+            d="M5.5 24C5.5 19.8 8.8 18.2 14 18.2C19.2 18.2 22.5 19.8 22.5 24C22.5 24.5 22 25 21.4 25H6.6C6 25 5.5 24.5 5.5 24Z"
+            fill="#FFFFFF"
+            fillOpacity="0.92"
+          />
+
+          {/* Elegant Tie / Uniform Notch */}
+          <path
+            d="M14 18.2L12.5 21L14 24.5L15.5 21L14 18.2Z"
+            fill="#E91E63"
+          />
+
+          {/* Professional Customer Care Headset Band */}
+          <path
+            d="M7 12C7 7.5 9.8 4 14 4C18.2 4 21 7.5 21 12"
+            stroke="url(#headsetGrad)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+
+          {/* Left Headset Earpad */}
+          <rect x="5.8" y="10.2" width="2.6" height="5" rx="1.3" fill="#38BDF8" />
+          {/* Right Headset Earpad */}
+          <rect x="19.6" y="10.2" width="2.6" height="5" rx="1.3" fill="#38BDF8" />
+
+          {/* Microphone Boom Wire curving gracefully toward mouth */}
+          <path
+            d="M20.5 13.5C20.5 16.8 18 18.8 15.8 18.8H14.8"
+            stroke="#38BDF8"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+
+          {/* Active Microphone Boom Tip with Green Signal */}
+          <circle cx="14" cy="18.8" r="1.5" fill="#10B981" />
+          <circle cx="14" cy="18.8" r="0.8" fill="#FFFFFF" />
         </svg>
       </div>
 
@@ -85,7 +120,7 @@ export const ServiceHubAgentLogo: React.FC<ServiceHubAgentLogoProps> = ({
             height: Math.max(9, Math.round(size * 0.28)),
             borderRadius: '50%',
             backgroundColor: statusColor,
-            border: '2px solid #FFFFFF',
+            border: '2px solid #0F172A',
             boxShadow: `0 0 8px ${statusColor}`,
           }}
         />

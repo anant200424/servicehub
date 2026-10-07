@@ -92,18 +92,18 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
     <div
       style={{
         backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
-        borderRadius: 20,
-        border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+        borderRadius: 16,
+        border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
         padding: '24px',
         boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.3)' : '0 2px 6px rgba(0,0,0,0.02)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <div>
-          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B', margin: 0 }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033', margin: 0 }}>
             {language === 'hi' ? 'व्यक्तिगत विवरण' : 'Personal Details'}
           </h3>
-          <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#64748B' }}>
+          <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#5F6878' }}>
             {language === 'hi' ? 'सत्यापित संपर्क जानकारी व ग्राहक प्रोफ़ाइल' : 'Verified contact information & account identity'}
           </p>
         </div>
@@ -120,10 +120,10 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
               alignItems: 'center',
               gap: 6,
               padding: '7px 14px',
-              borderRadius: 10,
-              border: isDark ? '1px solid rgba(225, 29, 72, 0.4)' : '1px solid #FECDD3',
-              backgroundColor: isDark ? 'rgba(225, 29, 72, 0.15)' : '#FFF1F2',
-              color: '#E11D48',
+              borderRadius: 8,
+              border: isDark ? '1px solid rgba(233, 30, 99, 0.4)' : '1px solid #FCE4EC',
+              backgroundColor: isDark ? 'rgba(233, 30, 99, 0.15)' : '#FFF5F8',
+              color: '#E91E63',
               fontWeight: 700,
               fontSize: '0.8125rem',
               cursor: 'pointer',
@@ -162,20 +162,20 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
               padding: '14px 16px',
               borderRadius: 12,
               backgroundColor: isDark ? '#162032' : '#F8FAFC',
-              border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+              border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#5F6878', textTransform: 'uppercase' }}>
                 {language === 'hi' ? 'पूरा नाम' : 'Full Name'}
               </span>
-              <span style={{ fontSize: '0.6875rem', color: '#10B981', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.6875rem', color: '#16A34A', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
                 <CheckCircle2 size={12} /> {language === 'hi' ? 'सत्यापित' : 'Verified'}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <User size={16} color="#E11D48" />
-              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B' }}>
+              <User size={16} color="#E91E63" />
+              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033' }}>
                 {savedProfileName}
               </span>
             </div>
@@ -187,20 +187,20 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
               padding: '14px 16px',
               borderRadius: 12,
               backgroundColor: isDark ? '#162032' : '#F8FAFC',
-              border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+              border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#5F6878', textTransform: 'uppercase' }}>
                 {language === 'hi' ? 'ईमेल पता' : 'Email Address'}
               </span>
-              <span style={{ fontSize: '0.6875rem', color: '#10B981', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.6875rem', color: '#16A34A', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
                 <CheckCircle2 size={12} /> {language === 'hi' ? 'प्राइमरी' : 'Primary'}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Mail size={16} color="#3B82F6" />
-              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B' }}>
+              <Mail size={16} color="#2563EB" />
+              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033' }}>
                 {savedProfileEmail}
               </span>
             </div>
@@ -212,20 +212,20 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
               padding: '14px 16px',
               borderRadius: 12,
               backgroundColor: isDark ? '#162032' : '#F8FAFC',
-              border: isDark ? '1px solid #1E293B' : '1px solid #EEF2F6',
+              border: isDark ? '1px solid #1E293B' : '1px solid #E8EBF0',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#64748B', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? '#94A3B8' : '#5F6878', textTransform: 'uppercase' }}>
                 {language === 'hi' ? 'मोबाइल नंबर' : 'Mobile Number'}
               </span>
-              <span style={{ fontSize: '0.6875rem', color: '#10B981', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.6875rem', color: '#16A34A', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
                 <CheckCircle2 size={12} /> {language === 'hi' ? 'ओटीपी सुरक्षित' : 'OTP Enabled'}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Phone size={16} color="#10B981" />
-              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#1E293B' }}>
+              <Phone size={16} color="#16A34A" />
+              <span style={{ fontSize: '0.95rem', fontWeight: 800, color: isDark ? '#F8FAFC' : '#172033' }}>
                 +91 {savedProfilePhone}
               </span>
             </div>
@@ -372,14 +372,14 @@ export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = (
               disabled={!isProfileFormValid}
               style={{
                 padding: '8px 20px',
-                borderRadius: 10,
+                borderRadius: 8,
                 border: 'none',
-                backgroundColor: isProfileFormValid ? '#E11D48' : '#94A3B8',
+                backgroundColor: isProfileFormValid ? '#E91E63' : '#8A93A3',
                 color: '#FFFFFF',
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: '0.8125rem',
                 cursor: isProfileFormValid ? 'pointer' : 'not-allowed',
-                boxShadow: isProfileFormValid ? '0 4px 12px rgba(225,29,72,0.3)' : 'none',
+                boxShadow: isProfileFormValid ? '0 2px 8px rgba(233,30,99,0.22)' : 'none',
               }}
             >
               {language === 'hi' ? 'सहेजें' : 'Save Changes'}

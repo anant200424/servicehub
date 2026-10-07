@@ -1,10 +1,11 @@
 import React from 'react';
 
 interface ServiceHubLogoProps {
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
   iconOnly?: boolean;
   animated?: boolean;
+  variant?: 'default' | 'enterprise';
   className?: string;
   onClick?: () => void;
 }
@@ -16,8 +17,9 @@ export const ServiceHubLogo: React.FC<ServiceHubLogoProps> = ({
   className = '',
   onClick,
 }) => {
-  const iconSize = size === 'sm' ? 24 : size === 'lg' ? 32 : 28;
-  const fontSize = size === 'sm' ? '1.15rem' : size === 'lg' ? '1.5rem' : '1.35rem';
+  const iconSize = size === 'xs' ? 24 : size === 'sm' ? 28 : size === 'lg' ? 36 : 30;
+  const fontSize = size === 'xs' ? '1.02rem' : size === 'sm' ? '1.12rem' : size === 'lg' ? '1.45rem' : '1.24rem';
+  const logoGap = size === 'xs' ? 7 : size === 'sm' ? 8 : 10;
   const displayWordmark = iconOnly ? false : showWordmark;
 
   return (
@@ -27,42 +29,62 @@ export const ServiceHubLogo: React.FC<ServiceHubLogoProps> = ({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 8,
+        gap: logoGap,
         cursor: onClick ? 'pointer' : 'default',
         userSelect: 'none',
       }}
     >
-      {/* Pink Outlined House Emblem Matching Reference Image 1 */}
-      <svg
-        width={iconSize}
-        height={iconSize}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#E11D48"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{ flexShrink: 0 }}
+      {/* Production Brand Icon Tile: Crisp solid rose square with clean hub glyph */}
+      <div
+        style={{
+          width: iconSize,
+          height: iconSize,
+          borderRadius: size === 'xs' ? 6 : 8,
+          backgroundColor: '#E11D48',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
+          boxShadow: '0 2px 5px rgba(225, 29, 72, 0.22)',
+        }}
       >
-        <path d="M3 9.5L12 3l9 6.5v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
-      </svg>
+        <svg
+          width={iconSize - 12}
+          height={iconSize - 12}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </div>
 
-      {/* Brand Wordmark Matching Reference Image 1 */}
+      {/* Brand Wordmark matching modern SaaS reference with accent dot */}
       {displayWordmark && (
         <span
           style={{
-            fontFamily: 'var(--sh-font-heading)',
+            fontFamily: 'var(--sh-font-heading, "Plus Jakarta Sans", sans-serif)',
             fontSize: fontSize,
             fontWeight: 800,
-            letterSpacing: '-0.025em',
-            color: 'var(--sh-text-primary)',
+            letterSpacing: '-0.03em',
+            color: 'var(--sh-text-primary, #0F172A)',
             lineHeight: 1,
+            display: 'inline-flex',
+            alignItems: 'baseline',
           }}
         >
           ServiceHub
+          <span style={{ color: '#E11D48', fontWeight: 900 }}>.</span>
         </span>
       )}
     </div>
   );
 };
+
+export default ServiceHubLogo;
+

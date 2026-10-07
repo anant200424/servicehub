@@ -27,7 +27,7 @@ export const ProviderReviewsTab: React.FC<ProviderReviewsTabProps> = ({
               <div
                 style={{
                   backgroundColor: cardBg,
-                  borderRadius: 20,
+                  borderRadius: 14,
                   border: `1px solid ${borderColor}`,
                   padding: 24,
                   display: 'flex',
@@ -55,15 +55,15 @@ export const ProviderReviewsTab: React.FC<ProviderReviewsTabProps> = ({
                     Performance Highlights
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 12 }}>
-                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 12 }}>
+                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 10 }}>
                       <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 600 }}>Punctuality Rate</span>
                       <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#16A34A', marginTop: 2 }}>99.2%</div>
                     </div>
-                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 12 }}>
+                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 10 }}>
                       <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 600 }}>Tool Hygiene</span>
                       <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#16A34A', marginTop: 2 }}>100% Verified</div>
                     </div>
-                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 12 }}>
+                    <div style={{ backgroundColor: subtleBg, padding: '10px 14px', borderRadius: 10 }}>
                       <span style={{ fontSize: '0.72rem', color: textSecondary, fontWeight: 600 }}>Repeat Customer Rate</span>
                       <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#2563EB', marginTop: 2 }}>84.5%</div>
                     </div>
@@ -78,7 +78,7 @@ export const ProviderReviewsTab: React.FC<ProviderReviewsTabProps> = ({
                     key={rev.id}
                     style={{
                       backgroundColor: cardBg,
-                      borderRadius: 18,
+                      borderRadius: 14,
                       border: `1px solid ${borderColor}`,
                       padding: 20,
                     }}

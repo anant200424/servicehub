@@ -13,6 +13,8 @@ import { ERROR_CODES } from '../constants/errorCodes.js';
 import { ROLES } from '../constants/roles.js';
 import { AuditService } from './auditService.js';
 import { NotificationService } from './notificationService.js';
+import { RefundRequestModel } from '../models/RefundRequest.js';
+import { REFUND_STATUS } from '../constants/refund.js';
 import mongoose from 'mongoose';
 
 export class PaymentService {
@@ -67,7 +69,7 @@ export class PaymentService {
       orderId: gatewayOrderId,
       amount: payment.amount,
       currency: payment.currency,
-      keyId: env.PAYMENT_KEY_ID || 'rzp_test_servicehub2026',
+      keyId: env.PAYMENT_KEY_ID,
       bookingNumber: booking.bookingNumber,
       bookingId: booking._id.toString(),
     };
@@ -101,7 +103,7 @@ export class PaymentService {
 
     // Authoritative Cryptographic HMAC Verification
     const generatedSignature = crypto
-      .createHmac('sha256', env.PAYMENT_KEY_SECRET || 'dev_secret_key_12345678901234567890')
+      .createHmac('sha256', env.PAYMENT_KEY_SECRET)
       .update(`${orderId}|${paymentId}`)
       .digest('hex');
 
@@ -342,13 +344,15 @@ export class PaymentService {
 
     if (signatureHeader) {
       const expected = crypto
-        .createHmac('sha256', env.PAYMENT_WEBHOOK_SECRET || 'webhook_secret_key')
+        .createHmac('sha256', env.PAYMENT_WEBHOOK_SECRET)
         .update(JSON.stringify(eventPayload))
         .digest('hex');
 
       if (!timingSafeCompare(expected, signatureHeader) && env.NODE_ENV === 'production') {
         throw new Error('Invalid webhook signature');
       }
+    } else if (env.NODE_ENV === 'production') {
+      throw new Error('Missing required webhook signature header in production.');
     }
 
     await PaymentTransactionModel.create({
@@ -358,6 +362,50 @@ export class PaymentService {
       rawPayload: eventPayload,
       status: 'RECORDED',
     });
+
+    // Specific business event processing: Razorpay Refund Events
+    if (eventPayload?.event === 'refund.processed') {
+      try {
+        const rEntity = eventPayload?.payload?.refund?.entity;
+        if (rEntity?.id) {
+          const refDoc = await RefundRequestModel.findOne({
+            $or: [{ gatewayRefundId: rEntity.id }, { idempotencyKey: rEntity.notes?.refundId }],
+          });
+          if (refDoc && refDoc.status !== REFUND_STATUS.PROCESSED) {
+            refDoc.status = REFUND_STATUS.PROCESSED;
+            refDoc.gatewayRefundId = rEntity.id;
+            refDoc.processedAt = new Date();
+            refDoc.timeline.push({
+              action: 'PROCESSED',
+              details: `Webhook confirmed refund processed by gateway: ${rEntity.id}`,
+              timestamp: new Date(),
+            });
+            await refDoc.save();
+          }
+        }
+      } catch (err: any) {
+        console.warn('[PaymentService] Error handling refund.processed webhook:', err.message);
+      }
+    } else if (eventPayload?.event === 'refund.failed') {
+      try {
+        const rEntity = eventPayload?.payload?.refund?.entity;
+        if (rEntity?.id) {
+          const refDoc = await RefundRequestModel.findOne({ gatewayRefundId: rEntity.id });
+          if (refDoc && refDoc.status !== REFUND_STATUS.PROCESSED) {
+            refDoc.status = REFUND_STATUS.FAILED;
+            refDoc.failureReason = rEntity.error_description || 'Refund failed at gateway.';
+            refDoc.timeline.push({
+              action: 'FAILED',
+              details: `Webhook reported refund failure: ${rEntity.error_description || 'Unknown gateway error'}`,
+              timestamp: new Date(),
+            });
+            await refDoc.save();
+          }
+        }
+      } catch (err: any) {
+        console.warn('[PaymentService] Error handling refund.failed webhook:', err.message);
+      }
+    }
 
     return { status: 'processed' };
   }

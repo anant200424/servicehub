@@ -35,9 +35,10 @@ export const ProviderCalendarTab: React.FC<ProviderCalendarTabProps> = ({
               <div
                 style={{
                   backgroundColor: cardBg,
-                  borderRadius: 20,
+                  borderRadius: 14,
                   border: `1px solid ${borderColor}`,
-                  padding: 28,
+                  padding: '22px 24px',
+                  boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
                 }}
               >
                 <div style={{ marginBottom: 20 }}>
