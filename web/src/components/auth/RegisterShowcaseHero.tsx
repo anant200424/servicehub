@@ -33,8 +33,8 @@ export const RegisterShowcaseHero: React.FC<RegisterShowcaseHeroProps> = ({
           <Sparkles size={13} className="sh-sparkle-icon" />
           <span>
             {role === 'CUSTOMER'
-              ? (isHi ? 'विशेष स्वागत ऑफ़र • ₹200 क्रेडिट' : '🎉 Special Welcome Offer • ₹200 Credit')
-              : (isHi ? 'पार्टनर नेटवर्क • 0% कमीशन' : '🛠️ Service Partner Network • 0% Fee')}
+              ? (isHi ? 'विशेष स्वागत ऑफ़र • ₹200 क्रेडिट' : 'Special Welcome Offer • ₹200 Credit')
+              : (isHi ? 'पार्टनर नेटवर्क • 0% कमीशन' : 'Service Partner Network • 0% Fee')}
           </span>
         </div>
 
@@ -98,7 +98,7 @@ export const RegisterShowcaseHero: React.FC<RegisterShowcaseHeroProps> = ({
                 <BadgeCheck size={16} />
               </div>
               <div className="sh-pillar-text">
-                <h4>{isHi ? '7-चरणीय पुलिस व कौशल सत्यापन' : '100% Background-Checked Pros'}</h4>
+                <h4>{isHi ? '100% पुलिस व कौशल सत्यापित' : '100% Background-Checked Pros'}</h4>
                 <p>{isHi ? 'आधार केवाईसी व कठोर कौशल परीक्षण उत्तीर्ण तकनीशियन।' : 'Strict Aadhaar KYC and police-cleared certified trade professionals.'}</p>
               </div>
             </div>
@@ -166,10 +166,10 @@ export const RegisterShowcaseHero: React.FC<RegisterShowcaseHeroProps> = ({
         <p className="sh-testimonial-quote">
           {role === 'CUSTOMER'
             ? (isHi
-                ? '“ServiceHub से एसी सर्विस बुक करना Swiggy से खाना मंगाने जितना आसान था। तकनीशियन 25 मिनट में जूते के कवर और पूरे किट के साथ पहुंचे और सब कुछ सही कर दिया।”'
-                : '“ServiceHub makes home services as frictionless as ordering on Swiggy. Booked master AC cleaning at 11 AM; the technician arrived by 11:25 AM in full uniform with genuine parts!”')
+                ? '“ServiceHub से एसी सर्विस और डीप क्लीनिंग बुक की। 25 मिनट में विशेषज्ञ तकनीशियन पूरी किट और वर्दी के साथ पहुंचे और सब कुछ पारदर्शी दरों पर ठीक किया।”'
+                : '“Booked master AC servicing and deep cleaning on ServiceHub. The verified technician arrived at my doorstep in 22 minutes in full uniform with genuine parts. The most reliable home service experience!”')
             : (isHi
-                ? '“ServiceHub से जुड़ने के बाद मेरी मासिक कमाई 2.5 गुना बढ़ गई। हर सोमवार बैंक में पैसे आ जाते हैं और ग्राहक भी सत्यापित होते हैं।”'
+                ? '“ServiceHub से जुड़ने के बाद मेरी मासिक कमाई ₹72,000 हो गई। हर सोमवार बैंक में समय पर भुगतान आता है और ग्राहक भी सत्यापित होते हैं।”'
                 : '“Joining ServiceHub boosted my monthly earnings to ₹72,000. Customer bookings are consistent, and weekly payouts arrive on time without chasing anyone.”')}
         </p>
 

@@ -10,6 +10,7 @@ import {
   User,
   ArrowRight,
   Check,
+  ShieldCheck,
 } from 'lucide-react';
 import { Button } from '../common/Button.js';
 import { Input } from '../common/Input.js';
@@ -100,20 +101,15 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
   t,
 }) => {
   return (
-    <div>
+    <div className="sh-register-form-container">
       {/* Account Type Selector Label */}
-      <div
-        style={{
-          fontSize: '0.8125rem',
-          fontWeight: 600,
-          color: 'var(--sh-text-secondary)',
-          marginBottom: 8,
-        }}
-      >
-        {language === 'hi' ? 'आप किस रूप में जुड़ना चाहते हैं?' : 'Who are you joining as?'}
+      <div className="sh-role-selector-header">
+        <span className="sh-role-selector-label">
+          {language === 'hi' ? 'आप किस रूप में जुड़ना चाहते हैं?' : 'Who are you joining as?'}
+        </span>
       </div>
 
-      {/* Account Type Selector */}
+      {/* Account Type Selector (Customer / Provider) */}
       <div
         role="radiogroup"
         aria-label={t('auth.account_type', 'Account Type')}
@@ -129,23 +125,25 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             setFieldErrors({});
           }}
         >
-          <div className="sh-register-role-top-row">
+          <div className="sh-register-role-card-inner">
             <div className="sh-register-role-icon">
-              <User size={17} />
+              <User size={16} />
             </div>
-            <span className="sh-register-role-badge customer">
-              {language === 'hi' ? '🎁 ₹200 स्वागत छूट' : '🎁 ₹200 Welcome Gift'}
-            </span>
+            <div className="sh-register-role-content">
+              <div className="sh-register-role-title-row">
+                <span className="sh-register-role-title">
+                  {t('auth.i_am_customer', 'I am a Customer')}
+                </span>
+                <span className="sh-register-role-badge customer">
+                  {language === 'hi' ? '₹200 स्वागत छूट' : '₹200 Welcome Gift'}
+                </span>
+              </div>
+              <span className="sh-register-role-desc">
+                {language === 'hi' ? '30 मिनट में त्वरित होम सेवाएं बुक करें' : 'Book trusted home services in 30 mins'}
+              </span>
+            </div>
+            <div className="sh-register-role-dot" aria-hidden="true" />
           </div>
-          <div className="sh-register-role-content">
-            <span className="sh-register-role-title">
-              {t('auth.i_am_customer', 'I am a Customer')}
-            </span>
-            <span className="sh-register-role-desc">
-              {language === 'hi' ? '30 मिनट में त्वरित होम सेवाएं बुक करें' : 'Book trusted home services in 30 mins'}
-            </span>
-          </div>
-          <div className="sh-register-role-dot" aria-hidden="true" />
         </button>
 
         <button
@@ -158,23 +156,25 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             setFieldErrors({});
           }}
         >
-          <div className="sh-register-role-top-row">
+          <div className="sh-register-role-card-inner">
             <div className="sh-register-role-icon">
-              <Briefcase size={17} />
+              <Briefcase size={16} />
             </div>
-            <span className="sh-register-role-badge provider">
-              {language === 'hi' ? '⚡ 0% शुल्क + साप्ताहिक आय' : '⚡ 0% Fee & Weekly Pay'}
-            </span>
+            <div className="sh-register-role-content">
+              <div className="sh-register-role-title-row">
+                <span className="sh-register-role-title">
+                  {t('auth.i_am_partner', 'I am a Service Partner')}
+                </span>
+                <span className="sh-register-role-badge provider">
+                  {language === 'hi' ? '0% कमीशन' : '0% Fee & Weekly Pay'}
+                </span>
+              </div>
+              <span className="sh-register-role-desc">
+                {language === 'hi' ? 'हर माह ₹45,000+ कमाएं व व्यापार बढ़ाएं' : 'Earn ₹45,000+ monthly with direct leads'}
+              </span>
+            </div>
+            <div className="sh-register-role-dot" aria-hidden="true" />
           </div>
-          <div className="sh-register-role-content">
-            <span className="sh-register-role-title">
-              {t('auth.i_am_partner', 'I am a Service Partner')}
-            </span>
-            <span className="sh-register-role-desc">
-              {language === 'hi' ? 'हर माह ₹45,000+ कमाएं व व्यापार बढ़ाएं' : 'Earn ₹45,000+ monthly with direct leads'}
-            </span>
-          </div>
-          <div className="sh-register-role-dot" aria-hidden="true" />
         </button>
       </div>
 
@@ -185,17 +185,17 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             backgroundColor: '#FEF2F2',
             color: 'var(--sh-danger)',
             border: '1px solid #FECDD3',
-            padding: '10px 14px',
+            padding: '8px 12px',
             borderRadius: 'var(--sh-radius-md)',
-            fontSize: '0.84rem',
-            marginBottom: 16,
+            fontSize: '0.8125rem',
+            marginBottom: 12,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
           }}
           role="alert"
         >
-          <AlertCircle size={17} style={{ flexShrink: 0 }} />
+          <AlertCircle size={15} style={{ flexShrink: 0 }} />
           <span>{apiError}</span>
         </div>
       )}
@@ -206,7 +206,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
           <Input
             id="register-first-name"
             label={t('auth.first_name', 'First Name')}
-            placeholder={language === 'hi' ? 'पहला नाम डालें' : 'e.g. Rahul'}
+            placeholder={language === 'hi' ? 'राहुल' : 'Rahul'}
             value={firstName}
             maxLength={30}
             onChange={(e) => handleNameChange('firstName', e.target.value)}
@@ -215,12 +215,11 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             required
             autoComplete="given-name"
             autoCapitalize="words"
-            style={{ textTransform: 'capitalize' }}
           />
           <Input
             id="register-last-name"
             label={t('auth.last_name', 'Last Name')}
-            placeholder={language === 'hi' ? 'अंतिम नाम डालें' : 'e.g. Sharma'}
+            placeholder={language === 'hi' ? 'शर्मा' : 'Sharma'}
             value={lastName}
             maxLength={30}
             onChange={(e) => handleNameChange('lastName', e.target.value)}
@@ -229,7 +228,6 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             required
             autoComplete="family-name"
             autoCapitalize="words"
-            style={{ textTransform: 'capitalize' }}
           />
         </div>
 
@@ -239,13 +237,13 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             id="register-email"
             label={t('auth.email', 'Email Address')}
             type="email"
-            placeholder={t('auth.email_placeholder', 'name@example.com')}
+            placeholder={t('auth.email_placeholder', 'rahul@example.com')}
             value={email}
             maxLength={60}
             onChange={(e) => handleEmailChange(e.target.value)}
             onBlur={() => handleBlur('email')}
             error={touched.email ? fieldErrors.email : undefined}
-            iconLeft={<Mail size={16} />}
+            iconLeft={<Mail size={15} />}
             required
             autoComplete="email"
           />
@@ -253,14 +251,14 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
           {/* Dedicated Indian Phone Number Input with +91 Badge */}
           <div className="sh-form-group">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label htmlFor="register-phone" className="sh-label" style={{ marginBottom: 4 }}>
+              <label htmlFor="register-phone" className="sh-label" style={{ marginBottom: 3 }}>
                 {t('auth.mobile_number', 'Mobile Number')}
                 <span style={{ color: '#E11D48', marginLeft: 4, fontWeight: 700 }} title="Required">*</span>
               </label>
             </div>
             <div className="sh-phone-input-wrapper">
               <div className="sh-phone-prefix-badge" aria-hidden="true">
-                <span>🇮🇳 +91</span>
+                <span>+91</span>
               </div>
               <input
                 id="register-phone"
@@ -280,8 +278,8 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
               />
             </div>
             {touched.phone && fieldErrors.phone && (
-              <span id="register-phone-error" className="sh-form-error" style={{ marginTop: 4 }}>
-                <AlertCircle size={14} style={{ flexShrink: 0 }} />
+              <span id="register-phone-error" className="sh-form-error" style={{ marginTop: 3 }}>
+                <AlertCircle size={13} style={{ flexShrink: 0 }} />
                 <span>{fieldErrors.phone}</span>
               </span>
             )}
@@ -312,7 +310,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
                 }}
                 onBlur={() => handleBlur('businessName')}
                 error={touched.businessName ? fieldErrors.businessName : undefined}
-                iconLeft={<Briefcase size={16} />}
+                iconLeft={<Briefcase size={15} />}
                 required
                 autoCapitalize="words"
                 style={{ textTransform: 'capitalize' }}
@@ -337,7 +335,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
                 }}
                 onBlur={() => handleBlur('city')}
                 error={touched.city ? fieldErrors.city : undefined}
-                iconLeft={<MapPin size={16} />}
+                iconLeft={<MapPin size={15} />}
                 required
                 autoCapitalize="words"
                 style={{ textTransform: 'capitalize' }}
@@ -375,13 +373,13 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             id="register-password"
             label={t('auth.create_password', 'Create Password')}
             type={showPassword ? 'text' : 'password'}
-            placeholder={t('auth.password_placeholder_create', 'Enter password')}
+            placeholder={t('auth.password_placeholder_create', 'At least 8 chars')}
             value={password}
             maxLength={64}
             onChange={(e) => handlePasswordChange(e.target.value)}
             onBlur={() => handleBlur('password')}
             error={touched.password ? fieldErrors.password : undefined}
-            iconLeft={<Lock size={16} />}
+            iconLeft={<Lock size={15} />}
             iconRight={
               <button
                 type="button"
@@ -398,7 +396,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+                {showPassword ? <Eye size={16} /> : <EyeOff size={16} />}
               </button>
             }
             required
@@ -409,13 +407,13 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             id="register-confirm-password"
             label={t('auth.confirm_password', 'Confirm Password')}
             type={showConfirmPassword ? 'text' : 'password'}
-            placeholder={t('auth.confirm_password_placeholder', 'Re-enter password')}
+            placeholder={t('auth.confirm_password_placeholder', 'Confirm password')}
             value={confirmPassword}
             maxLength={64}
             onChange={(e) => handleConfirmPasswordChange(e.target.value)}
             onBlur={() => handleBlur('confirmPassword')}
             error={touched.confirmPassword ? fieldErrors.confirmPassword : undefined}
-            iconLeft={<Lock size={16} />}
+            iconLeft={<Lock size={15} />}
             iconRight={
               <button
                 type="button"
@@ -432,7 +430,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
                 aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                 title={showConfirmPassword ? 'Hide password' : 'Show password'}
               >
-                {showConfirmPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+                {showConfirmPassword ? <Eye size={16} /> : <EyeOff size={16} />}
               </button>
             }
             required
@@ -440,9 +438,9 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
           />
         </div>
 
-        {/* Live Password Strength Meter */}
+        {/* Compact, Real-time Password Strength Meter */}
         {password.length > 0 && (
-          <div style={{ marginTop: 2, marginBottom: 14 }}>
+          <div className="sh-pwd-meter-wrapper">
             <div className="sh-pwd-meter-v2">
               {[1, 2, 3, 4].map((level) => (
                 <div
@@ -464,19 +462,19 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
 
             <div className="sh-pwd-criteria-grid">
               <span className={`sh-pwd-criteria-pill ${pwdChecks.length ? 'met' : ''}`}>
-                {pwdChecks.length ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? '8+ अक्षर' : '8+ chars'}
+                {pwdChecks.length ? <Check size={11} strokeWidth={3} /> : '○'} {language === 'hi' ? '8+ अक्षर' : '8+ chars'}
               </span>
               <span className={`sh-pwd-criteria-pill ${pwdChecks.upper ? 'met' : ''}`}>
-                {pwdChecks.upper ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'बड़ा अक्षर' : 'Uppercase'}
+                {pwdChecks.upper ? <Check size={11} strokeWidth={3} /> : '○'} {language === 'hi' ? 'बड़ा अक्षर' : 'Uppercase'}
               </span>
               <span className={`sh-pwd-criteria-pill ${pwdChecks.lower ? 'met' : ''}`}>
-                {pwdChecks.lower ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'छोटा अक्षर' : 'Lowercase'}
+                {pwdChecks.lower ? <Check size={11} strokeWidth={3} /> : '○'} {language === 'hi' ? 'छोटा अक्षर' : 'Lowercase'}
               </span>
               <span className={`sh-pwd-criteria-pill ${pwdChecks.number ? 'met' : ''}`}>
-                {pwdChecks.number ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'संख्या' : 'Number'}
+                {pwdChecks.number ? <Check size={11} strokeWidth={3} /> : '○'} {language === 'hi' ? 'संख्या' : 'Number'}
               </span>
               <span className={`sh-pwd-criteria-pill ${pwdChecks.special ? 'met' : ''}`}>
-                {pwdChecks.special ? <Check size={12} strokeWidth={3} /> : '○'} {language === 'hi' ? 'विशेष चिन्ह' : 'Special char'}
+                {pwdChecks.special ? <Check size={11} strokeWidth={3} /> : '○'} {language === 'hi' ? 'विशेष चिन्ह' : 'Special char'}
               </span>
             </div>
           </div>
@@ -484,7 +482,7 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
 
         {/* Terms & Conditions Checkbox */}
         <div className="sh-register-terms-group">
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <input
               type="checkbox"
               id="terms"
@@ -502,19 +500,18 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
               style={{
                 accentColor: 'var(--sh-primary)',
                 cursor: 'pointer',
-                width: 17,
-                height: 17,
-                marginTop: 2,
+                width: 16,
+                height: 16,
                 flexShrink: 0,
               }}
             />
             <label
               htmlFor="terms"
               style={{
-                fontSize: '0.8125rem',
+                fontSize: '0.8rem',
                 color: 'var(--sh-text-secondary)',
                 cursor: 'pointer',
-                lineHeight: 1.45,
+                lineHeight: 1.4,
               }}
             >
               {t('auth.terms_agreement', "I agree to ServiceHub's Terms of Service and Privacy Policy.")}{' '}
@@ -522,14 +519,14 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             </label>
           </div>
           {touched.termsAccepted && fieldErrors.termsAccepted && (
-            <span className="sh-form-error" style={{ marginTop: 6 }}>
-              <AlertCircle size={14} style={{ flexShrink: 0 }} />
+            <span className="sh-form-error" style={{ marginTop: 4 }}>
+              <AlertCircle size={13} style={{ flexShrink: 0 }} />
               <span>{fieldErrors.termsAccepted}</span>
             </span>
           )}
         </div>
 
-        {/* Primary Action Button: Real Disabled State until Form is Valid */}
+        {/* Primary Action Button */}
         <Button
           type="submit"
           variant={isFormFullyValid ? 'primary' : 'secondary'}
@@ -544,48 +541,31 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             language === 'hi' ? 'सत्यापन कोड भेजा जा रहा है...' : 'Verifying & Sending OTP...'
           ) : (
             <>
-              <span style={{ fontWeight: 700, letterSpacing: '0.02em' }}>
+              <span style={{ fontWeight: 700, letterSpacing: '0.01em' }}>
                 {language === 'hi' ? 'आगे बढ़ें और खाता बनाएं' : 'CONTINUE & CREATE ACCOUNT'}
               </span>
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </>
           )}
         </Button>
 
-        {/* Credible, Restrained Trust Note (No unsupported claims) */}
+        {/* Restrained Trust Note */}
         <div className="sh-register-trust-note">
-          <Lock size={12} style={{ flexShrink: 0 }} />
+          <ShieldCheck size={13} style={{ flexShrink: 0, color: 'var(--sh-primary)' }} />
           <span>
             {language === 'hi'
-              ? 'सुरक्षित खाता निर्माण • आपकी जानकारी सुरक्षित है'
+              ? 'सत्यापित खाता निर्माण • आपकी जानकारी 100% सुरक्षित है'
               : 'Secure account creation • Your information is protected'}
           </span>
         </div>
       </form>
 
       {/* Already Have an Account Link */}
-      <div
-        style={{
-          marginTop: 18,
-          paddingTop: 14,
-          borderTop: '1px solid var(--sh-border)',
-          textAlign: 'center',
-          fontSize: '0.84rem',
-          color: 'var(--sh-text-secondary)',
-        }}
-      >
+      <div className="sh-register-footer-nav">
         {t('auth.already_have_account', 'Already have an account?')}{' '}
         <button
           onClick={() => onNavigate('login')}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--sh-primary)',
-            fontWeight: 700,
-            cursor: 'pointer',
-            padding: 0,
-            fontSize: '0.84rem',
-          }}
+          className="sh-register-signin-btn"
         >
           {t('auth.login', 'Sign in')}
         </button>
@@ -593,4 +573,3 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
     </div>
   );
 };
-

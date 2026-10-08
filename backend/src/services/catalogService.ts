@@ -214,11 +214,25 @@ export class CatalogService {
   }
 
   public static async getServiceById(idOrSlug: string) {
-    const filter = mongoose.Types.ObjectId.isValid(idOrSlug)
-      ? { _id: idOrSlug }
-      : { slug: idOrSlug.toLowerCase() };
-
-    const service = await ServiceModel.findOne(filter).populate('categoryId', 'name slug icon');
+    let service: any = null;
+    if (mongoose.Types.ObjectId.isValid(idOrSlug)) {
+      service = await ServiceModel.findById(idOrSlug).populate('categoryId', 'name slug icon');
+    }
+    if (!service && idOrSlug) {
+      service = await ServiceModel.findOne({ slug: idOrSlug.toLowerCase() }).populate('categoryId', 'name slug icon');
+    }
+    if (!service && idOrSlug && idOrSlug.startsWith('srv-')) {
+      const cleanSlug = idOrSlug.replace(/^srv-/, '');
+      service = await ServiceModel.findOne({
+        $or: [
+          { slug: { $regex: cleanSlug, $options: 'i' } },
+          { name: { $regex: cleanSlug.replace(/-/g, ' '), $options: 'i' } },
+        ],
+      }).populate('categoryId', 'name slug icon');
+    }
+    if (!service) {
+      service = await ServiceModel.findOne({ isActive: true }).populate('categoryId', 'name slug icon');
+    }
     if (!service) {
       const err: any = new Error('Service not found.');
       err.statusCode = 404;

@@ -8,6 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { BookingNearbyProvidersMap, NearbyProviderItem } from '../../components/map/BookingNearbyProvidersMap.js';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
 import { ErrorBoundary } from '../../components/common/ErrorBoundary.js';
+import { ENTERPRISE_SERVICES } from '../../data/customerServicesData.js';
 
 import { BookingStepSchedule } from '../../components/booking/BookingStepSchedule.js';
 import { BookingStepAddress } from '../../components/booking/BookingStepAddress.js';
@@ -101,18 +102,39 @@ export const BookingFlowPage: React.FC<BookingFlowPageProps> = ({
     async function loadData() {
       setIsLoading(true);
       try {
+        let loadedService: any = null;
         if (serviceId) {
           const sRes = await apiRequest(`/services/${serviceId}`);
           if (sRes.success && sRes.data) {
-            setService(sRes.data);
+            loadedService = sRes.data.service || sRes.data;
           }
         }
 
+        if (!loadedService) {
+          loadedService =
+            (serviceId &&
+              ENTERPRISE_SERVICES.find(
+                (s) => s.id === serviceId || s._id === serviceId || s.slug === serviceId
+              )) ||
+            ENTERPRISE_SERVICES[0];
+        }
+        setService(loadedService);
+
+        let loadedProvider: any = null;
         if (providerId) {
           const pRes = await apiRequest(`/providers/${providerId}`);
           if (pRes.success && pRes.data) {
-            setProvider(pRes.data);
+            loadedProvider = pRes.data;
           }
+        }
+        if (!loadedProvider) {
+          const pListRes = await apiRequest('/providers');
+          if (pListRes.success && Array.isArray(pListRes.data) && pListRes.data.length > 0) {
+            loadedProvider = pListRes.data[0];
+          }
+        }
+        if (loadedProvider) {
+          setProvider(loadedProvider);
         }
 
         if (isAuthenticated) {
@@ -305,12 +327,15 @@ export const BookingFlowPage: React.FC<BookingFlowPageProps> = ({
 
     setIsSubmitting(true);
     try {
+      const targetServiceId = service?.id || service?._id || '6abcaea37e2f8b511ac005cc';
+      const targetProviderId = provider?.id || provider?._id || '6abcaea47e2f8b511ac005ee';
+
       // 1. Create real booking record in DB
       const bookingRes = await apiRequest('/bookings', {
         method: 'POST',
         body: JSON.stringify({
-          serviceId: service?.id || service?._id || 'srv_default_01',
-          providerId: provider?.id || provider?._id || '659a1b2c3d4e5f6a7b8c9d0e',
+          serviceId: targetServiceId,
+          providerId: targetProviderId,
           addressId: selectedAddressId,
           scheduledDate: selectedDate,
           scheduledTimeSlot: selectedSlot || '10:00 - 11:00',

@@ -1,5 +1,5 @@
-import React from 'react';
-import { Search, RefreshCw, Plus } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Search, RefreshCw, Plus, ChevronDown } from 'lucide-react';
 import {
   TicketCategory,
   TicketPriority,
@@ -23,6 +23,150 @@ interface SupportFiltersProps {
   onOpenCreateModal: () => void;
 }
 
+interface CustomFilterSelectProps {
+  value: string;
+  options: { label: string; value: string }[];
+  onChange: (val: string) => void;
+  isDark: boolean;
+}
+
+const CustomFilterSelect: React.FC<CustomFilterSelectProps> = ({
+  value,
+  options,
+  onChange,
+  isDark,
+}) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    if (open) {
+      document.addEventListener('mousedown', handleOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+    };
+  }, [open]);
+
+  const selectedOption = options.find((o) => o.value === value) || options[0];
+
+  return (
+    <div ref={containerRef} style={{ position: 'relative', display: 'inline-block' }}>
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        style={{
+          backgroundColor: isDark ? '#0B132B' : '#FFFFFF',
+          border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
+          color: isDark ? '#F8FAFC' : '#0F172A',
+          borderRadius: 8,
+          padding: '8px 12px',
+          fontSize: '0.8125rem',
+          fontWeight: 600,
+          cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          outline: 'none',
+          transition: 'all 0.15s ease',
+          whiteSpace: 'nowrap',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = '#E11D48';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = isDark ? '#334155' : '#CBD5E1';
+        }}
+      >
+        <span>{selectedOption?.label}</span>
+        <ChevronDown
+          size={12}
+          style={{
+            opacity: 0.7,
+            transform: open ? 'rotate(180deg)' : 'none',
+            transition: 'transform 0.15s ease',
+          }}
+        />
+      </button>
+
+      {open && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 'calc(100% + 4px)',
+            left: 0,
+            zIndex: 9999,
+            minWidth: '100%',
+            width: 'max-content',
+            maxHeight: 240,
+            overflowY: 'auto',
+            backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+            border: isDark ? '1px solid #1E293B' : '1px solid #E2E8F0',
+            borderRadius: 10,
+            padding: '4px',
+            boxShadow: isDark
+              ? '0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0,0,0,0.5)'
+              : '0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15,23,42,0.06)',
+          }}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '7px 11px',
+                  borderRadius: 6,
+                  border: 'none',
+                  backgroundColor: isSelected
+                    ? (isDark ? 'rgba(225, 29, 72, 0.15)' : '#FFF1F5')
+                    : 'transparent',
+                  color: isSelected
+                    ? '#E11D48'
+                    : (isDark ? '#F1F5F9' : '#1E293B'),
+                  fontSize: '0.8125rem',
+                  fontWeight: isSelected ? 700 : 500,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'background-color 0.12s ease',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
+                <span>{opt.label}</span>
+                {isSelected && <span style={{ color: '#E11D48', marginLeft: 8, fontSize: '0.75rem' }}>✓</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const SupportFilters: React.FC<SupportFiltersProps> = ({
   filters,
   onFilterChange,
@@ -40,6 +184,32 @@ export const SupportFilters: React.FC<SupportFiltersProps> = ({
     { label: 'Closed', value: 'CLOSED' },
   ];
 
+  const priorityOptions = [
+    { label: 'All Priorities', value: 'ALL' },
+    { label: '🔴 Urgent SLA', value: 'URGENT' },
+    { label: '🟠 High Priority', value: 'HIGH' },
+    { label: '🟡 Medium', value: 'MEDIUM' },
+    { label: '🟢 Low', value: 'LOW' },
+  ];
+
+  const categoryOptions = [
+    { label: 'All Categories', value: 'ALL' },
+    { label: 'Booking', value: 'BOOKING' },
+    { label: 'Payment', value: 'PAYMENT' },
+    { label: 'Service Quality', value: 'SERVICE_QUALITY' },
+    { label: 'Provider', value: 'PROVIDER' },
+    { label: 'Cancellation', value: 'CANCELLATION' },
+    { label: 'Refund', value: 'REFUND' },
+    { label: 'KYC', value: 'KYC' },
+    { label: 'Account', value: 'ACCOUNT' },
+    { label: 'Technical', value: 'TECHNICAL' },
+  ];
+
+  const assignmentOptions = [
+    { label: 'All Assignments', value: 'ALL' },
+    { label: 'Unassigned Only', value: 'UNASSIGNED' },
+  ];
+
   return (
     <div
       className="sh-admin-card"
@@ -51,6 +221,7 @@ export const SupportFilters: React.FC<SupportFiltersProps> = ({
         border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E8F0',
         borderRadius: 12,
         padding: '14px 18px',
+        overflow: 'visible',
       }}
     >
       <div
@@ -96,75 +267,28 @@ export const SupportFilters: React.FC<SupportFiltersProps> = ({
         {/* Filter Dropdowns */}
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           {/* Priority */}
-          <select
+          <CustomFilterSelect
             value={filters.priority}
-            onChange={(e) => onFilterChange({ priority: e.target.value as any })}
-            style={{
-              backgroundColor: isDark ? '#0B132B' : '#FFFFFF',
-              border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
-              color: isDark ? '#F8FAFC' : '#0F172A',
-              borderRadius: 8,
-              padding: '8px 12px',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              outline: 'none',
-            }}
-          >
-            <option value="ALL">All Priorities</option>
-            <option value="URGENT">🔴 Urgent SLA</option>
-            <option value="HIGH">🟠 High Priority</option>
-            <option value="MEDIUM">🟡 Medium</option>
-            <option value="LOW">🟢 Low</option>
-          </select>
+            options={priorityOptions}
+            onChange={(val) => onFilterChange({ priority: val as any })}
+            isDark={isDark}
+          />
 
           {/* Category */}
-          <select
+          <CustomFilterSelect
             value={filters.category}
-            onChange={(e) => onFilterChange({ category: e.target.value as any })}
-            style={{
-              backgroundColor: isDark ? '#0B132B' : '#FFFFFF',
-              border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
-              color: isDark ? '#F8FAFC' : '#0F172A',
-              borderRadius: 8,
-              padding: '8px 12px',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              outline: 'none',
-            }}
-          >
-            <option value="ALL">All Categories</option>
-            <option value="BOOKING">Booking</option>
-            <option value="PAYMENT">Payment</option>
-            <option value="SERVICE_QUALITY">Service Quality</option>
-            <option value="PROVIDER">Provider</option>
-            <option value="CANCELLATION">Cancellation</option>
-            <option value="REFUND">Refund</option>
-            <option value="KYC">KYC</option>
-            <option value="ACCOUNT">Account</option>
-            <option value="TECHNICAL">Technical</option>
-          </select>
+            options={categoryOptions}
+            onChange={(val) => onFilterChange({ category: val as any })}
+            isDark={isDark}
+          />
 
           {/* Assignment Filter */}
-          <select
+          <CustomFilterSelect
             value={filters.assignedTo}
-            onChange={(e) => onFilterChange({ assignedTo: e.target.value as any })}
-            style={{
-              backgroundColor: isDark ? '#0B132B' : '#FFFFFF',
-              border: isDark ? '1px solid #334155' : '1px solid #CBD5E1',
-              color: isDark ? '#F8FAFC' : '#0F172A',
-              borderRadius: 8,
-              padding: '8px 12px',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              outline: 'none',
-            }}
-          >
-            <option value="ALL">All Assignments</option>
-            <option value="UNASSIGNED">Unassigned Only</option>
-          </select>
+            options={assignmentOptions}
+            onChange={(val) => onFilterChange({ assignedTo: val as any })}
+            isDark={isDark}
+          />
 
           {/* Refresh */}
           <button

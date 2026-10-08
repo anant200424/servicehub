@@ -123,7 +123,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             {/* 3-Line Menu / Sidebar Toggle (Desktop & Mobile) */}
             <button
               type="button"
-              className="sh-dashboard-hamburger"
+              className={`sh-dashboard-hamburger ${!isSidebarCollapsed ? 'sh-desktop-hide-when-expanded' : ''}`}
               onClick={() => {
                 if (typeof window !== 'undefined' && window.innerWidth < 1024) {
                   setIsMobileDrawerOpen(true);

@@ -13,20 +13,26 @@ export interface CustomerProfileInfoCardProps {
   language: 'en' | 'hi';
   isDark: boolean;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
+  user?: any;
 }
 
 export const CustomerProfileInfoCard: React.FC<CustomerProfileInfoCardProps> = ({
   language,
   isDark,
   showToast,
+  user,
 }) => {
+  const defaultName = user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Alex Johnson';
+  const defaultEmail = user?.email || 'alex@servicehub.com';
+  const defaultPhone = user?.phone ? user.phone.replace(/[^0-9]/g, '').slice(-10) : '9876543212';
+
   const [isEditingProfile, setIsEditingProfile] = useState(false);
-  const [profileName, setProfileName] = useState('Alex Morgan');
-  const [profileEmail, setProfileEmail] = useState('alex.morgan@servicehub.com');
-  const [profilePhone, setProfilePhone] = useState('9876543210');
-  const [savedProfileName, setSavedProfileName] = useState('Alex Morgan');
-  const [savedProfileEmail, setSavedProfileEmail] = useState('alex.morgan@servicehub.com');
-  const [savedProfilePhone, setSavedProfilePhone] = useState('9876543210');
+  const [profileName, setProfileName] = useState(defaultName);
+  const [profileEmail, setProfileEmail] = useState(defaultEmail);
+  const [profilePhone, setProfilePhone] = useState(defaultPhone);
+  const [savedProfileName, setSavedProfileName] = useState(defaultName);
+  const [savedProfileEmail, setSavedProfileEmail] = useState(defaultEmail);
+  const [savedProfilePhone, setSavedProfilePhone] = useState(defaultPhone);
   const [profileTouched, setProfileTouched] = useState<{ [k: string]: boolean }>({});
 
   const getProfileValidationErrors = (nameVal: string, emailVal: string, phoneVal: string) => {

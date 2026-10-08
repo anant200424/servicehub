@@ -40,8 +40,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-ac-gas',
-    _id: 'srv-ac-gas',
+    id: '6ac32f7674b9a3438ccd6838',
+    _id: '6ac32f7674b9a3438ccd6838',
     name: 'Master AC Gas Leak Repair & Coolant Top-Up',
     slug: 'ac-gas-leak-repair',
     category: 'AC & Appliance Repair',
@@ -59,8 +59,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-ac-install',
-    _id: 'srv-ac-install',
+    id: '6ac32f7674b9a3438ccd683a',
+    _id: '6ac32f7674b9a3438ccd683a',
     name: 'Split AC Dismantle & Master Installation',
     slug: 'split-ac-installation',
     category: 'AC & Appliance Repair',
@@ -78,8 +78,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-ac-pcb',
-    _id: 'srv-ac-pcb',
+    id: '6ac32f7674b9a3438ccd683b',
+    _id: '6ac32f7674b9a3438ccd683b',
     name: 'Inverter PCB Board Diagnostic & Circuit Fix',
     slug: 'inverter-pcb-board-diagnostic-repair',
     category: 'AC & Appliance Repair',
@@ -97,8 +97,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-fridge-repair',
-    _id: 'srv-fridge-repair',
+    id: '6ac32f7674b9a3438ccd683d',
+    _id: '6ac32f7674b9a3438ccd683d',
     name: 'Double-Door Refrigerator Gas Charging & Thermostat Fix',
     slug: 'refrigerator-gas-charging-thermostat-repair',
     category: 'AC & Appliance Repair',
@@ -111,12 +111,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 210,
     reviewCount: 210,
     description: 'Compressor relay replacement, capillary tube flushing, thermostat calibration, and magnetic door gasket sealing.',
-    image: '/services/appliance.jpg',
-    imageUrl: '/services/appliance.jpg',
+    image: '/services/appliance-fridge.jpg',
+    imageUrl: '/services/appliance-fridge.jpg',
   },
   {
-    id: 'srv-washing-machine',
-    _id: 'srv-washing-machine',
+    id: '6ac32f7674b9a3438ccd683f',
+    _id: '6ac32f7674b9a3438ccd683f',
     name: 'Front-Load Washing Machine Drum De-scaling & Repair',
     slug: 'washing-machine-drum-descaling-repair',
     category: 'AC & Appliance Repair',
@@ -129,8 +129,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 240,
     reviewCount: 240,
     description: 'Motor belt adjustment, drain pump unclogging, spider arm inspection, and high-temp descaling wash.',
-    image: '/services/appliance.jpg',
-    imageUrl: '/services/appliance.jpg',
+    image: '/services/appliance-washing.jpg',
+    imageUrl: '/services/appliance-washing.jpg',
   },
 
   // 2. DEEP CLEANING & SANITIZATION
@@ -150,12 +150,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviewCount: 680,
     description: 'Intensive mechanized scrubbing, bathroom acid-free descaling, kitchen grease removal, balcony wash, and floor buffing.',
     image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning.jpg',
     featured: true,
   },
   {
-    id: 'srv-kitchen-clean',
-    _id: 'srv-kitchen-clean',
+    id: '6ac32f7674b9a3438ccd6840',
+    _id: '6ac32f7674b9a3438ccd6840',
     name: 'Intense Kitchen Degreasing & Chimney Ultrasonic Scrub',
     slug: 'kitchen-chimney-degreasing',
     category: 'Deep Cleaning',
@@ -168,12 +168,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 340,
     reviewCount: 340,
     description: 'Baffle filter ultrasonic cleaning, stove oil carbonization removal, exhaust fan wash, tile scrub, and granite slab buffing.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/cleaning-kitchen.jpg',
+    imageUrl: '/services/cleaning-kitchen.jpg',
   },
   {
-    id: 'srv-bathroom-descale',
-    _id: 'srv-bathroom-descale',
+    id: '6ac32f7674b9a3438ccd6841',
+    _id: '6ac32f7674b9a3438ccd6841',
     name: 'Bathroom Hard Water Stain Removal & Disinfection',
     slug: 'bathroom-hard-water-scrub',
     category: 'Deep Cleaning',
@@ -186,12 +186,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 490,
     reviewCount: 490,
     description: 'Anti-calc descaling on wall tiles, shower enclosure limescale removal, mirror buffing, and hospital-grade commode sanitization.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/cleaning-bathroom.jpg',
+    imageUrl: '/services/cleaning-bathroom.jpg',
   },
   {
-    id: 'srv-sofa-shampoo',
-    _id: 'srv-sofa-shampoo',
+    id: '6ac32f7674b9a3438ccd6842',
+    _id: '6ac32f7674b9a3438ccd6842',
     name: 'Sofa & Fabric Upholstery 3-Step Foam Shampooing',
     slug: 'sofa-upholstery-shampooing',
     category: 'Deep Cleaning',
@@ -209,8 +209,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-balcony-wash',
-    _id: 'srv-balcony-wash',
+    id: '6ac32f7674b9a3438ccd6843',
+    _id: '6ac32f7674b9a3438ccd6843',
     name: 'Balcony Pressure Wash & Window Glass Buffing',
     slug: 'balcony-pressure-wash-glass-buffing',
     category: 'Deep Cleaning',
@@ -223,12 +223,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 220,
     reviewCount: 220,
     description: 'High-pressure water jet railing wash, pigeon mess disinfection, sliding window track cleaning, and streak-free buffing.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/cleaning-balcony.jpg',
+    imageUrl: '/services/cleaning-balcony.jpg',
   },
   {
-    id: 'srv-floor-polish',
-    _id: 'srv-floor-polish',
+    id: '6ac32f7674b9a3438ccd6844',
+    _id: '6ac32f7674b9a3438ccd6844',
     name: 'Hardwood & Marble Floor Mechanized Polishing',
     slug: 'hardwood-marble-floor-polishing',
     category: 'Deep Cleaning',
@@ -241,8 +241,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 175,
     reviewCount: 175,
     description: 'Rotary scrubbing machine disc cleaning, crystallized wax polishing, hard water stain removal, and glossy sealant.',
-    image: '/services/cleaning.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/cleaning-floor.jpg',
+    imageUrl: '/services/cleaning-floor.jpg',
   },
 
   // 3. ELECTRICAL & SMART WIRING
@@ -266,8 +266,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-mcb-audit',
-    _id: 'srv-mcb-audit',
+    id: '6ac32f7774b9a3438ccd6845',
+    _id: '6ac32f7774b9a3438ccd6845',
     name: 'Full Home Electrical Safety Audit & Thermal DB Scan',
     slug: 'electrical-safety-audit',
     category: 'Electrician',
@@ -280,12 +280,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 260,
     reviewCount: 260,
     description: 'Thermal imaging camera scan of main distribution box, earth leakage breaker testing, load balancing, and hazard report.',
-    image: '/services/electrical.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/electrical-audit.jpg',
+    imageUrl: '/services/electrical-audit.jpg',
   },
   {
-    id: 'srv-inverter-wiring',
-    _id: 'srv-inverter-wiring',
+    id: '6ac32f7774b9a3438ccd6846',
+    _id: '6ac32f7774b9a3438ccd6846',
     name: 'Inverter & Heavy Battery Setup with Copper Wiring',
     slug: 'inverter-battery-setup',
     category: 'Electrician',
@@ -298,12 +298,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 195,
     reviewCount: 195,
     description: 'Heavy-duty trolley assembly, pure copper terminal lug crimping, acid gravity check, and bypass switch calibration.',
-    image: '/services/electrical.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/electrical-inverter.jpg',
+    imageUrl: '/services/electrical-inverter.jpg',
   },
   {
-    id: 'srv-fan-mount',
-    _id: 'srv-fan-mount',
+    id: '6ac32f7774b9a3438ccd6847',
+    _id: '6ac32f7774b9a3438ccd6847',
     name: 'Ceiling Fan & Designer Chandelier High-Rise Mounting',
     slug: 'ceiling-fan-chandelier-mounting',
     category: 'Electrician',
@@ -320,8 +320,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: 'srv-smart-switch',
-    _id: 'srv-smart-switch',
+    id: '6ac32f7774b9a3438ccd6848',
+    _id: '6ac32f7774b9a3438ccd6848',
     name: 'Smart Home WiFi Switch & Automation Hub Setup',
     slug: 'smart-home-wifi-automation-setup',
     category: 'Electrician',
@@ -359,8 +359,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-drain-clear',
-    _id: 'srv-drain-clear',
+    id: '6ac32f7774b9a3438ccd6849',
+    _id: '6ac32f7774b9a3438ccd6849',
     name: 'High-Pressure Jet Drain & Sewer Line Unclogging',
     slug: 'drain-unclogging-jet-clearing',
     category: 'Plumbing',
@@ -373,12 +373,12 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 370,
     reviewCount: 370,
     description: 'Motorized rotating steel snake auger clearing, heavy grease dissolution compound, and waste line sanitization.',
-    image: '/services/plumbing.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/plumbing-drain.jpg',
+    imageUrl: '/services/plumbing-drain.jpg',
   },
   {
-    id: 'srv-cp-fitting',
-    _id: 'srv-cp-fitting',
+    id: '6ac32f7774b9a3438ccd684a',
+    _id: '6ac32f7774b9a3438ccd684a',
     name: 'Bathroom CP Fitting, Mixer Tap & Diverter Install',
     slug: 'bathroom-cp-fitting-mixer-install',
     category: 'Plumbing',
@@ -395,8 +395,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: 'srv-water-tank',
-    _id: 'srv-water-tank',
+    id: '6ac32f7774b9a3438ccd684b',
+    _id: '6ac32f7774b9a3438ccd684b',
     name: 'Overhead Water Tank Deep Scrubbing & UV Sanitization',
     slug: 'overhead-water-tank-cleaning',
     category: 'Plumbing',
@@ -413,8 +413,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: 'srv-ro-filter',
-    _id: 'srv-ro-filter',
+    id: '6ac32f7774b9a3438ccd684c',
+    _id: '6ac32f7774b9a3438ccd684c',
     name: 'RO Water Purifier Membrane & Filter Replacement',
     slug: 'ro-water-purifier-filter-membrane-replacement',
     category: 'Plumbing',
@@ -465,13 +465,13 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 720,
     reviewCount: 720,
     description: 'Bespoke fade & scissor haircut, hot towel steaming, razor sharp cheek line trimming, and argan beard oil styling.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/grooming-beard.jpg',
+    imageUrl: '/services/grooming-beard.jpg',
     featured: true,
   },
   {
-    id: 'srv-detan-facial',
-    _id: 'srv-detan-facial',
+    id: '6ac32f7774b9a3438ccd684d',
+    _id: '6ac32f7774b9a3438ccd684d',
     name: 'Activated Charcoal Detox Facial & Acupressure Head Massage',
     slug: 'detan-head-massage-facial',
     category: 'Haircut & Grooming',
@@ -488,8 +488,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: 'srv-body-massage',
-    _id: 'srv-body-massage',
+    id: '6ac32f7774b9a3438ccd684e',
+    _id: '6ac32f7774b9a3438ccd684e',
     name: 'Deep Tissue Stress Relief Body Massage (60 Mins)',
     slug: 'deep-tissue-stress-relief-body-massage',
     category: 'Haircut & Grooming',
@@ -506,8 +506,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    id: 'srv-hair-spa',
-    _id: 'srv-hair-spa',
+    id: '6ac32f7774b9a3438ccd684f',
+    _id: '6ac32f7774b9a3438ccd684f',
     name: 'Luxury Salon Hair Spa Keratin Smoothing Therapy',
     slug: 'keratin-hair-spa-smoothing-therapy',
     category: 'Haircut & Grooming',
@@ -526,8 +526,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
 
   // 6. PEST CONTROL & SAFETY
   {
-    id: 'srv-pest-cockroach',
-    _id: 'srv-pest-cockroach',
+    id: '6ac32f7774b9a3438ccd6850',
+    _id: '6ac32f7774b9a3438ccd6850',
     name: 'Cockroach & Ant Shield 2-Stage Bayer Gel Treatment',
     slug: 'cockroach-ant-pest-treatment',
     category: 'Pest Control & Safety',
@@ -545,8 +545,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     featured: true,
   },
   {
-    id: 'srv-bed-bug',
-    _id: 'srv-bed-bug',
+    id: '6ac32f7774b9a3438ccd6851',
+    _id: '6ac32f7774b9a3438ccd6851',
     name: 'Bed Bug Thermal & Permethrin Vapor Eradication',
     slug: 'bed-bug-thermal-vapor-treatment',
     category: 'Pest Control & Safety',
@@ -563,8 +563,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     imageUrl: '/services/pest-bedbug.jpg',
   },
   {
-    id: 'srv-termite-barrier',
-    _id: 'srv-termite-barrier',
+    id: '6ac32f7774b9a3438ccd6852',
+    _id: '6ac32f7774b9a3438ccd6852',
     name: 'Termite Drill & Anti-Termite Chemical Barrier',
     slug: 'termite-drill-chemical-barrier-treatment',
     category: 'Pest Control & Safety',
@@ -583,8 +583,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
 
   // 7. CARPENTRY & FURNITURE ASSEMBLY
   {
-    id: 'srv-door-lock',
-    _id: 'srv-door-lock',
+    id: '6ac32f7774b9a3438ccd6853',
+    _id: '6ac32f7774b9a3438ccd6853',
     name: 'Door Lock, Brass Handle & Concealed Hinge Repair',
     slug: 'door-lock-handle-hinge-repair',
     category: 'Carpentry & Furniture Repair',
@@ -632,104 +632,63 @@ export const ENTERPRISE_CATEGORIES = [
 ];
 
 export const getLocalFallbackUrl = (srv: any): string => {
-  const cat = (srv?.category || srv?.categoryId?.name || srv?.name || '').toLowerCase();
+  const cat = (srv?.category || srv?.categoryId?.name || srv?.categorySlug || '').toLowerCase();
   const name = (srv?.name || srv?.slug || '').toLowerCase();
-  if (cat.includes('pest') || name.includes('cockroach') || name.includes('termite') || name.includes('bug')) return '/services/pest-cockroach.jpg';
-  if (cat.includes('carpent') || name.includes('door') || name.includes('wardrobe') || name.includes('wood')) return '/services/carpentry-lock.jpg';
+
+  // 1. Deep Cleaning
+  if (name.includes('kitchen') || name.includes('chimney') || name.includes('degreas') || name.includes('stove')) return '/services/cleaning-kitchen.jpg';
+  if (name.includes('bathroom') || name.includes('descale') || name.includes('hard water') || name.includes('shower') || name.includes('tiles') || name.includes('commode')) return '/services/cleaning-bathroom.jpg';
+  if (name.includes('balcony') || name.includes('glass buffing') || name.includes('pressure wash') || name.includes('window')) return '/services/cleaning-balcony.jpg';
+  if (name.includes('floor') || name.includes('marble') || name.includes('hardwood') || name.includes('polishing') || name.includes('buffing')) return '/services/cleaning-floor.jpg';
+  if (name.includes('sofa') || name.includes('upholstery') || name.includes('foam shampoo') || name.includes('couch')) return '/services/cleaning-sofa.jpg';
+  if (cat.includes('clean') || cat.includes('sanit') || name.includes('bhk') || name.includes('deep home')) return '/services/cleaning.jpg';
+
+  // 2. Appliances
+  if (name.includes('fridge') || name.includes('refrigerator')) return '/services/appliance-fridge.jpg';
+  if (name.includes('washing') || name.includes('dryer') || name.includes('drum de-scaling')) return '/services/appliance-washing.jpg';
+  if (name.includes('pcb') || (name.includes('inverter') && (cat.includes('ac') || name.includes('ac')))) return '/services/ac-pcb.jpg';
+  if (name.includes('split ac') || name.includes('ac install') || name.includes('dismantle')) return '/services/ac-install.jpg';
+  if (name.includes('jet') || (name.includes('pump') && (cat.includes('ac') || name.includes('ac'))) || (name.includes('deep clean') && cat.includes('ac'))) return '/services/ac-jet-cleaning.jpg';
+  if ((name.includes('gas') || name.includes('coolant') || name.includes('leak')) && (cat.includes('ac') || name.includes('ac'))) return '/services/ac-gas-leak.jpg';
   if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) return '/services/ac-repair.jpg';
-  if (name.includes('sofa') || name.includes('upholstery')) return '/services/cleaning-sofa.jpg';
-  if (cat.includes('clean') || cat.includes('sanit') || cat.includes('wash') || cat.includes('bhk') || cat.includes('house')) return '/services/cleaning.jpg';
-  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire')) return '/services/electrical.jpg';
-  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak') || cat.includes('drain')) return '/services/plumbing.jpg';
-  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beard') || cat.includes('shave')) return '/services/beauty.jpg';
-  return '/services/appliance.jpg';
+  if (name.includes('microwave') || name.includes('oven') || cat.includes('appliance')) return '/services/appliance.jpg';
+
+  // 3. Electrical
+  if (name.includes('thermal') || name.includes('safety audit') || name.includes('db scan') || name.includes('audit')) return '/services/electrical-audit.jpg';
+  if (name.includes('inverter') && (name.includes('battery') || name.includes('setup') || name.includes('wiring'))) return '/services/electrical-inverter.jpg';
+  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire') || cat.includes('fan')) return '/services/electrical.jpg';
+
+  // 4. Plumbing
+  if (name.includes('drain') || name.includes('sewer') || name.includes('unclog') || name.includes('snake')) return '/services/plumbing-drain.jpg';
+  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak')) return '/services/plumbing.jpg';
+
+  // 5. Grooming
+  if (name.includes('beard') || name.includes('sculpt') || name.includes('trim')) return '/services/grooming-beard.jpg';
+  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beauty') || cat.includes('massage') || cat.includes('facial')) return '/services/beauty.jpg';
+
+  // 6. Pest Control
+  if (name.includes('termite') || name.includes('chemical')) return '/services/pest-termite.jpg';
+  if (name.includes('bed bug') || name.includes('bedbug') || name.includes('vapor')) return '/services/pest-bedbug.jpg';
+  if (cat.includes('pest') || name.includes('cockroach') || name.includes('ant')) return '/services/pest-cockroach.jpg';
+
+  // 7. Carpentry
+  if (cat.includes('carpent') || name.includes('lock') || name.includes('hinge') || name.includes('wood') || name.includes('door') || name.includes('wardrobe')) return '/services/carpentry-lock.jpg';
+
+  return '/services/cleaning.jpg';
 };
 
 export const getServiceImageUrl = (srv: any): string => {
   if (!srv) return '/services/cleaning.jpg';
 
-  // 1. Direct explicit local path match
-  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/services/') && !srv.imageUrl.includes('cleaning.jpg')) {
+  // 1. Direct explicit local path match (when it is a specific dedicated service image)
+  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/services/') && !srv.imageUrl.endsWith('/services/cleaning.jpg') && !srv.imageUrl.endsWith('/services/appliance.jpg') && !srv.imageUrl.endsWith('/services/electrical.jpg') && !srv.imageUrl.endsWith('/services/plumbing.jpg') && !srv.imageUrl.endsWith('/services/beauty.jpg')) {
     return srv.imageUrl;
   }
-  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/services/') && !srv.image.includes('cleaning.jpg')) {
+  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/services/') && !srv.image.endsWith('/services/cleaning.jpg') && !srv.image.endsWith('/services/appliance.jpg') && !srv.image.endsWith('/services/electrical.jpg') && !srv.image.endsWith('/services/plumbing.jpg') && !srv.image.endsWith('/services/beauty.jpg')) {
     return srv.image;
   }
 
-  const name = (srv.name || srv.slug || '').toLowerCase();
-  const cat = (srv.category || srv.categorySlug || srv.categoryId?.name || srv.categoryId?.slug || '').toLowerCase();
-
-  // 2. Dedicated Pest Control Routing
-  if (name.includes('termite') || name.includes('drill chemical')) {
-    return '/services/pest-termite.jpg';
-  }
-  if (name.includes('bed bug') || name.includes('bedbug') || name.includes('vapor eradication')) {
-    return '/services/pest-bedbug.jpg';
-  }
-  if (name.includes('cockroach') || name.includes('bayer') || name.includes('ant shield') || cat.includes('pest')) {
-    return '/services/pest-cockroach.jpg';
-  }
-
-  // 3. Dedicated Carpentry & Furniture Routing
-  if (name.includes('lock') || name.includes('hinge') || name.includes('wardrobe') || name.includes('sliding channel') || cat.includes('carpent')) {
-    return '/services/carpentry-lock.jpg';
-  }
-
-  // 4. Dedicated AC & Appliance Routing
-  if (name.includes('pcb') || (name.includes('inverter') && (cat.includes('ac') || name.includes('ac')))) {
-    return '/services/ac-pcb.jpg';
-  }
-  if (name.includes('split ac') || name.includes('ac install') || name.includes('dismantle')) {
-    return '/services/ac-install.jpg';
-  }
-  if (name.includes('jet') || (name.includes('pump') && (cat.includes('ac') || name.includes('ac'))) || (name.includes('deep clean') && cat.includes('ac'))) {
-    return '/services/ac-jet-cleaning.jpg';
-  }
-  if ((name.includes('gas') || name.includes('coolant') || name.includes('leak')) && (name.includes('ac') || name.includes('air conditioner') || (cat.includes('ac') && !name.includes('fridge') && !name.includes('refrigerator')))) {
-    return '/services/ac-gas-leak.jpg';
-  }
-  if (
-    name.includes('fridge') ||
-    name.includes('refrigerator') ||
-    name.includes('washing') ||
-    name.includes('dryer') ||
-    name.includes('microwave') ||
-    name.includes('oven') ||
-    name.includes('drum de-scaling') ||
-    name.includes('appliance')
-  ) {
-    return '/services/appliance.jpg';
-  }
-
-  // 5. Deep Cleaning Routing
-  if (name.includes('sofa') || name.includes('upholstery') || name.includes('foam shampoo')) {
-    return '/services/cleaning-sofa.jpg';
-  }
-  if (cat.includes('clean') || cat.includes('sanit') || cat.includes('wash') || cat.includes('bhk') || cat.includes('house') || cat.includes('chimney')) {
-    return '/services/cleaning.jpg';
-  }
-
-  // 6. Category Fallbacks
-  if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) {
-    return '/services/ac-repair.jpg';
-  }
-  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire') || cat.includes('fan')) {
-    return '/services/electrical.jpg';
-  }
-  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak') || cat.includes('drain') || cat.includes('tank') || cat.includes('tap')) {
-    return '/services/plumbing.jpg';
-  }
-  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beard') || cat.includes('facial') || cat.includes('massage')) {
-    return '/services/beauty.jpg';
-  }
-
-  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/')) return srv.imageUrl;
-  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/')) return srv.image;
-
-  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('http') && !srv.imageUrl.includes('photo-1584992236310-6edddc08acff')) {
-    return srv.imageUrl;
-  }
-
+  // 2. Intelligent keyword match
   return getLocalFallbackUrl(srv);
 };
 

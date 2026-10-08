@@ -484,27 +484,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               variant="enterprise"
               animated={false}
             />
-            {!isSidebarCollapsed && (
-              <span
-                style={{
-                  fontSize: '0.52rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.04em',
-                  padding: '1.5px 5px',
-                  borderRadius: 4,
-                  textTransform: 'uppercase',
-                  backgroundColor: isDark ? 'rgba(233, 30, 99, 0.16)' : '#FFF5F8',
-                  color: isDark ? '#F48FB1' : '#E91E63',
-                  border: isDark ? '1px solid rgba(233, 30, 99, 0.35)' : '1px solid #F8BBD0',
-                  fontFamily: 'ui-monospace, monospace',
-                  whiteSpace: 'nowrap',
-                  lineHeight: 1,
-                  flexShrink: 0,
-                }}
-              >
-                ENTERPRISE
-              </span>
-            )}
           </div>
 
           {/* Collapse toggle button */}
@@ -588,12 +567,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           style={{
             flexShrink: 0,
             marginTop: 'auto',
-            paddingTop: 10,
+            paddingTop: 8,
             borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',
             display: 'flex',
             alignItems: 'center',
             justifyContent: isSidebarCollapsed ? 'center' : 'space-between',
-            gap: 8,
+            gap: 4,
           }}
         >
           {!isSidebarCollapsed ? (
@@ -606,8 +585,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 10,
-                  padding: '6px 8px',
+                  gap: 6,
+                  padding: '4px 6px',
                   borderRadius: 8,
                   backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : '#F8FAFC',
                   border: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid #E9ECF1',
@@ -619,32 +598,54 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = isDark ? 'rgba(255, 255, 255, 0.03)' : '#F8FAFC';
                 }}
-                title={language === 'hi' ? 'व्यवस्थापक प्रोफ़ाइल' : 'Admin Profile'}
+                title={user?.firstName ? `${user.firstName} ${user.lastName || ''} (${user.email || 'Admin'})` : (language === 'hi' ? 'व्यवस्थापक प्रोफ़ाइल' : 'Admin Profile')}
               >
                 <div
                   style={{
-                    width: 32,
-                    height: 32,
+                    width: 26,
+                    height: 26,
                     borderRadius: '50%',
                     backgroundColor: '#FFF5F8',
                     border: '1.5px solid #F8BBD0',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '0.8125rem',
+                    fontSize: '0.75rem',
                     fontWeight: 800,
                     color: '#E91E63',
                     flexShrink: 0,
                   }}
                 >
-                  {user?.firstName?.[0]?.toUpperCase() || 'P'}
+                  {user?.firstName?.[0]?.toUpperCase() || 'A'}
                 </div>
-                <div style={{ minWidth: 0 }}>
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: isDark ? '#F1F5F9' : '#172033', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'Platform Admin'}
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      color: isDark ? '#F1F5F9' : '#172033',
+                      display: 'block',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {user?.firstName ? user.firstName : 'Admin'}
                   </span>
-                  <span style={{ fontSize: '0.6875rem', color: isDark ? '#94A3B8' : '#8A93A3', display: 'block' }}>
-                    Enterprise Platform
+                  <span
+                    style={{
+                      fontSize: '0.625rem',
+                      color: isDark ? '#94A3B8' : '#8A93A3',
+                      display: 'block',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      lineHeight: 1.2,
+                      marginTop: 1,
+                    }}
+                  >
+                    {language === 'hi' ? 'सुपर व्यवस्थापक' : 'Enterprise'}
                   </span>
                 </div>
               </div>
@@ -652,9 +653,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 type="button"
                 onClick={onLogout}
                 style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 8,
+                  width: 28,
+                  height: 28,
+                  minWidth: 28,
+                  borderRadius: 6,
                   border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',
                   backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : '#F8FAFC',
                   color: isDark ? '#94A3B8' : '#5F6878',
@@ -677,7 +679,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 }}
                 title={language === 'hi' ? 'लॉगआउट' : 'Logout'}
               >
-                <LogOut size={16} />
+                <LogOut size={14} />
               </button>
             </>
           ) : (

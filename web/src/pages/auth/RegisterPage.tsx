@@ -571,7 +571,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
     <AuthShell
       backButtonId="register-back-to-home-btn"
       onNavigate={onNavigate}
-      maxWidth={step === 'OTP' ? 480 : 1200}
+      maxWidth={step === 'OTP' ? 480 : 500}
       showcaseHero={
         step === 'FORM' ? (
           <RegisterShowcaseHero

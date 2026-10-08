@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Download, FileText, FileSpreadsheet, Code2, Printer, Check, Copy, ChevronDown } from 'lucide-react';
 import { useToast } from './ToastContext.js';
 
@@ -74,38 +75,65 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
 
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { showToast } = useToast();
 
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
+  const [menuCoords, setMenuCoords] = useState<{ top: number; left?: number; right?: number; openUpwards: boolean }>({
+    top: 0,
+    openUpwards: false,
+  });
+
+  const updateMenuPosition = () => {
+    if (!triggerRef.current) return;
+    const rect = triggerRef.current.getBoundingClientRect();
+    const dropdownHeight = 220;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const openUpwards = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
+
+    const top = openUpwards
+      ? Math.max(8, rect.top - dropdownHeight - 4)
+      : Math.min(window.innerHeight - dropdownHeight - 8, rect.bottom + 4);
+
+    if (align === 'right') {
+      const right = Math.max(8, window.innerWidth - rect.right);
+      setMenuCoords({ top, right, openUpwards });
+    } else {
+      const left = Math.max(8, rect.left);
+      setMenuCoords({ top, left, openUpwards });
     }
-    setIsOpen(true);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setIsOpen(false);
-    }, 280);
+  const toggleMenu = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    updateMenuPosition();
+    setIsOpen((prev) => !prev);
   };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(target) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(target)
+      ) {
         setIsOpen(false);
       }
     };
     if (isOpen) {
+      updateMenuPosition();
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('scroll', updateMenuPosition, true);
+      window.addEventListener('resize', updateMenuPosition);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      window.removeEventListener('scroll', updateMenuPosition, true);
+      window.removeEventListener('resize', updateMenuPosition);
     };
-  }, [isOpen]);
+  }, [isOpen, align]);
 
   const handleCopyId = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -303,17 +331,16 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
   };
 
   // Transaction ID click/hover mode
+  // Transaction ID click mode
   if (variant === 'transaction-id') {
     const rawId = invoiceData.transactionId || invoiceData.invoiceId || 'TXN-001';
     const cleanDisplayId = formatEnterpriseTxId(rawId);
     return (
-      <div
-        ref={menuRef}
-        style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <span
+      <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+        <button
+          ref={triggerRef as any}
+          type="button"
+          className="sh-txn-format-btn"
           style={{
             fontSize: '0.76rem',
             fontWeight: 700,
@@ -329,9 +356,11 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             alignItems: 'center',
             gap: 6,
             letterSpacing: '0.02em',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
           }}
-          onClick={() => setIsOpen((prev) => !prev)}
-          title={`Click to open receipt formats or copy ID`}
+          onClick={toggleMenu}
+          title="Click to open receipt formats or copy ID"
         >
           <span>{cleanDisplayId}</span>
           <span
@@ -342,19 +371,19 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             {copied ? <Check size={12} color="#10B981" /> : <Copy size={11} style={{ opacity: 0.65 }} />}
           </span>
           <ChevronDown size={11} style={{ opacity: 0.6 }} />
-        </span>
+        </button>
 
-        {isOpen && (
+        {isOpen && typeof document !== 'undefined' && createPortal(
           <div
+            ref={menuRef}
             style={{
-              position: 'absolute',
-              top: '100%',
-              left: 0,
-              zIndex: 9999,
-              paddingTop: 6, // zero-gap bridge
+              position: 'fixed',
+              top: menuCoords.top,
+              ...(menuCoords.right !== undefined ? { right: menuCoords.right } : { left: menuCoords.left }),
+              zIndex: 99999,
+              paddingTop: menuCoords.openUpwards ? 0 : 4,
+              paddingBottom: menuCoords.openUpwards ? 4 : 0,
             }}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
           >
             <div
               style={{
@@ -364,8 +393,8 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
                 borderRadius: 12,
                 padding: '6px',
                 boxShadow: isDark
-                  ? '0 10px 25px -5px rgba(0, 0, 0, 0.7)'
-                  : '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
+                  ? '0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 16px -4px rgba(0,0,0,0.5)'
+                  : '0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08)',
               }}
             >
               <div
@@ -460,7 +489,8 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
                 <span>Audit Payload (JSON)</span>
               </button>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </div>
     );
@@ -468,15 +498,11 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
 
   // Standard Button / Dropdown mode
   return (
-    <div
-      ref={menuRef}
-      style={{ position: 'relative', display: 'inline-block' }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
+    <div style={{ position: 'relative', display: 'inline-block' }}>
       <button
+        ref={triggerRef as any}
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggleMenu}
         style={{
           padding: compact ? '5px 9px' : '8px 14px',
           borderRadius: compact ? 7 : 10,
@@ -508,17 +534,17 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
         <ChevronDown size={12} style={{ opacity: 0.7 }} />
       </button>
 
-      {isOpen && (
+      {isOpen && typeof document !== 'undefined' && createPortal(
         <div
+          ref={menuRef}
           style={{
-            position: 'absolute',
-            top: '100%',
-            [align === 'right' ? 'right' : 'left']: 0,
-            zIndex: 9999,
-            paddingTop: 6, // zero-gap bridge
+            position: 'fixed',
+            top: menuCoords.top,
+            ...(menuCoords.right !== undefined ? { right: menuCoords.right } : { left: menuCoords.left }),
+            zIndex: 99999,
+            paddingTop: menuCoords.openUpwards ? 0 : 4,
+            paddingBottom: menuCoords.openUpwards ? 4 : 0,
           }}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
         >
           <div
             style={{
@@ -665,7 +691,8 @@ export const InvoiceDownloadMenu: React.FC<InvoiceDownloadMenuProps> = ({
             <span>Thermal / Quick Print</span>
           </button>
         </div>
-      </div>
+      </div>,
+      document.body
     )}
   </div>
 );

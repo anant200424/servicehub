@@ -53,7 +53,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
   const bookingColumns: ColumnDef<any>[] = useMemo(() => [
     {
       header: 'Order Ref',
-      width: '13%',
+      width: '14%',
       render: (b) => (
         <InvoiceDownloadMenu
           variant="transaction-id"
@@ -64,7 +64,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
     },
     {
       header: 'Customer',
-      width: '21%',
+      width: '19%',
       render: (b, index) => {
         const initials = `${(b.customerId?.firstName || 'C')[0]}${(b.customerId?.lastName || '')[0] || ''}`.toUpperCase();
         const colors = [
@@ -114,7 +114,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
     },
     {
       header: 'Service',
-      width: '21%',
+      width: '19%',
       render: (b) => (
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 600, color: isDark ? '#F1F5F9' : '#1E293B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.serviceId?.name || 'Home Service'}</div>
@@ -138,7 +138,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
     },
     {
       header: 'Amount',
-      width: '9%',
+      width: '8%',
       render: (b) => (
         <span style={{ fontWeight: 800, color: isDark ? '#F8FAFC' : '#0F172A' }}>
           ₹{(b.totalPrice || b.amount || 499).toLocaleString('en-IN')}
@@ -147,7 +147,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
     },
     {
       header: 'Status',
-      width: '11%',
+      width: '10%',
       render: (b) => {
         const s = (b.status || 'PENDING').toUpperCase();
         if (s === 'COMPLETED' || s === 'ACTIVE') {
@@ -233,7 +233,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
     {
       header: 'Actions',
       align: 'right',
-      width: '12%',
+      width: '17%',
       render: (b) => (
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, justifyContent: 'flex-end', whiteSpace: 'nowrap' }}>
           <InvoiceDownloadMenu
@@ -383,7 +383,7 @@ export const AdminBookingsTab: React.FC<AdminBookingsTabProps> = ({
               background: 'transparent',
               borderRadius: 8,
             }}
-            tableStyle={{ width: '100%', tableLayout: 'fixed' }}
+            tableStyle={{ width: '100%', minWidth: 980, tableLayout: 'fixed' }}
             headerRowStyle={{
               background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#F8FAFC',
               borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E9ECF1',

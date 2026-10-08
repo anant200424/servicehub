@@ -558,7 +558,15 @@ export const AdminCatalogTab: React.FC<AdminCatalogTabProps> = ({
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, justifyContent: 'flex-end', whiteSpace: 'nowrap', flexShrink: 0 }}>
             <button
               type="button"
-              onClick={() => onUpdatePrice(id, srv.basePrice)}
+              onClick={() => {
+                const newPriceStr = window.prompt(`Update Base Price for "${srv.name}":`, String(srv.basePrice || 499));
+                if (newPriceStr !== null) {
+                  const parsed = parseInt(newPriceStr.replace(/[^0-9]/g, ''), 10);
+                  if (!isNaN(parsed) && parsed > 0) {
+                    onUpdatePrice(id, parsed);
+                  }
+                }
+              }}
               title="Edit Base Price"
               style={{
                 display: 'inline-flex',

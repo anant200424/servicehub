@@ -20,7 +20,7 @@ export const RegisterProgressHeader: React.FC<RegisterProgressHeaderProps> = ({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 12,
-        marginBottom: 24,
+        marginBottom: 14,
       }}
     >
       {/* Step 1: Account */}

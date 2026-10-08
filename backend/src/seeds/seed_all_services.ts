@@ -114,7 +114,7 @@ const SERVICES_DATA = [
     description: 'Compressor relay replacement, capillary tube flushing, thermostat calibration, and magnetic door gasket sealing.',
     durationMinutes: 90,
     basePrice: 1149,
-    imageUrl: '/services/appliance.jpg',
+    imageUrl: '/services/appliance-fridge.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -123,7 +123,7 @@ const SERVICES_DATA = [
     description: 'Motor belt adjustment, drain pump unclogging, spider arm inspection, and high-temp descaling wash.',
     durationMinutes: 75,
     basePrice: 799,
-    imageUrl: '/services/appliance.jpg',
+    imageUrl: '/services/appliance-washing.jpg',
   },
 
   // Deep Cleaning
@@ -134,7 +134,7 @@ const SERVICES_DATA = [
     description: 'Intensive mechanized scrubbing, bathroom acid-free descaling, kitchen grease removal, balcony wash, and floor buffing.',
     durationMinutes: 180,
     basePrice: 1499,
-    imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -143,7 +143,7 @@ const SERVICES_DATA = [
     description: 'Baffle filter ultrasonic cleaning, stove oil carbonization removal, exhaust fan wash, tile scrub, and granite slab buffing.',
     durationMinutes: 120,
     basePrice: 1249,
-    imageUrl: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning-kitchen.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -152,7 +152,7 @@ const SERVICES_DATA = [
     description: 'Anti-calc descaling on wall tiles, shower enclosure limescale removal, mirror buffing, and hospital-grade commode sanitization.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning-bathroom.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -161,7 +161,7 @@ const SERVICES_DATA = [
     description: 'High-power dry vacuum extraction, organic active foam injection, stain scrubbing, and 95% moisture extraction.',
     durationMinutes: 90,
     basePrice: 899,
-    imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning-sofa.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -170,7 +170,7 @@ const SERVICES_DATA = [
     description: 'High-pressure water jet railing wash, pigeon mess disinfection, sliding window track cleaning, and streak-free buffing.',
     durationMinutes: 45,
     basePrice: 449,
-    imageUrl: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning-balcony.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -179,7 +179,7 @@ const SERVICES_DATA = [
     description: 'Rotary scrubbing machine disc cleaning, crystallized wax polishing, hard water stain removal, and glossy sealant.',
     durationMinutes: 150,
     basePrice: 1699,
-    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/cleaning-floor.jpg',
   },
 
   // Electrical
@@ -199,7 +199,7 @@ const SERVICES_DATA = [
     description: 'Thermal imaging camera scan of main distribution box, earth leakage breaker testing, load balancing, and hazard report.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/electrical-audit.jpg',
   },
   {
     catSlug: 'electrician',
@@ -208,7 +208,7 @@ const SERVICES_DATA = [
     description: 'Heavy-duty trolley assembly, pure copper terminal lug crimping, acid gravity check, and bypass switch calibration.',
     durationMinutes: 75,
     basePrice: 799,
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/electrical-inverter.jpg',
   },
   {
     catSlug: 'electrician',
@@ -246,7 +246,7 @@ const SERVICES_DATA = [
     description: 'Motorized rotating steel snake auger clearing, heavy grease dissolution compound, and waste line sanitization.',
     durationMinutes: 45,
     basePrice: 649,
-    imageUrl: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/plumbing-drain.jpg',
   },
   {
     catSlug: 'plumbing',
@@ -293,7 +293,7 @@ const SERVICES_DATA = [
     description: 'Bespoke fade & scissor haircut, hot towel steaming, razor sharp cheek line trimming, and argan beard oil styling.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: '/services/grooming-beard.jpg',
   },
   {
     catSlug: 'haircut-grooming',

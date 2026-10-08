@@ -33,7 +33,7 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
   ];
 
   const svgWidth = 800;
-  const svgHeight = 170;
+  const svgHeight = 175;
   const paddingLeft = 44;
   const paddingRight = 44;
   const usableWidth = svgWidth - paddingLeft - paddingRight;
@@ -41,12 +41,12 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
   const points = rawData.map((d, i) => {
     const x = paddingLeft + (i / (rawData.length - 1)) * usableWidth;
     const rawY = kpiChartMode === 'REVENUE' ? d.yRev : kpiChartMode === 'COMMISSION' ? d.yCut : d.yVol;
-    const y = 14 + (rawY / 196) * 118;
+    const y = 20 + (rawY / 196) * 114;
     const displayVal = kpiChartMode === 'REVENUE' ? `₹${(d.gmv / 100000).toFixed(1)}L` : kpiChartMode === 'COMMISSION' ? `₹${(d.cut / 1000).toFixed(0)}k` : `${d.volume}`;
     return { ...d, x, y, displayVal };
   });
 
-  const primaryColor = kpiChartMode === 'REVENUE' ? '#E91E63' : kpiChartMode === 'COMMISSION' ? '#2563EB' : '#16A34A';
+  const primaryColor = kpiChartMode === 'REVENUE' ? '#E11D48' : kpiChartMode === 'COMMISSION' ? '#2563EB' : '#16A34A';
 
   // Smooth cubic bezier SVG path
   let pathD = `M ${points[0].x} ${points[0].y}`;
@@ -57,33 +57,37 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
     pathD += ` C ${mx} ${curr.y}, ${mx} ${next.y}, ${next.x} ${next.y}`;
   }
 
-  const baselineY = 138;
+  const baselineY = 142;
   const areaD = `${pathD} L ${points[points.length - 1].x} ${baselineY} L ${points[0].x} ${baselineY} Z`;
 
   return (
-    <div style={{ position: 'relative', width: '100%', maxHeight: 165, marginBottom: 4, overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: '100%', maxHeight: 175, marginBottom: 2, overflow: 'visible' }}>
       <svg
         viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-        style={{ width: '100%', height: 'auto', maxHeight: 165, display: 'block', overflow: 'hidden' }}
+        style={{ width: '100%', height: 'auto', maxHeight: 175, display: 'block', overflow: 'visible' }}
         preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id="kpiBigAreaGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={primaryColor} stopOpacity="0.08" />
-            <stop offset="85%" stopColor={primaryColor} stopOpacity="0.0" />
+            <stop offset="0%" stopColor={primaryColor} stopOpacity={isDark ? "0.28" : "0.16"} />
+            <stop offset="60%" stopColor={primaryColor} stopOpacity={isDark ? "0.08" : "0.04"} />
             <stop offset="100%" stopColor={primaryColor} stopOpacity="0.0" />
           </linearGradient>
+
+          <filter id="kpiGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor={primaryColor} floodOpacity="0.35" />
+          </filter>
         </defs>
 
         {/* Horizontal Gridlines */}
-        {[25, 55, 85, 115, baselineY].map((gy, idx) => (
+        {[26, 55, 84, 113, baselineY].map((gy, idx) => (
           <line
             key={idx}
             x1={paddingLeft}
             y1={gy}
             x2={svgWidth - paddingRight}
             y2={gy}
-            stroke={isDark ? 'rgba(255, 255, 255, 0.06)' : '#F1F5F9'}
+            stroke={isDark ? 'rgba(255, 255, 255, 0.06)' : '#E2E8F0'}
             strokeWidth="1"
             strokeDasharray={gy === baselineY ? 'none' : '3 3'}
           />
@@ -97,10 +101,25 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
           d={pathD}
           fill="none"
           stroke={primaryColor}
-          strokeWidth="2.5"
+          strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
+          filter="url(#kpiGlow)"
         />
+
+        {/* Vertical Crosshair Guide for Hovered Point */}
+        {kpiHoveredIndex !== null && (
+          <line
+            x1={points[kpiHoveredIndex].x}
+            y1={20}
+            x2={points[kpiHoveredIndex].x}
+            y2={baselineY}
+            stroke={primaryColor}
+            strokeWidth="1"
+            strokeDasharray="3 3"
+            opacity="0.5"
+          />
+        )}
 
         {/* Plot Points, Hover Slices & Labels */}
         {points.map((pt, idx) => {
@@ -116,52 +135,74 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
               style={{ cursor: 'pointer' }}
             >
               {/* Invisible Click & Hover Slice */}
-              <rect x={pt.x - 24} y="15" width="48" height={baselineY - 10} fill="transparent" />
+              <rect x={pt.x - 22} y="15" width="44" height={baselineY - 10} fill="transparent" />
 
               {/* Point Circle */}
               <circle
                 cx={pt.x}
                 cy={pt.y}
-                r={isSelected ? 5.5 : isHovered ? 5.5 : 3.5}
+                r={isSelected ? 6 : isHovered ? 5.5 : 3.5}
                 fill={isDark ? '#0F172A' : '#FFFFFF'}
                 stroke={primaryColor}
                 strokeWidth={isSelected || isHovered ? 3 : 2}
                 style={{ transition: 'all 0.16s ease' }}
               />
 
+              {/* Floating Value Pill Badge on Active / Hovered Point */}
+              {(isSelected || isHovered) && (
+                <g style={{ transition: 'all 0.18s ease' }}>
+                  <rect
+                    x={pt.x - 20}
+                    y={Math.max(4, pt.y - 24)}
+                    width="40"
+                    height="17"
+                    rx="4"
+                    fill={primaryColor}
+                    filter="drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2))"
+                  />
+                  <polygon
+                    points={`${pt.x - 3},${Math.max(4, pt.y - 24) + 17} ${pt.x + 3},${Math.max(4, pt.y - 24) + 17} ${pt.x},${Math.max(4, pt.y - 24) + 20}`}
+                    fill={primaryColor}
+                  />
+                  <text
+                    x={pt.x}
+                    y={Math.max(4, pt.y - 24) + 12}
+                    textAnchor="middle"
+                    fontSize="9.5"
+                    fontWeight="800"
+                    fill="#FFFFFF"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                    letterSpacing="-0.02em"
+                  >
+                    {pt.displayVal}
+                  </text>
+                </g>
+              )}
+
               {/* Month Label */}
               <text
                 x={pt.x}
-                y={156}
+                y={158}
                 textAnchor="middle"
                 fontSize="10"
-                fontWeight={isSelected ? 700 : isHovered ? 700 : 500}
-                fill={isSelected ? primaryColor : isHovered ? primaryColor : (isDark ? '#94A3B8' : '#64748B')}
+                fontWeight={isSelected ? 800 : isHovered ? 700 : 500}
+                fill={
+                  isSelected
+                    ? primaryColor
+                    : isHovered
+                    ? (isDark ? '#F8FAFC' : '#0F172A')
+                    : (isDark ? '#94A3B8' : '#64748B')
+                }
                 fontFamily="system-ui, -apple-system, sans-serif"
               >
                 {pt.month}
               </text>
-
-              {/* Floating Value Tag on Hover/Selected */}
-              {(isSelected || isHovered) && (
-                <text
-                  x={pt.x}
-                  y={pt.y - 10}
-                  textAnchor="middle"
-                  fontSize="9.5"
-                  fontWeight="700"
-                  fill={isDark ? '#F1F5F9' : '#0F172A'}
-                  fontFamily="system-ui, -apple-system, sans-serif"
-                >
-                  {pt.displayVal}
-                </text>
-              )}
             </g>
           );
         })}
       </svg>
 
-      {/* Active Hover Floating Tooltip */}
+      {/* Active Hover Floating Glassmorphic Tooltip */}
       {kpiHoveredIndex !== null && (
         <div
           style={{
@@ -169,37 +210,47 @@ export const VelocitySplineChart: React.FC<VelocitySplineChartProps> = ({
             left: `${Math.max(12, Math.min(88, (points[kpiHoveredIndex].x / svgWidth) * 100))}%`,
             top: `${(points[kpiHoveredIndex].y / svgHeight) * 100}%`,
             transform: 'translate(-50%, -125%)',
-            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.98)',
-            backdropFilter: 'blur(10px)',
+            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.97)',
+            backdropFilter: 'blur(12px)',
             padding: '10px 14px',
             borderRadius: 10,
-            border: isDark ? '1px solid #1E293B' : '1px solid #E9ECF1',
-            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
+            border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid #E2E8F0',
+            boxShadow: isDark
+              ? '0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4)'
+              : '0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04)',
             pointerEvents: 'none',
-            zIndex: 30,
-            minWidth: 180,
+            zIndex: 40,
+            minWidth: 190,
             boxSizing: 'border-box',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: primaryColor, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: primaryColor, letterSpacing: '-0.01em' }}>
               {points[kpiHoveredIndex].month} Snapshot
             </span>
           </div>
-          <div style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Gross GMV:</span>
-            <strong style={{ color: '#16A34A', fontWeight: 700 }}>₹{points[kpiHoveredIndex].gmv.toLocaleString('en-IN')}</strong>
+          <div style={{ fontSize: '0.76rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 3 }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Gross GMV:</span>
+            <strong style={{ color: isDark ? '#F8FAFC' : '#0F172A', fontWeight: 700 }}>
+              ₹{(points[kpiHoveredIndex].gmv / 100000).toFixed(2)} Lakhs
+            </strong>
           </div>
-          <div style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 2 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Platform Cut (15%):</span>
-            <strong style={{ color: '#2563EB', fontWeight: 700 }}>₹{points[kpiHoveredIndex].cut.toLocaleString('en-IN')}</strong>
+          <div style={{ fontSize: '0.76rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 3 }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Platform Cut (15%):</span>
+            <strong style={{ color: '#16A34A', fontWeight: 700 }}>
+              ₹{(points[kpiHoveredIndex].cut / 1000).toFixed(1)}k
+            </strong>
           </div>
-          <div style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 2 }}>
-            <span style={{ color: isDark ? '#94A3B8' : '#5F6878' }}>Orders:</span>
-            <strong style={{ color: '#E91E63', fontWeight: 700 }}>{points[kpiHoveredIndex].volume}</strong>
+          <div style={{ fontSize: '0.74rem', display: 'flex', justifyContent: 'space-between', gap: 12, paddingTop: 4, borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #F1F5F9' }}>
+            <span style={{ color: isDark ? '#94A3B8' : '#64748B' }}>Completed Jobs:</span>
+            <strong style={{ color: isDark ? '#38BDF8' : '#0284C7', fontWeight: 600 }}>
+              {points[kpiHoveredIndex].volume} orders
+            </strong>
           </div>
         </div>
       )}
     </div>
   );
 };
+
+export default VelocitySplineChart;

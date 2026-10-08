@@ -71,10 +71,10 @@ export const CustomerSettingsTab: React.FC<CustomerSettingsTabProps> = ({
   const [paymentPreference, setPaymentPreference] = useState<'WALLET' | 'UPI' | 'CARD'>('WALLET');
   const [settingsFilterTab, setSettingsFilterTab] = useState<SettingsFilterKey>('ALL');
 
-  const displayName = `${user?.firstName || 'Alex'} ${user?.lastName || 'Morgan'}`.trim();
-  const displayEmail = user?.email || 'alex.morgan@servicehub.com';
-  const displayPhone = user?.phone || '+91 98765 43210';
-  const initials = `${(user?.firstName || 'Alex')[0]}${(user?.lastName || 'Morgan')[0]}`.toUpperCase();
+  const displayName = `${user?.firstName || 'Alex'} ${user?.lastName || 'Johnson'}`.trim();
+  const displayEmail = user?.email || 'alex@servicehub.com';
+  const displayPhone = user?.phone || '+91 98765 43212';
+  const initials = `${(user?.firstName || 'Alex')[0]}${(user?.lastName || 'Johnson')[0]}`.toUpperCase();
   const defaultAddr = savedAddresses.find((a) => a.isDefault) || savedAddresses[0];
 
   const handleExportClientData = () => {

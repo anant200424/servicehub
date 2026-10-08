@@ -184,7 +184,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
       // High-standard curated verified fleet surrounding active coordinates
       const fallbackFleet: NearbyProviderItem[] = [
         {
-          id: 'sp_fleet_01',
+          id: '6abcaea47e2f8b511ac005ee',
           name: 'Rajesh Sharma',
           businessName: 'Sharma Technical Solutions',
           avatar: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=160&q=80',
@@ -199,7 +199,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           vehicle: 'Rapid Service Van (Diagnostic Kit Ready)',
         },
         {
-          id: 'sp_fleet_02',
+          id: '6abcaea47e2f8b511ac005e8',
           name: 'Sunil Verma',
           businessName: 'Apex Home Systems',
           avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
@@ -214,7 +214,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           vehicle: 'Express Mobile Unit (OEM Genuine Parts)',
         },
         {
-          id: 'sp_fleet_03',
+          id: '6abcaea47e2f8b511ac005de',
           name: 'Vikram Joshi',
           businessName: 'Urban Precision Care',
           avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
@@ -229,7 +229,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           vehicle: 'Two-Wheeler Quick-Response Kit',
         },
         {
-          id: 'sp_fleet_04',
+          id: '6abcaea47e2f8b511ac005dc',
           name: 'Manoj Kumar',
           businessName: 'Prime Doorstep Services',
           avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80',

@@ -4215,6 +4215,12 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   color: #FDA4AF;
 }
 
+@media (min-width: 1024px) {
+  .sh-dashboard-hamburger.sh-desktop-hide-when-expanded {
+    display: none !important;
+  }
+}
+
 /* Mobile Off-Canvas Drawer Backdrop */
 .sh-dashboard-drawer-backdrop {
   position: fixed;
@@ -6062,62 +6068,84 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-register-main-title {
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-weight: 800;
   color: var(--sh-text-primary);
   letter-spacing: -0.025em;
-  margin: 0 0 6px 0;
-  line-height: 1.25;
+  margin: 0 0 3px 0;
+  line-height: 1.2;
 }
 
 .sh-register-main-subtitle {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--sh-text-secondary);
   margin: 0 auto;
-  max-width: 460px;
-  line-height: 1.5;
+  max-width: 440px;
+  line-height: 1.4;
 }
 
 /* Professional Account Type Selection */
+.sh-role-selector-header {
+  margin-bottom: 6px;
+}
+
+.sh-role-selector-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sh-text-secondary);
+}
+
 .sh-register-role-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .sh-register-role-card {
   border: 1.5px solid var(--sh-border);
   border-radius: 12px;
   background: var(--sh-bg-surface);
-  padding: 12px 14px;
+  padding: 8px 10px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   outline: none;
   position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .sh-register-role-card:hover {
-  border-color: var(--sh-text-muted);
+  border-color: var(--sh-primary-border);
   background: var(--sh-bg-canvas);
 }
 
 .sh-register-role-card.active {
   border-color: var(--sh-primary);
-  background: var(--sh-primary-light);
+  background: rgba(225, 29, 72, 0.04);
+  box-shadow: 0 0 0 1px var(--sh-primary-border);
+}
+
+[data-theme="dark"] .sh-register-role-card.active {
+  background: rgba(225, 29, 72, 0.1);
 }
 
 .sh-register-role-card:focus-visible {
   box-shadow: 0 0 0 2px var(--sh-primary-border);
 }
 
+.sh-register-role-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
 .sh-register-role-icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -6125,7 +6153,7 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   flex-shrink: 0;
   background: var(--sh-bg-canvas);
   color: var(--sh-text-muted);
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .sh-register-role-card.active .sh-register-role-icon {
@@ -6138,25 +6166,64 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   min-width: 0;
 }
 
-.sh-register-role-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--sh-text-primary);
-  display: block;
-  line-height: 1.25;
+.sh-register-role-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
-.sh-register-role-desc {
-  font-size: 0.72rem;
-  color: var(--sh-text-secondary);
-  display: block;
-  margin-top: 2px;
+.sh-register-role-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sh-text-primary);
   line-height: 1.2;
 }
 
+.sh-register-role-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.sh-register-role-badge.customer {
+  background: rgba(225, 29, 72, 0.1);
+  color: #E11D48;
+}
+
+.sh-register-role-badge.provider {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+[data-theme="dark"] .sh-register-role-badge.customer {
+  background: rgba(244, 63, 94, 0.2);
+  color: #FB7185;
+}
+
+[data-theme="dark"] .sh-register-role-badge.provider {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+}
+
+.sh-register-role-desc {
+  font-size: 0.68rem;
+  color: var(--sh-text-secondary);
+  display: block;
+  margin-top: 1px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .sh-register-role-dot {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: 1.5px solid var(--sh-border);
   background: var(--sh-bg-surface);
@@ -6165,7 +6232,7 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   justify-content: center;
   flex-shrink: 0;
   margin-left: auto;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .sh-register-role-card.active .sh-register-role-dot {
@@ -6175,12 +6242,12 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 
 .sh-register-role-dot::after {
   content: '';
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: #FFFFFF;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.18s ease;
 }
 
 .sh-register-role-card.active .sh-register-role-dot::after {
@@ -6191,8 +6258,32 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 .sh-register-grid-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 2px;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.sh-register-form-container .sh-form-group {
+  margin-bottom: 8px;
+}
+
+.sh-register-form-container .sh-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--sh-text-primary);
+}
+
+.sh-register-form-container .sh-input {
+  height: 38px;
+  font-size: 0.84rem;
+  padding: 0 10px;
+  border-radius: 8px;
+  border-color: var(--sh-border);
+}
+
+.sh-register-form-container .sh-input:focus {
+  border-color: var(--sh-primary);
+  box-shadow: 0 0 0 2px var(--sh-primary-border);
 }
 
 /* Phone input addon */
@@ -6200,18 +6291,19 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   display: flex;
   align-items: stretch;
   width: 100%;
+  height: 38px;
 }
 
 .sh-phone-prefix-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: 5px;
+  padding: 0 10px;
   background: var(--sh-bg-canvas);
   border: 1px solid var(--sh-border);
   border-right: none;
-  border-radius: var(--sh-radius-md) 0 0 var(--sh-radius-md);
-  font-size: 0.84rem;
+  border-radius: 8px 0 0 8px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--sh-text-primary);
   user-select: none;
@@ -6219,47 +6311,51 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-phone-input-wrapper .sh-phone-input {
-  border-radius: 0 var(--sh-radius-md) var(--sh-radius-md) 0 !important;
+  height: 38px;
+  border-radius: 0 8px 8px 0 !important;
 }
 
 .sh-phone-input-wrapper .sh-phone-input:focus {
   z-index: 1;
 }
 
-/* Password Strength Meter */
-.sh-pwd-meter-v2 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 6px;
+/* Compact Password Strength Meter */
+.sh-pwd-meter-wrapper {
+  margin-top: 1px;
   margin-bottom: 8px;
 }
 
+.sh-pwd-meter-v2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
 .sh-pwd-meter-v2-bar {
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
   background: var(--sh-border);
-  transition: background-color 0.25s ease;
+  transition: background-color 0.2s ease;
 }
 
 .sh-pwd-criteria-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 4px;
 }
 
 .sh-pwd-criteria-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  padding: 3px 8px;
+  gap: 3px;
+  font-size: 0.67rem;
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--sh-bg-canvas);
   color: var(--sh-text-muted);
   border: 1px solid var(--sh-border);
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .sh-pwd-criteria-pill.met {
@@ -6277,21 +6373,21 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 
 /* Terms Group */
 .sh-register-terms-group {
-  margin: 14px 0 20px 0;
+  margin: 8px 0 10px 0;
 }
 
-/* Create Account & Login Submit Button - Disabled & Enabled States */
+/* Create Account Submit Button - Disabled & Enabled States */
 .sh-register-submit-btn,
 .sh-login-submit-btn {
-  height: 46px;
+  height: 42px;
   font-weight: 700;
-  font-size: 0.9375rem;
-  border-radius: var(--sh-radius-md);
+  font-size: 0.875rem;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .sh-register-submit-btn:disabled,
@@ -6304,23 +6400,22 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   box-shadow: none !important;
   cursor: not-allowed !important;
   pointer-events: auto !important;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .sh-register-submit-btn:not(:disabled),
 .sh-login-submit-btn:not(:disabled) {
-  background-color: var(--sh-primary) !important;
+  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%) !important;
   color: #FFFFFF !important;
-  border: 1px solid var(--sh-primary) !important;
-  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25) !important;
+  border: 1px solid #E11D48 !important;
+  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.28) !important;
   cursor: pointer;
 }
 
 .sh-register-submit-btn:not(:disabled):hover,
 .sh-login-submit-btn:not(:disabled):hover {
-  background-color: var(--sh-primary-hover) !important;
-  border-color: var(--sh-primary-hover) !important;
-  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35) !important;
+  background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%) !important;
+  box-shadow: 0 5px 16px rgba(225, 29, 72, 0.38) !important;
   transform: translateY(-1px);
 }
 
@@ -6331,51 +6426,58 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 
 /* Restrained Trust Note */
 .sh-register-trust-note {
-  margin-top: 14px;
+  margin-top: 8px;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--sh-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   user-select: none;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 600px) {
-  .sh-register-card {
-    padding: 24px 18px;
-    border-radius: 14px;
-  }
-  .sh-register-grid-2col {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .sh-register-role-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .sh-register-main-title {
-    font-size: 1.35rem;
-  }
+.sh-register-footer-nav {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sh-border);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--sh-text-secondary);
+}
+
+.sh-register-signin-btn {
+  background: none;
+  border: none;
+  color: var(--sh-primary);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 0.8125rem;
+  transition: opacity 0.15s ease;
+}
+
+.sh-register-signin-btn:hover {
+  opacity: 0.85;
+  text-decoration: underline;
 }
 
 /* ===================================================================
-   PRODUCTION SWIGGY/UC-GRADE AUTH SPLIT LAYOUT & SHOWCASE HERO
+   SWIGGY / URBAN COMPANY GRADE SPLIT LAYOUT & HERO SHOWCASE
    =================================================================== */
 .sh-auth-main-area.is-split-layout {
-  padding: 40px 24px;
-  align-items: flex-start;
+  padding: 24px 20px;
+  align-items: center;
+  justify-content: center;
   min-height: calc(100vh - 128px);
 }
 
 .sh-auth-split-layout-container {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-  max-width: 1200px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 480px);
+  gap: 36px;
+  align-items: center;
+  max-width: 1060px;
   width: 100%;
   margin: 0 auto;
 }
@@ -6383,8 +6485,6 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 .sh-auth-split-showcase-aside {
   display: flex;
   flex-direction: column;
-  position: sticky;
-  top: 84px;
 }
 
 .sh-auth-split-form-wrapper {
@@ -6393,16 +6493,16 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-auth-split-card {
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
   border: 1px solid var(--sh-border);
-  border-radius: 20px;
-  padding: 32px 36px;
+  border-radius: 16px;
+  padding: 18px 24px;
   background: var(--sh-bg-surface);
 }
 
 [data-theme="dark"] .sh-auth-split-card {
-  box-shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.7);
-  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
   background: #111827;
 }
 
@@ -6410,26 +6510,26 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 .sh-register-showcase-container {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 6px 0;
+  gap: 14px;
+  padding: 2px 0;
 }
 
 .sh-showcase-hero-header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .sh-showcase-badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 13px;
+  gap: 6px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: rgba(225, 29, 72, 0.08);
   border: 1px solid rgba(225, 29, 72, 0.2);
   color: var(--sh-primary);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   width: fit-content;
   letter-spacing: 0.01em;
@@ -6445,46 +6545,41 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   animation: sh-pulse-sparkle 2.2s infinite ease-in-out;
 }
 
-@keyframes sh-pulse-sparkle {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.18); opacity: 1; }
-}
-
 .sh-showcase-title {
-  font-size: 1.85rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--sh-text-primary);
-  line-height: 1.24;
-  letter-spacing: -0.03em;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
 .sh-showcase-subtitle {
-  font-size: 0.92rem;
+  font-size: 0.83rem;
   color: var(--sh-text-secondary);
-  line-height: 1.6;
+  line-height: 1.45;
   margin: 0;
-  max-width: 520px;
+  max-width: 480px;
 }
 
 /* Key Value Pillars 2x2 Grid */
 .sh-showcase-pillars-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 .sh-showcase-pillar-card {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 13px 14px;
-  border-radius: 14px;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
   background: var(--sh-bg-surface);
   border: 1px solid var(--sh-border);
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 [data-theme="dark"] .sh-showcase-pillar-card {
@@ -6493,15 +6588,15 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-showcase-pillar-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--sh-primary-border);
-  box-shadow: 0 6px 16px -4px rgba(225, 29, 72, 0.12);
+  box-shadow: 0 4px 12px -2px rgba(225, 29, 72, 0.1);
 }
 
 .sh-pillar-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6549,34 +6644,34 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-pillar-text h4 {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--sh-text-primary);
-  margin: 0 0 2px 0;
-  line-height: 1.25;
+  margin: 0 0 1px 0;
+  line-height: 1.2;
 }
 
 .sh-pillar-text p {
-  font-size: 0.73rem;
+  font-size: 0.68rem;
   color: var(--sh-text-secondary);
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 /* Verified Testimonial Card */
 .sh-showcase-testimonial-card {
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.04) 0%, rgba(244, 63, 94, 0.08) 100%);
-  border: 1px solid rgba(225, 29, 72, 0.18);
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.03) 0%, rgba(244, 63, 94, 0.06) 100%);
+  border: 1px solid rgba(225, 29, 72, 0.15);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 [data-theme="dark"] .sh-showcase-testimonial-card {
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.09) 0%, rgba(244, 63, 94, 0.14) 100%);
-  border-color: rgba(244, 63, 94, 0.28);
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.08) 0%, rgba(244, 63, 94, 0.12) 100%);
+  border-color: rgba(244, 63, 94, 0.25);
 }
 
 .sh-testimonial-top {
@@ -6588,25 +6683,25 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 .sh-testimonial-stars {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .sh-testimonial-rating-text {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #D97706;
-  margin-left: 5px;
+  margin-left: 4px;
 }
 
 .sh-verified-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.12);
   color: #059669;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
 }
 
@@ -6616,43 +6711,43 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-testimonial-quote {
-  font-size: 0.8125rem;
+  font-size: 0.76rem;
   font-style: italic;
   color: var(--sh-text-primary);
-  line-height: 1.48;
+  line-height: 1.38;
   margin: 0;
 }
 
 .sh-testimonial-author {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 2px;
+  gap: 8px;
+  margin-top: 1px;
 }
 
 .sh-author-avatar {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--sh-primary);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .sh-author-name {
-  font-size: 0.8125rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--sh-text-primary);
   line-height: 1.2;
 }
 
 .sh-author-meta {
-  font-size: 0.7rem;
+  font-size: 0.67rem;
   color: var(--sh-text-secondary);
   line-height: 1.2;
 }
@@ -6662,10 +6757,10 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
+  padding: 8px 14px;
   background: var(--sh-bg-surface);
   border: 1px solid var(--sh-border);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 [data-theme="dark"] .sh-showcase-stats-strip {
@@ -6681,7 +6776,7 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-stat-value {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 800;
   color: var(--sh-primary);
   line-height: 1.15;
@@ -6689,15 +6784,15 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
 }
 
 .sh-stat-label {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: var(--sh-text-secondary);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .sh-stat-divider {
   width: 1px;
-  height: 24px;
+  height: 18px;
   background-color: var(--sh-border);
 }
 
@@ -6706,90 +6801,73 @@ body:has(.sh-auth-page-wrapper) .sh-chatbot-launcher-container,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 2px 4px;
+  gap: 6px;
+  padding: 1px 2px;
   flex-wrap: wrap;
 }
 
 .sh-security-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
+  gap: 4px;
+  font-size: 0.68rem;
   color: var(--sh-text-muted);
   font-weight: 600;
 }
 
-/* Role Selector Top Row & Badge Enhancements */
-.sh-register-role-card {
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 14px;
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+  .sh-auth-split-layout-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .sh-auth-split-showcase-aside {
+    display: none;
+  }
+  .sh-auth-split-form-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+  }
 }
 
-.sh-register-role-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 8px;
-}
-
-.sh-register-role-badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.sh-register-role-badge.customer {
-  background: rgba(225, 29, 72, 0.1);
-  color: var(--sh-primary);
-}
-
-.sh-register-role-badge.provider {
-  background: rgba(16, 185, 129, 0.1);
-  color: #059669;
-}
-
-[data-theme="dark"] .sh-register-role-badge.customer {
-  background: rgba(244, 63, 94, 0.2);
-  color: #FB7185;
-}
-
-[data-theme="dark"] .sh-register-role-badge.provider {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34D399;
-}
-
-.sh-register-role-card .sh-register-role-dot {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+@media (max-width: 600px) {
+  .sh-auth-split-card {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+  .sh-register-grid-2col {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sh-register-role-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sh-register-main-title {
+    font-size: 1.3rem;
+  }
 }
 
 /* Quick Metro Hub Selector */
 .sh-quick-city-picker {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
-  margin-top: 4px;
-  margin-bottom: 12px;
+  margin-top: 2px;
+  margin-bottom: 6px;
 }
 
 .sh-quick-city-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--sh-text-muted);
 }
 
 .sh-city-chip {
-  padding: 3px 9px;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
   background: var(--sh-bg-canvas);
   border: 1px solid var(--sh-border);
