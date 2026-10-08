@@ -102,79 +102,44 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
 }) => {
   return (
     <div className="sh-register-form-container">
-      {/* Account Type Selector Label */}
-      <div className="sh-role-selector-header">
-        <span className="sh-role-selector-label">
-          {language === 'hi' ? 'आप किस रूप में जुड़ना चाहते हैं?' : 'Who are you joining as?'}
-        </span>
-      </div>
-
-      {/* Account Type Selector (Customer / Provider) */}
+      {/* Modern Segmented Role Switcher (Instagram / Swiggy / Linear style) */}
       <div
         role="radiogroup"
         aria-label={t('auth.account_type', 'Account Type')}
-        className="sh-register-role-grid"
+        className="sh-register-role-segmented"
       >
         <button
           type="button"
           role="radio"
           aria-checked={role === 'CUSTOMER'}
-          className={`sh-register-role-card ${role === 'CUSTOMER' ? 'active' : ''}`}
+          className={`sh-role-tab ${role === 'CUSTOMER' ? 'active' : ''}`}
           onClick={() => {
             setRole('CUSTOMER');
             setFieldErrors({});
           }}
         >
-          <div className="sh-register-role-card-inner">
-            <div className="sh-register-role-icon">
-              <User size={16} />
-            </div>
-            <div className="sh-register-role-content">
-              <div className="sh-register-role-title-row">
-                <span className="sh-register-role-title">
-                  {t('auth.i_am_customer', 'I am a Customer')}
-                </span>
-                <span className="sh-register-role-badge customer">
-                  {language === 'hi' ? '₹200 स्वागत छूट' : '₹200 Welcome Gift'}
-                </span>
-              </div>
-              <span className="sh-register-role-desc">
-                {language === 'hi' ? '30 मिनट में त्वरित होम सेवाएं बुक करें' : 'Book trusted home services in 30 mins'}
-              </span>
-            </div>
-            <div className="sh-register-role-dot" aria-hidden="true" />
-          </div>
+          <User size={15} />
+          <span className="sh-role-tab-text">{t('auth.role_customer', 'Customer')}</span>
+          <span className="sh-role-pill-tag customer">
+            {language === 'hi' ? '₹200 छूट' : '₹200 Gift'}
+          </span>
         </button>
 
         <button
           type="button"
           role="radio"
           aria-checked={role === 'PROVIDER'}
-          className={`sh-register-role-card ${role === 'PROVIDER' ? 'active' : ''}`}
+          className={`sh-role-tab ${role === 'PROVIDER' ? 'active' : ''}`}
           onClick={() => {
             setRole('PROVIDER');
             setFieldErrors({});
           }}
         >
-          <div className="sh-register-role-card-inner">
-            <div className="sh-register-role-icon">
-              <Briefcase size={16} />
-            </div>
-            <div className="sh-register-role-content">
-              <div className="sh-register-role-title-row">
-                <span className="sh-register-role-title">
-                  {t('auth.i_am_partner', 'I am a Service Partner')}
-                </span>
-                <span className="sh-register-role-badge provider">
-                  {language === 'hi' ? '0% कमीशन' : '0% Fee & Weekly Pay'}
-                </span>
-              </div>
-              <span className="sh-register-role-desc">
-                {language === 'hi' ? 'हर माह ₹45,000+ कमाएं व व्यापार बढ़ाएं' : 'Earn ₹45,000+ monthly with direct leads'}
-              </span>
-            </div>
-            <div className="sh-register-role-dot" aria-hidden="true" />
-          </div>
+          <Briefcase size={15} />
+          <span className="sh-role-tab-text">{language === 'hi' ? 'सर्विस पार्टनर' : 'Service Partner'}</span>
+          <span className="sh-role-pill-tag provider">
+            {language === 'hi' ? '0% फीस' : '0% Fee'}
+          </span>
         </button>
       </div>
 
@@ -541,8 +506,8 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
             language === 'hi' ? 'सत्यापन कोड भेजा जा रहा है...' : 'Verifying & Sending OTP...'
           ) : (
             <>
-              <span style={{ fontWeight: 700, letterSpacing: '0.01em' }}>
-                {language === 'hi' ? 'आगे बढ़ें और खाता बनाएं' : 'CONTINUE & CREATE ACCOUNT'}
+              <span style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
+                {language === 'hi' ? 'खाता बनाएं' : 'Create Account'}
               </span>
               <ArrowRight size={16} />
             </>
@@ -551,23 +516,24 @@ export const RegisterFormFields: React.FC<RegisterFormFieldsProps> = ({
 
         {/* Restrained Trust Note */}
         <div className="sh-register-trust-note">
-          <ShieldCheck size={13} style={{ flexShrink: 0, color: 'var(--sh-primary)' }} />
+          <ShieldCheck size={14} style={{ flexShrink: 0, color: 'var(--sh-primary)' }} />
           <span>
             {language === 'hi'
-              ? 'सत्यापित खाता निर्माण • आपकी जानकारी 100% सुरक्षित है'
-              : 'Secure account creation • Your information is protected'}
+              ? 'सुरक्षित खाता निर्माण • 256-बिट SSL सुरक्षा'
+              : '256-bit SSL encrypted • Instant verification'}
           </span>
         </div>
       </form>
 
       {/* Already Have an Account Link */}
       <div className="sh-register-footer-nav">
-        {t('auth.already_have_account', 'Already have an account?')}{' '}
+        <span>{t('auth.already_have_account', 'Already have an account?')}</span>{' '}
         <button
+          type="button"
           onClick={() => onNavigate('login')}
           className="sh-register-signin-btn"
         >
-          {t('auth.login', 'Sign in')}
+          {t('auth.login', 'Log in')}
         </button>
       </div>
     </div>

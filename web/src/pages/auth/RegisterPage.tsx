@@ -16,7 +16,6 @@ import { AuthShell } from '../../components/auth/AuthShell.js';
 import { RegisterProgressHeader } from '../../components/auth/RegisterProgressHeader.js';
 import { RegisterFormFields } from '../../components/auth/RegisterFormFields.js';
 import { RegisterOtpVerification } from '../../components/auth/RegisterOtpVerification.js';
-import { RegisterShowcaseHero } from '../../components/auth/RegisterShowcaseHero.js';
 
 interface RegisterPageProps {
   onNavigate: (route: string, params?: any) => void;
@@ -571,16 +570,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
     <AuthShell
       backButtonId="register-back-to-home-btn"
       onNavigate={onNavigate}
-      maxWidth={step === 'OTP' ? 480 : 500}
-      showcaseHero={
-        step === 'FORM' ? (
-          <RegisterShowcaseHero
-            role={role}
-            language={language}
-            isDark={theme === 'dark'}
-          />
-        ) : undefined
-      }
+      maxWidth={step === 'OTP' ? 440 : 500}
     >
       {/* Clean Auth Card Header */}
       <header className="sh-auth-card-header">
@@ -594,11 +584,11 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             ? t('auth.verify_subtitle', 'Enter the 6-digit verification code sent to your email and phone.')
             : (role === 'CUSTOMER'
                 ? (language === 'hi'
-                    ? 'विश्वसनीय घरेलू सेवाओं के लिए आज ही ServiceHub शुरू करें।'
-                    : 'Start using ServiceHub today for verified home services')
+                    ? 'घरेलू सेवाओं के लिए अपना नया खाता बनाएं'
+                    : 'Sign up to discover and book verified home services')
                 : (language === 'hi'
-                    ? 'पेशेवर नेटवर्क से जुड़ें और अपनी सेवाएं बढ़ाएं।'
-                    : 'Join our professional network and grow your service trade'))}
+                    ? 'सर्विस पार्टनर के रूप में जुड़ें और अपनी कमाई बढ़ाएं'
+                    : 'Join as a verified service partner and grow your earnings'))}
         </p>
       </header>
 

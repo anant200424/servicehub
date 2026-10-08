@@ -110,7 +110,7 @@ export const RegisterProgressHeader: React.FC<RegisterProgressHeaderProps> = ({
             letterSpacing: '-0.01em',
           }}
         >
-          {t('auth.step_email_otp', 'Verify')}
+          {t('auth.step_verify', 'Verification')}
         </span>
       </div>
     </nav>
