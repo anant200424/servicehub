@@ -136,7 +136,9 @@ export function useChatbotHistory({
       formData.append('category', uploadCategory);
 
       const token = sessionStorage.getItem('sh_token') || localStorage.getItem('sh_token');
-      const response = await fetch('http://localhost:5000/api/chatbot/knowledge/upload', {
+      const apiHost = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+      const uploadUrl = apiHost ? `${apiHost}/api/chatbot/knowledge/upload` : '/api/chatbot/knowledge/upload';
+      const response = await fetch(uploadUrl, {
         method: 'POST',
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),

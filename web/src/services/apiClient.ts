@@ -17,7 +17,8 @@ export interface ApiResponse<T = any> {
   };
 }
 
-export const API_BASE_URL = '/api/v1';
+export const RAW_API_HOST = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API_BASE_URL = RAW_API_HOST ? `${RAW_API_HOST}/api/v1` : '/api/v1';
 
 let inMemoryAccessToken: string | null = null;
 let isRefreshing = false;
@@ -57,7 +58,14 @@ export async function apiRequest<T = any>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const url = endpoint.startsWith('/api') ? endpoint : `/api/v1${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
+  let url: string;
+  if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+    url = endpoint;
+  } else if (endpoint.startsWith('/api')) {
+    url = RAW_API_HOST ? `${RAW_API_HOST}${endpoint}` : endpoint;
+  } else {
+    url = `${API_BASE_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
+  }
   const headers = new Headers(options.headers || {});
 
   if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
@@ -118,7 +126,7 @@ export async function apiRequest<T = any>(
       isRefreshing = true;
 
       try {
-        const refreshRes = await fetch('/api/v1/auth/refresh', {
+        const refreshRes = await fetch(`${API_BASE_URL}/auth/refresh`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
