@@ -14,6 +14,8 @@ variables:
 
 default:
   image: node:22-bookworm-slim
+  tags:
+    - docker
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
@@ -28,6 +30,8 @@ default:
 # ==============================================================
 build:
   stage: build
+  tags:
+    - docker
   before_script:
     - npm ci --prefer-offline || npm install
     - cd backend && (npm ci --prefer-offline || npm install) && cd ..
@@ -53,6 +57,8 @@ build:
 # ==============================================================
 test:
   stage: test
+  tags:
+    - docker
   dependencies:
     - build
   before_script:
@@ -74,6 +80,8 @@ test:
 # ==============================================================
 code_quality:
   stage: test
+  tags:
+    - docker
   dependencies:
     - build
   before_script:
