@@ -1,6 +1,6 @@
 # ==============================================================
-# ServiceHub Enterprise Full-Stack CI/CD Pipeline
-# Frontend (Web) + Backend (API) + Mobile (React Native Expo)
+# ServiceHub Enterprise Full-Stack CI/CD Pipeline Specification
+# Multi-Tier Integration: Backend API + Web Frontend + Mobile Expo
 # ==============================================================
 
 stages:
@@ -10,12 +10,13 @@ stages:
 variables:
   NODE_ENV: "test"
   USE_MEMORY_DB: "true"
+  NODE_OPTIONS: "--max-old-space-size=4096"
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
 
 default:
-  image: node:22-bookworm-slim
-  tags:
-    - docker
+  image: node:22-bookworm
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
@@ -26,19 +27,18 @@ default:
 
 # ==============================================================
 # 1. BUILD STAGE (Job: build)
-# Compiles Backend, builds Frontend (Web) bundle, and validates Mobile
+# Compiles Backend, builds Web bundle, and typechecks Mobile app
 # ==============================================================
 build:
   stage: build
-  tags:
-    - docker
   before_script:
-    - npm ci --prefer-offline || npm install
-    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
-    - cd web && (npm ci --prefer-offline || npm install) && cd ..
-    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
+    - echo "=== Installing Workspace Dependencies ==="
+    - npm ci --prefer-offline --no-audit --no-fund || npm install --no-audit --no-fund
+    - npm --prefix backend ci --prefer-offline --no-audit --no-fund || npm --prefix backend install --no-audit --no-fund
+    - npm --prefix web ci --prefer-offline --no-audit --no-fund || npm --prefix web install --no-audit --no-fund
+    - npm --prefix mobile ci --prefer-offline --no-audit --no-fund || npm --prefix mobile install --no-audit --no-fund
   script:
-    - echo "=== 1/3: Building Backend API ==="
+    - echo "=== 1/3: Compiling Backend API ==="
     - npm run build:backend
     - echo "=== 2/3: Building Frontend Web Bundle ==="
     - npm run build:web
@@ -53,19 +53,17 @@ build:
 
 # ==============================================================
 # 2. TEST STAGE (Job: test)
-# Runs Backend Isolated In-Memory Suite, Frontend Web Suite & Mobile Suite
+# Runs Backend Isolated Suite, Frontend Web Suite, and Mobile Suite
 # ==============================================================
 test:
   stage: test
-  tags:
-    - docker
   dependencies:
     - build
   before_script:
-    - npm ci --prefer-offline || npm install
-    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
-    - cd web && (npm ci --prefer-offline || npm install) && cd ..
-    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
+    - npm ci --prefer-offline --no-audit --no-fund || npm install --no-audit --no-fund
+    - npm --prefix backend ci --prefer-offline --no-audit --no-fund || npm --prefix backend install --no-audit --no-fund
+    - npm --prefix web ci --prefer-offline --no-audit --no-fund || npm --prefix web install --no-audit --no-fund
+    - npm --prefix mobile ci --prefer-offline --no-audit --no-fund || npm --prefix mobile install --no-audit --no-fund
   script:
     - echo "=== 1/3: Testing Backend (Integration & Security) ==="
     - npm run test:backend
@@ -80,15 +78,13 @@ test:
 # ==============================================================
 code_quality:
   stage: test
-  tags:
-    - docker
   dependencies:
     - build
   before_script:
-    - npm ci --prefer-offline || npm install
-    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
-    - cd web && (npm ci --prefer-offline || npm install) && cd ..
-    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
+    - npm ci --prefer-offline --no-audit --no-fund || npm install --no-audit --no-fund
+    - npm --prefix backend ci --prefer-offline --no-audit --no-fund || npm --prefix backend install --no-audit --no-fund
+    - npm --prefix web ci --prefer-offline --no-audit --no-fund || npm --prefix web install --no-audit --no-fund
+    - npm --prefix mobile ci --prefer-offline --no-audit --no-fund || npm --prefix mobile install --no-audit --no-fund
   script:
     - echo "=== Running Fullstack Code Quality Scanner ==="
     - node scripts/code_quality.cjs
