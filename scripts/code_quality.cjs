@@ -68,7 +68,10 @@ auditSubproject('Backend API', 'backend', 'npm run build');
 // 2. Audit web React TypeScript & Bundle
 auditSubproject('Frontend Web', 'web', 'npm run build');
 
-// 3. Write GitLab Code Quality Report artifact
+// 3. Audit Mobile App React Native TypeScript
+auditSubproject('Mobile App', 'mobile', 'npm run build');
+
+// 4. Write GitLab Code Quality Report artifact
 fs.writeFileSync(reportFile, JSON.stringify(issues, null, 2), 'utf-8');
 console.log(`\n[CodeQuality] Artifact generated: ${reportFile}`);
 console.log(`[CodeQuality] Total issues found: ${issues.length}`);

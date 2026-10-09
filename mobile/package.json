@@ -8,7 +8,10 @@
     "start:local": "expo start --go --localhost",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "node --test tests/mobile.test.ts"
   },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",

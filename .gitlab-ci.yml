@@ -1,5 +1,6 @@
 # ==============================================================
-# ServiceHub Enterprise GitLab CI/CD Pipeline Specification
+# ServiceHub Enterprise Full-Stack CI/CD Pipeline
+# Frontend (Web) + Backend (API) + Mobile (React Native Expo)
 # ==============================================================
 
 stages:
@@ -19,10 +20,11 @@ default:
       - .npm/
       - backend/node_modules/
       - web/node_modules/
+      - mobile/node_modules/
 
 # ==============================================================
 # 1. BUILD STAGE (Job: build)
-# Compiles backend TypeScript and builds frontend web distribution bundle
+# Compiles Backend, builds Frontend (Web) bundle, and validates Mobile
 # ==============================================================
 build:
   stage: build
@@ -30,11 +32,16 @@ build:
     - npm ci --prefer-offline || npm install
     - cd backend && (npm ci --prefer-offline || npm install) && cd ..
     - cd web && (npm ci --prefer-offline || npm install) && cd ..
+    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
   script:
-    - echo "=== Building ServiceHub Backend & Frontend ==="
-    - npm run build
+    - echo "=== 1/3: Building Backend API ==="
+    - npm run build:backend
+    - echo "=== 2/3: Building Frontend Web Bundle ==="
+    - npm run build:web
+    - echo "=== 3/3: Validating Mobile Expo App ==="
+    - npm run build:mobile
   artifacts:
-    name: "servicehub-build-$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+    name: "servicehub-fullstack-build-$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
     expire_in: 7 days
     paths:
       - backend/dist/
@@ -42,7 +49,7 @@ build:
 
 # ==============================================================
 # 2. TEST STAGE (Job: test)
-# Executes backend isolated in-memory test suite and frontend unit suite
+# Runs Backend Isolated In-Memory Suite, Frontend Web Suite & Mobile Suite
 # ==============================================================
 test:
   stage: test
@@ -52,13 +59,18 @@ test:
     - npm ci --prefer-offline || npm install
     - cd backend && (npm ci --prefer-offline || npm install) && cd ..
     - cd web && (npm ci --prefer-offline || npm install) && cd ..
+    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
   script:
-    - echo "=== Running ServiceHub Backend & Frontend Test Suites ==="
-    - npm test
+    - echo "=== 1/3: Testing Backend (Integration & Security) ==="
+    - npm run test:backend
+    - echo "=== 2/3: Testing Frontend Web (Validation & Sanity) ==="
+    - npm run test:web
+    - echo "=== 3/3: Testing Mobile App (Contract & Architecture) ==="
+    - npm run test:mobile
 
 # ==============================================================
 # 3. CODE QUALITY STAGE (Job: code_quality)
-# Audits type safety & syntax, emits GitLab Code Quality artifact
+# Fullstack TypeScript & CodeClimate Compliance Report
 # ==============================================================
 code_quality:
   stage: test
@@ -68,8 +80,9 @@ code_quality:
     - npm ci --prefer-offline || npm install
     - cd backend && (npm ci --prefer-offline || npm install) && cd ..
     - cd web && (npm ci --prefer-offline || npm install) && cd ..
+    - cd mobile && (npm ci --prefer-offline || npm install) && cd ..
   script:
-    - echo "=== Running ServiceHub Enterprise Code Quality Audit ==="
+    - echo "=== Running Fullstack Code Quality Scanner ==="
     - node scripts/code_quality.cjs
   artifacts:
     reports:
