@@ -1,0 +1,78 @@
+# ==============================================================
+# ServiceHub Enterprise GitLab CI/CD Pipeline Specification
+# ==============================================================
+
+stages:
+  - build
+  - test
+
+variables:
+  NODE_ENV: "test"
+  USE_MEMORY_DB: "true"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+default:
+  image: node:22-bookworm-slim
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .npm/
+      - backend/node_modules/
+      - web/node_modules/
+
+# ==============================================================
+# 1. BUILD STAGE (Job: build)
+# Compiles backend TypeScript and builds frontend web distribution bundle
+# ==============================================================
+build:
+  stage: build
+  before_script:
+    - npm ci --prefer-offline || npm install
+    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
+    - cd web && (npm ci --prefer-offline || npm install) && cd ..
+  script:
+    - echo "=== Building ServiceHub Backend & Frontend ==="
+    - npm run build
+  artifacts:
+    name: "servicehub-build-$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+    expire_in: 7 days
+    paths:
+      - backend/dist/
+      - web/dist/
+
+# ==============================================================
+# 2. TEST STAGE (Job: test)
+# Executes backend isolated in-memory test suite and frontend unit suite
+# ==============================================================
+test:
+  stage: test
+  dependencies:
+    - build
+  before_script:
+    - npm ci --prefer-offline || npm install
+    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
+    - cd web && (npm ci --prefer-offline || npm install) && cd ..
+  script:
+    - echo "=== Running ServiceHub Backend & Frontend Test Suites ==="
+    - npm test
+
+# ==============================================================
+# 3. CODE QUALITY STAGE (Job: code_quality)
+# Audits type safety & syntax, emits GitLab Code Quality artifact
+# ==============================================================
+code_quality:
+  stage: test
+  dependencies:
+    - build
+  before_script:
+    - npm ci --prefer-offline || npm install
+    - cd backend && (npm ci --prefer-offline || npm install) && cd ..
+    - cd web && (npm ci --prefer-offline || npm install) && cd ..
+  script:
+    - echo "=== Running ServiceHub Enterprise Code Quality Audit ==="
+    - node scripts/code_quality.cjs
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
+    paths:
+      - gl-code-quality-report.json

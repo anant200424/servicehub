@@ -9,7 +9,11 @@ const __dirname = path.dirname(__filename);
 
 const certPath = path.resolve(__dirname, 'certs/cert.pem');
 const keyPath = path.resolve(__dirname, 'certs/dev.key');
-const hasTlsCerts = fs.existsSync(certPath) && fs.existsSync(keyPath);
+// Only enable HTTPS if explicitly requested via VITE_HTTPS=true or HTTPS=true
+const enableHttps =
+  (process.env.VITE_HTTPS === 'true' || process.env.HTTPS === 'true') &&
+  fs.existsSync(certPath) &&
+  fs.existsSync(keyPath);
 
 export default defineConfig({
   plugins: [react()],
@@ -17,7 +21,7 @@ export default defineConfig({
     host: true,
     port: 5173,
     allowedHosts: true,
-    https: hasTlsCerts
+    https: enableHttps
       ? {
           key: fs.readFileSync(keyPath),
           cert: fs.readFileSync(certPath),

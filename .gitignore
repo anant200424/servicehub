@@ -73,3 +73,4 @@ screenshots_verification/
 web/tests/*.png
 scripts/screenshots/
 scripts/landing_audit.png
+gl-code-quality-report.json

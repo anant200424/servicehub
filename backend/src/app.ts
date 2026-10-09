@@ -23,8 +23,10 @@ export function createApp(): Express {
           fontSrc: ["'self'", 'https://fonts.gstatic.com'],
           imgSrc: ["'self'", 'data:', 'https:', 'blob:'],
           connectSrc: ["'self'", ...env.ALLOWED_ORIGINS],
+          upgradeInsecureRequests: env.NODE_ENV === 'production' ? [] : null,
         },
       },
+      hsts: env.NODE_ENV === 'production' ? { maxAge: 31536000, includeSubDomains: true } : false,
       crossOriginEmbedderPolicy: false,
     })
   );
