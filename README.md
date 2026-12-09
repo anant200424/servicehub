@@ -1,93 +1,305 @@
-# anant-servicehub-project
+# ServiceHub Enterprise Platform
 
+Production-grade on-demand service marketplace and workforce orchestration system. Connects retail and commercial clients with verified technicians across domestic maintenance trades including HVAC, electrical, plumbing, sanitation, and grooming.
 
+---
 
-## Getting started
+## 1. System Architecture & Topology
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+The platform is designed around Domain-Driven Design (DDD) and Clean Architecture principles. It enforces strict separation of concerns across ingress, edge routing, application middleware, core domain services, and persistent state engines.
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.mobiloitte.io/root/anant-servicehub-project.git
-git branch -M main
-git push -uf origin main
++---------------------------------------------------------------------------------------------------+
+|                                           CLIENT RUNTIMES                                         |
+|                                                                                                   |
+|  +-------------------------------------+                +--------------------------------------+  |
+|  |     React 19 Enterprise Web SPA     |                |     Expo SDK 57 / React Native       |  |
+|  | (Customer, Specialist, Admin Views) |                |   (iOS & Android Native Workflows)   |  |
+|  +------------------+------------------+                +-------------------+------------------+  |
++---------------------|-------------------------------------------------------|---------------------+
+                      | HTTPS / JSON                                          | HTTPS / JSON
+                      v                                                       v
++---------------------------------------------------------------------------------------------------+
+|                                      EDGE & INGRESS GATEWAY                                       |
+|                                                                                                   |
+|  Nginx 1.25 Reverse Proxy (Port 80 / 443)                                                         |
+|  - SPA Static Routing & Gzip Compression                                                          |
+|  - Upstream Proxy Pass to Node.js Runtime                                                         |
+|  - Security Directives: HSTS, X-Content-Type-Options, Frame Boundaries                            |
++-------------------------------------------------+-------------------------------------------------+
+                                                  | Internal HTTP Forwarding
+                                                  v
++---------------------------------------------------------------------------------------------------+
+|                                     APPLICATION SERVER (EXPRESS)                                  |
+|                                                                                                   |
+|  Middleware Execution Pipeline:                                                                   |
+|  [Helmet Headers] -> [CORS Allowlist] -> [AES-256 Decryptor] -> [Rate Limit] -> [JWT Auth / RBAC] |
+|                                                                                                   |
+|  API Routing Layer (/api/v1):                                                                     |
+|  +------------------+------------------+------------------+-------------------+------------------+ |
+|  |  /auth           |  /services       |  /bookings       |  /providers       |  /chatbot        | |
+|  +--------+---------+--------+---------+--------+---------+---------+---------+--------+---------+ |
+|           |                  |                  |                   |                  |          |
+|           v                  v                  v                   v                  v          |
+|  +---------------------------------------------------------------------------------------------+  |
+|  |                                  LAYERED DOMAIN SERVICES                                    |  |
+|  |  IdentityService | CatalogService | BookingStateMachine | ProviderKYC | RAGKnowledgeService  |  |
+|  +---------------------------------------------------------------------------------------------+  |
++-------------------------------------------------+-------------------------------------------------+
+                                                  |
+                         +------------------------+------------------------+
+                         |                                                 |
+                         v                                                 v
++-------------------------------------------------+   +---------------------------------------------+
+|              PRIMARY DATA STORAGE               |   |            VECTOR SEARCH ENGINE             |
+|                                                 |   |                                             |
+|  MongoDB 7.0 / Atlas Cluster                    |   |  Qdrant Vector Database v1.12               |
+|  - 14 Normalized Collections                    |   |  - 384-Dimensional Embeddings               |
+|  - Compound & Geospatial Indexes                |   |  - Cosine Distance Metric                   |
+|  - ACID Transactional Booking State             |   |  - Semantic Document Ingestion              |
++-------------------------------------------------+   +---------------------------------------------+
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.mobiloitte.io/root/anant-servicehub-project/-/settings/integrations)
+## 2. Monorepo Package Layout
 
-## Collaborate with your team
+The codebase is organized as a unified monorepo with distinct packages for frontend, mobile, and backend subsystems:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+| Package | Path | Runtime & Tooling | Purpose |
+| :--- | :--- | :--- | :--- |
+| Backend API | `backend/` | Node.js 20, Express 4.21, TypeScript 5.7 | Core REST API, business logic, persistence, and AI vector engine. |
+| Web Portal | `web/` | React 19, Vite 6.1, TypeScript 5.7 | Responsive SPA serving Customers, Specialists, and Administrators. |
+| Mobile App | `mobile/` | React Native 0.86, Expo SDK 57 | Cross-platform mobile client for iOS and Android devices. |
+| Documentation | `docs/` | Markdown Specifications | 23 detailed architecture, security, API, and operational runbooks. |
+| Tooling & Audit | `scripts/` | Node.js Test Harness | Automated test verification and regression suites. |
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## 3. Subsystem Breakdown
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 3.1 Backend Architecture (`backend/`)
 
-***
+The backend API implements clean domain partitioning to decouple transport mechanics from business logic:
 
-# Editing this README
+| Layer | Implementation Component | Responsibility |
+| :--- | :--- | :--- |
+| Data Models | `src/models/*.ts` (Mongoose 8.9) | 14 strictly typed database schemas with compound unique indexing. |
+| Request Validation | `src/schemas/*.ts` (Zod 3.24) | Runtime request payload validation and DTO transformation. |
+| Security Pipeline | `src/middlewares/auth.ts`, `src/utils/crypto.ts` | Dual-token JWT verification (15m access / 7d refresh) and AES-256-GCM payload encryption. |
+| Payment Gateway | `src/services/paymentService.ts` | Razorpay order generation with HMAC-SHA256 signature verification. |
+| RAG Knowledge Base | `src/services/ragService.ts` | PDF/Text ingestion, chunking (1000 tokens), and Qdrant vector indexing. |
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 3.2 Web Frontend (`web/`)
 
-## Suggestions for a good README
+The web client provides five independent portal surfaces powered by a zero-overhead native CSS token architecture:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+| Surface | Target Persona | Key Capabilities |
+| :--- | :--- | :--- |
+| Public Catalog | Unauthenticated Visitors | Geolocation map radar, category catalog, and pricing previews. |
+| Customer Portal | Registered Clients | Booking scheduling, live order stepper, saved addresses, and reviews. |
+| Specialist Portal | On-duty Technicians | Job dispatch board, duty status toggle, and 4-digit OTP completion. |
+| Operations Hub | Operations Managers | Dispatch oversight, technician availability overrides, and dispute resolution. |
+| Admin Console | Platform Administrators | Telemetry grid, KYC approval pipeline, and catalog configuration. |
 
-## Name
-Choose a self-explaining name for your project.
+### 3.3 Mobile Client (`mobile/`)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Built on React Native and Expo SDK 57, the mobile application mirrors the web platform's data models while taking advantage of native capabilities:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+| Feature | Technical Implementation | Operational Function |
+| :--- | :--- | :--- |
+| Secure Token Storage | `expo-secure-store` | Hardware keystore/keychain encryption for persistent credentials. |
+| Diagnostic Probe | Top Navigation Heartbeat Action | Real-time round-trip latency testing against candidate backend endpoints. |
+| Field Dispatch | Deep linking (`tel:`, Google Maps URL) | One-touch customer calling and turn-by-turn doorstep navigation. |
+| Offline Handling | Cached Session State | Seamless re-authentication upon network recovery. |
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 4. Role-Based Access Control Matrix
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+The platform enforces a five-tier Role-Based Access Control (RBAC) model. Privileges are evaluated server-side at every route boundary:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+| Feature / Resource | CUSTOMER | PROVIDER | MANAGER | ADMIN | SUPER_ADMIN |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Browse Catalog & Services | Read | Read | Read | Read | Read |
+| Create Booking Reservation | Create / Read | Denied | Read | Read | Read |
+| Accept / Dispatch Job Assignment | Denied | Update Own | Update All | Update All | Full |
+| Complete Job (Verify OTP) | Denied | Execute | Override | Override | Full |
+| Upload KYC Compliance Documents | Denied | Create Own | Read | Read | Full |
+| Approve / Reject Specialist KYC | Denied | Denied | Read | Execute | Full |
+| Modify Service Catalog & Pricing | Denied | Denied | Denied | Execute | Full |
+| Access Telemetry & Financial Logs | Denied | Denied | Read | Read | Full |
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 5. Booking Lifecycle Protocol
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Bookings move through an explicit, deterministic state machine with complete audit history tracking:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```
+[ PENDING ] ---------> [ CANCELLED ] (Customer cancels before dispatch)
+     |
+     | Specialist accepts or auto-dispatch matches
+     v
+[ CONFIRMED ] -------> [ CANCELLED ] (Cancellation with automated refund logic)
+     |
+     | Specialist arrives at doorstep and initiates job
+     v
+[ IN_PROGRESS ]
+     |
+     | Work concluded; customer provides 4-digit completion OTP
+     v
+[ COMPLETED ]
+     |
+     | Escrow reconciliation (85% Specialist / 15% Platform)
+     v
+[ PAID ]
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+---
 
-## License
-For open source projects, say how it is licensed.
+## 6. Environment Configuration
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Backend Environment Variables (`backend/.env`)
+
+| Variable | Type | Description | Production Example |
+| :--- | :--- | :--- | :--- |
+| `PORT` | Integer | HTTP listener port | `5000` |
+| `NODE_ENV` | String | Runtime environment mode | `production` |
+| `API_PREFIX` | String | API routing prefix | `/api/v1` |
+| `MONGODB_URI` | String | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/servicehub` |
+| `USE_MEMORY_DB` | Boolean | Memory database fallback for CI | `false` |
+| `ACCESS_TOKEN_SECRET` | String | Minimum 32-character secret for JWT | `32b498e8f...` |
+| `REFRESH_TOKEN_SECRET` | String | Minimum 32-character secret for Refresh | `92c710a1d...` |
+| `ALLOWED_ORIGINS` | String | Comma-separated CORS origins | `https://servicehub.yourcompany.com` |
+| `PAYMENT_GATEWAY` | String | Active payment provider | `RAZORPAY` |
+| `PAYMENT_KEY_ID` | String | Razorpay public key ID | `rzp_test_...` |
+| `PAYMENT_KEY_SECRET` | String | Razorpay private API secret | `secret_key_...` |
+| `QDRANT_URL` | String | Qdrant vector database URL | `http://localhost:6333` |
+
+### Frontend Environment Variables (`web/.env`)
+
+| Variable | Type | Description | Setting Guideline |
+| :--- | :--- | :--- | :--- |
+| `VITE_API_URL` | String | Remote Backend API host URL | Leave blank for local dev (uses Vite proxy) or set to remote domain in staging. |
+
+---
+
+## 7. Local Development Runbook
+
+### Step 1: Install Dependencies
+
+Execute installation across all packages from the repository root:
+
+```bash
+# Install root orchestration tools
+npm install
+
+# Install backend dependencies
+cd backend && npm install && cd ..
+
+# Install web dependencies
+cd web && npm install && cd ..
+
+# Install mobile dependencies
+cd mobile && npm install && cd ..
+```
+
+### Step 2: Configure Environment Files
+
+Initialize both `.env` configurations:
+
+```bash
+# Backend configuration
+cp backend/.env.example backend/.env
+
+# Web configuration
+cp web/.env.example web/.env
+```
+
+### Step 3: Seed Database
+
+Populate default service categories, bookable services, verified specialists, and test accounts:
+
+```bash
+npm run seed
+```
+
+### Step 4: Launch Development Servers
+
+```bash
+# Launch both Backend and Web concurrently
+npm run dev
+
+# Or launch independently:
+# Terminal 1: Backend API (:5000)
+npm run dev:backend
+
+# Terminal 2: Web SPA (:5173)
+npm run dev:web
+
+# Terminal 3: Mobile Expo Bundler
+npm run dev:mobile
+```
+
+---
+
+## 8. Verified Test Accounts
+
+The database seeder provisions accounts pre-configured for evaluation. The universal password for all seed accounts is `ServiceHub@2026`:
+
+| Account Identifier | Role Assignment | Initial Permissions |
+| :--- | :--- | :--- |
+| `admin@servicehub.com` | ADMIN | Complete access to telemetry, catalog management, KYC reviews. |
+| `manager@servicehub.com` | MANAGER | Dispatch operations, technician schedules, dispute triage. |
+| `alex@servicehub.com` | CUSTOMER | Client account with active bookings and saved addresses. |
+| `priya@servicehub.com` | CUSTOMER | Client account for concurrent testing. |
+| `suresh.plumber@servicehub.com` | PROVIDER | Active plumbing specialist with booking history. |
+| `vikram.barber@servicehub.com` | PROVIDER | Active grooming specialist with catalog pricing. |
+
+---
+
+## 9. Containerized Production Deployment
+
+The repository includes a four-tier Docker Compose deployment configuration:
+
+```bash
+# Build and launch all containers
+docker compose up --build -d
+
+# Inspect running container health
+docker compose ps
+
+# Tail unified log stream
+docker compose logs -f
+```
+
+### Container Topology
+
+| Service Name | Image Base | Exposed Ports | Function |
+| :--- | :--- | :--- | :--- |
+| `servicehub-web` | `nginx:alpine` | `80:80` | Serves compiled React SPA and proxies `/api/` traffic to the backend. |
+| `servicehub-backend` | `node:22-alpine` | `5000:5000` | Express application runtime with automated healthchecks. |
+| `servicehub-mongo` | `mongo:7.0` | `27017:27017` | Persistent MongoDB database with volume backing. |
+| `servicehub-qdrant` | `qdrant/qdrant:v1.12.0` | `6333:6333` | Vector search engine for AI document retrieval. |
+
+---
+
+## 10. Verification & Test Execution
+
+```bash
+# Execute backend integration test suite
+npm run test:backend
+
+# Execute frontend component validation
+npm --prefix web run test
+
+# Execute frontend Playwright end-to-end tests
+npm --prefix web run test:e2e
+```
+
+---
+
+## 11. License
+
+This software is distributed under the terms of the MIT License. See [LICENSE](LICENSE) for details.
