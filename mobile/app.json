@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ServiceHub",
+    "slug": "servicehub-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E11D48"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-asset",
+      "expo-status-bar"
+    ],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
