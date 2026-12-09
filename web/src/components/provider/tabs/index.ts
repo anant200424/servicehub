@@ -1,0 +1,10 @@
+export { default as ProviderJobsTab } from './ProviderJobsTab.js';
+export { default as ProviderEarningsTab } from './ProviderEarningsTab.js';
+export { default as ProviderCalendarTab } from './ProviderCalendarTab.js';
+export { default as ProviderServicesTab } from './ProviderServicesTab.js';
+export { default as ProviderShowcaseTab } from './ProviderShowcaseTab.js';
+export { default as ProviderReviewsTab } from './ProviderReviewsTab.js';
+export { default as ProviderProfileTab } from './ProviderProfileTab.js';
+export { default as ProviderSettingsTab } from './ProviderSettingsTab.js';
+export { default as ProviderPayoutCard } from './ProviderPayoutCard.js';
+export { ProviderMyPerformanceTab } from './ProviderMyPerformanceTab.js';
