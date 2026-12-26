@@ -1,16 +1,19 @@
 services:
-  # Backend API on Render
+  # Backend API on Render (live: https://servicehub-backend-x31a.onrender.com)
+  # Frontend is deployed separately on Vercel (https://servicehub-web-amber.vercel.app)
   - type: web
     name: servicehub-backend
     env: node
-    region: ohio
-    buildCommand: "npm install && npm run build"
+    region: singapore
+    plan: free
+    rootDirectory: backend
+    buildCommand: "npm install --include=dev && npm run build"
     startCommand: "npm start"
+    healthCheckPath: /health
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 5000
       - key: API_PREFIX
         value: /api/v1
       - key: MONGODB_URI
@@ -19,35 +22,67 @@ services:
         value: "false"
       - key: ACCESS_TOKEN_SECRET
         sync: false
+      - key: ACCESS_TOKEN_EXPIRATION
+        value: 15m
       - key: REFRESH_TOKEN_SECRET
         sync: false
+      - key: REFRESH_TOKEN_EXPIRATION
+        value: 7d
       - key: ALLOWED_ORIGINS
-        value: "https://servicehub.vercel.app,https://localhost:5173,http://localhost:5173"
+        value: "https://servicehub-web-amber.vercel.app,http://localhost:5173,https://localhost:5173,http://127.0.0.1:5173"
+      - key: PAYMENT_GATEWAY
+        value: RAZORPAY
+      - key: PAYMENT_KEY_ID
+        sync: false
+      - key: PAYMENT_KEY_SECRET
+        sync: false
+      - key: PAYMENT_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
       - key: QDRANT_URL
         value: "http://localhost:6333"
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: QDRANT_COLLECTION
+        value: servicehub_knowledge
       - key: OLLAMA_BASE_URL
         value: "http://localhost:11434"
+      - key: OLLAMA_MODEL
+        value: qwen3:4b
       - key: EMBEDDING_MODEL
-        value: "Xenova/all-MiniLM-L6-v2"
+        value: Xenova/all-MiniLM-L6-v2
       - key: EMBEDDING_DIMENSIONS
         value: "384"
       - key: RAG_TOP_K
         value: "5"
       - key: RAG_MIN_SCORE
         value: "0.42"
+      - key: RAG_CHUNK_SIZE
+        value: "1000"
+      - key: RAG_CHUNK_OVERLAP
+        value: "150"
+      - key: MAX_DOCUMENT_SIZE_MB
+        value: "10"
       - key: AGENT_MAX_STEPS
         value: "8"
       - key: VOICE_ENABLED
         value: "true"
-    rootDirectory: backend
-
-  # Frontend on Render (static site)
-  - type: web
-    name: servicehub-web
-    env: static
-    region: ohio
-    buildCommand: "npm install && npm run build"
-    envVars:
-      - key: VITE_API_URL
-        value: "https://servicehub-backend.onrender.com/api/v1"
-    rootDirectory: web
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
