@@ -12,6 +12,10 @@ import { noSqlSanitizer } from './middlewares/validate.js';
 export function createApp(): Express {
   const app = express();
 
+  // Render (and most managed hosts) terminate TLS at a single reverse proxy in front of the app.
+  // Trusting that one hop lets rate limiting and audit logs read the real client IP from X-Forwarded-For.
+  app.set('trust proxy', 1);
+
   // 1. Security Headers
   app.use(
     helmet({
