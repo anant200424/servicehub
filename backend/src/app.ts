@@ -49,7 +49,17 @@ export function createApp(): Express {
   );
 
   // 3. Body & Cookie Parsing
-  app.use(express.json({ limit: '5mb' }));
+  // Capture the exact raw request body for webhook HMAC verification (e.g. Razorpay X-Razorpay-Signature)
+  app.use(
+    express.json({
+      limit: '5mb',
+      verify: (req: Request, _res: Response, buf: Buffer) => {
+        if (buf && buf.length > 0) {
+          (req as any).rawBody = buf.toString('utf8');
+        }
+      },
+    })
+  );
   app.use(express.urlencoded({ extended: true, limit: '5mb' }));
   app.use(cookieParser());
   app.use(aesPayloadMiddleware);

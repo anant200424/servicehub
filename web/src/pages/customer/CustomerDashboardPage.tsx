@@ -296,12 +296,14 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
     setIsPaymentModalOpen(true);
   };
 
-  const handlePaymentSuccess = () => {
-    if (selectedBookingForPayment) {
+  const handlePaymentSuccess = (bookingId?: string) => {
+    const targetId =
+      bookingId || selectedBookingForPayment?.id || selectedBookingForPayment?._id;
+    if (targetId) {
       setBookings((prev) =>
         prev.map((b) =>
-          b.id === selectedBookingForPayment.id
-            ? { ...b, paymentStatus: 'PAID', status: 'CONFIRMED' }
+          (b.id || b._id) === targetId
+            ? { ...b, paymentStatus: 'PAID', status: 'ACCEPTED' }
             : b
         )
       );

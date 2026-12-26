@@ -12,6 +12,18 @@ export interface IFAQMatchResult {
   confidence?: number;
 }
 
+const FAQ_STOPWORDS = new Set([
+  'a', 'an', 'the', 'is', 'are', 'am', 'was', 'were', 'be', 'do', 'does', 'did', 'i', 'we', 'you',
+  'can', 'could', 'would', 'should', 'to', 'on', 'in', 'at', 'for', 'of', 'and', 'or', 'my', 'our',
+  'your', 'it', 'this', 'that', 'what', 'who', 'how', 'when', 'where', 'why', 'which',
+]);
+
+// Keywords too generic to identify a specific FAQ on their own.
+const GENERIC_KEYWORDS = new Set([
+  'servicehub', 'what', 'who', 'how', 'how to book', 'help', 'number', 'email', 'call', 'work',
+  'available', 'provide', 'offer', 'service', 'services', 'pay', 'book',
+]);
+
 export class FAQService {
   /**
    * Normalizes raw user question for deterministic matching
@@ -80,9 +92,15 @@ export class FAQService {
     const t1 = s1.toLowerCase().split(/\s+/).filter((w) => w.length > 1 && !stopwords.has(w));
     const t2 = s2.toLowerCase().split(/\s+/).filter((w) => w.length > 1 && !stopwords.has(w));
     if (t1.length === 0 || t2.length === 0) return 0;
+    const set1 = new Set(t1);
     const set2 = new Set(t2);
-    const matched = t1.filter((w) => set2.has(w)).length;
-    return matched / Math.min(t1.length, t2.length);
+    let matched = 0;
+    for (const w of set1) {
+      if (set2.has(w)) matched++;
+    }
+    // Normalize by the larger question so a single shared word (e.g. "what") in a tiny
+    // FAQ question can never masquerade as a 100% match for an unrelated long question.
+    return matched / Math.max(set1.size, set2.size);
   }
 
   /**
@@ -164,7 +182,16 @@ export class FAQService {
       }
 
       // Tier B: Substring Match
-      if (cleanedUser.length >= 10 && (cleanedFaq.includes(cleanedUser) || cleanedUser.includes(cleanedFaq))) {
+      // Guard: ignore FAQ strings that became too generic after stripping "ServiceHub"
+      // (e.g. "What is ServiceHub?" -> "what is"), otherwise any "what is ..." question wrongly matches.
+      const meaningfulFaqTokens = cleanedFaq
+        .split(/\s+/)
+        .filter((w) => w.length > 1 && !FAQ_STOPWORDS.has(w));
+      if (
+        cleanedUser.length >= 10 &&
+        meaningfulFaqTokens.length >= 2 &&
+        (cleanedFaq.includes(cleanedUser) || cleanedUser.includes(cleanedFaq))
+      ) {
         if (0.95 > highestScore) {
           highestScore = 0.95;
           bestMatch = faq;
@@ -186,16 +213,23 @@ export class FAQService {
       }
 
       // Tier E: Keyword matching
+      // Generic brand/stopword keywords must not trigger a FAQ hit on their own.
       if (faq.keywords && faq.keywords.length > 0) {
+        const effectiveKeywords = faq.keywords.filter(
+          (kw) => String(kw).trim().length > 1 && !GENERIC_KEYWORDS.has(String(kw).toLowerCase().trim())
+        );
         let matchedKeywords = 0;
-        for (const kw of faq.keywords) {
+        for (const kw of effectiveKeywords) {
           const lkw = kw.toLowerCase();
           if (normalized.includes(lkw) || cleanedUser.includes(lkw)) {
             matchedKeywords++;
           }
         }
-        if (matchedKeywords >= 1) {
-          const kwScore = Math.min(0.88, 0.68 + (matchedKeywords / Math.max(1, faq.keywords.length)) * 0.25);
+        if (effectiveKeywords.length > 0 && matchedKeywords >= 1) {
+          const kwScore = Math.min(
+            0.88,
+            0.68 + (matchedKeywords / Math.max(1, effectiveKeywords.length)) * 0.25
+          );
           if (kwScore > highestScore) {
             highestScore = kwScore;
             bestMatch = faq;

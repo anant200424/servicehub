@@ -46,8 +46,19 @@ async function bootstrap() {
       await faqService.seedInitialFAQs();
       const { knowledgeService } = await import('./services/knowledgeService.js');
       await knowledgeService.seedInitialKnowledge();
+      // If the vector database is empty (fresh cluster) but documents are already INDEXED in MongoDB,
+      // rebuild the embeddings into Qdrant automatically.
+      await knowledgeService.ensureVectorIndexSeeded();
     } catch (seedErr) {
       console.warn('[Bootstrap] Knowledge seed notice:', seedErr);
+    }
+
+    // Connect Redis / Valkey cache (fails open if unavailable)
+    try {
+      const { redisService } = await import('./services/redisService.js');
+      await redisService.connect();
+    } catch (redisErr) {
+      console.warn('[Bootstrap] Redis cache notice:', redisErr);
     }
 
     const app = createApp();
@@ -63,6 +74,8 @@ async function bootstrap() {
       console.log(`\n[Server] Received ${signal}. Initiating graceful shutdown...`);
       server.close(async () => {
         console.log('[Server] HTTP server closed.');
+        const { redisService } = await import('./services/redisService.js');
+        await redisService.disconnect();
         await disconnectDB();
         process.exit(0);
       });

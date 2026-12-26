@@ -360,15 +360,11 @@ export const BookingFlowPage: React.FC<BookingFlowPageProps> = ({
         }),
       });
 
-      if (payRes.success && payRes.data) {
-        setPaymentOrder(payRes.data);
-      } else {
-        setPaymentOrder({
-          orderId: `order_RPZ${Date.now().toString().slice(-6)}`,
-          amount: totalAuthoritativeAmount * 100,
-          currency: 'INR',
-        });
+      if (!payRes.success || !payRes.data) {
+        showToast(payRes.error?.message || 'Could not initialize payment order. Please try again.', 'error');
+        return;
       }
+      setPaymentOrder(payRes.data);
 
       // 3. Open Authentic Razorpay Gateway
       setPaymentModalOpen(true);
@@ -621,6 +617,7 @@ export const BookingFlowPage: React.FC<BookingFlowPageProps> = ({
           id: createdBooking?._id || createdBooking?.id,
           bookingNumber: createdBooking?.bookingNumber || 'BK-HUB',
           price: totalAuthoritativeAmount,
+          totalAmount: createdBooking?.totalAmount || totalAuthoritativeAmount,
           serviceName: service?.name || 'Verified Doorstep Service',
           providerName: provider?.businessName || 'Certified Specialist',
           scheduledDate: selectedDate,

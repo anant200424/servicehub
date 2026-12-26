@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext.js';
+import { apiRequest } from '../../services/apiClient.js';
 import {
   RazorpayCheckoutBooking,
   RazorpayCheckoutModalProps,
@@ -14,6 +15,37 @@ import { RazorpayCoinAnimation } from './RazorpayCoinAnimation.js';
 import { RazorpayReceiptView } from './RazorpayReceiptView.js';
 
 export type { RazorpayCheckoutBooking, RazorpayCheckoutModalProps };
+
+declare global {
+  interface Window {
+    Razorpay?: any;
+  }
+}
+
+let razorpayScriptPromise: Promise<boolean> | null = null;
+
+function loadRazorpayScript(): Promise<boolean> {
+  if (typeof window === 'undefined') return Promise.resolve(false);
+  if (window.Razorpay) return Promise.resolve(true);
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+
+  razorpayScriptPromise = new Promise<boolean>((resolve) => {
+    const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]') as HTMLScriptElement | null;
+    if (existing) {
+      if (window.Razorpay) return resolve(true);
+      existing.addEventListener('load', () => resolve(Boolean(window.Razorpay)), { once: true });
+      existing.addEventListener('error', () => { razorpayScriptPromise = null; resolve(false); }, { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => { razorpayScriptPromise = null; resolve(false); };
+    document.body.appendChild(script);
+  });
+  return razorpayScriptPromise;
+}
 
 export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
   isOpen,
@@ -46,6 +78,9 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
 
   // Receipt & Transaction Details
   const [receiptDetails, setReceiptDetails] = useState<RazorpayReceiptData | null>(null);
+  // Live Razorpay order + verification state
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [isLaunching, setIsLaunching] = useState(false);
 
   // Timer countdown for UPI QR (e.g. 11:39)
   const [countdown, setCountdown] = useState(699); // seconds
@@ -55,6 +90,8 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
       setStage('CHECKOUT');
       setAnimationStep(1);
       setAnimationProgress(0);
+      setPaymentError(null);
+      setIsLaunching(false);
       setReceiptDetails(null);
       return;
     }
@@ -66,11 +103,12 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Amount Calculations
-  const rawBase = Number(booking?.totalAmount || booking?.price || booking?.serviceId?.basePrice || 1499);
+  // Authoritative amount payable (backend booking totalAmount / live Razorpay order)
+  const finalAmount = Math.max(1, Number(booking?.totalAmount || booking?.price || booking?.serviceId?.basePrice || 1499));
+  // Derive consistent itemized breakdown: total = base + 5% platform fee + 18% GST on (base + fee)
+  const rawBase = Math.round(finalAmount / 1.239);
   const platformFee = Math.round(rawBase * 0.05);
-  const gst = Math.round((rawBase + platformFee) * 0.18);
-  const finalAmount = rawBase + platformFee + gst;
+  const gst = Math.max(0, finalAmount - rawBase - platformFee);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -78,57 +116,144 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
-  // Launch the Flying Golden Coin Animation across panels
-  const triggerPaymentFlow = (methodName: string) => {
-    setStage('ANIMATING_COIN');
-    setAnimationStep(1);
-    setAnimationProgress(15);
+  // Launch official Razorpay Checkout using a real backend-created order
+  const triggerPaymentFlow = async (methodName: string) => {
+    if (isLaunching) return;
+    setPaymentError(null);
+    const bookingId = booking?.id || booking?._id;
+    if (!bookingId) {
+      setPaymentError('Booking reference is missing. Please close this window, reopen the booking and try again.');
+      return;
+    }
+    setIsLaunching(true);
+    try {
+      const scriptLoaded = await loadRazorpayScript();
+      if (!scriptLoaded || !window.Razorpay) {
+        throw new Error('Unable to load Razorpay Checkout. Check your internet connection and try again.');
+      }
 
-    // Step 1: Coin flies from left to right panel
-    setTimeout(() => {
-      setAnimationStep(2);
-      setAnimationProgress(50);
-    }, 900);
+      // 1. Backend creates/reuses the real Razorpay order via the Orders API
+      const orderRes = await apiRequest<any>('/payments/create-order', {
+        method: 'POST',
+        body: JSON.stringify({ bookingId }),
+      });
+      if (!orderRes.success || !orderRes.data?.orderId || !orderRes.data?.keyId) {
+        throw new Error(orderRes.error?.message || 'Could not initialize payment order. Please try again.');
+      }
+      const order = orderRes.data;
+      const orderAmountPaise = Number(order.amountInPaise ?? Math.round(Number(order.amount || finalAmount) * 100));
 
-    // Step 2: Bank authorization & Escrow deposit verification
-    setTimeout(() => {
-      setAnimationStep(3);
-      setAnimationProgress(85);
-    }, 1800);
+      // 2. Open the official Razorpay Checkout
+      await new Promise<void>((resolve, reject) => {
+        let settled = false;
+        const finish = (fn: () => void) => {
+          if (settled) return;
+          settled = true;
+          fn();
+        };
 
-    // Step 3: Success state & Receipt generation
-    setTimeout(() => {
-      const generatedPaymentId = `pay_test_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 6)}`;
-      const generatedOrderId = `order_${Date.now().toString(36)}`;
-      const generatedRrn = `${Math.floor(100000000000 + Math.random() * 900000000000)}`;
-      const generatedOtp = booking?.completionOtp || `${Math.floor(1000 + Math.random() * 9000)}`;
-      const generatedReceipt = `RCPT-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+        const rzp = new window.Razorpay({
+          key: order.keyId,
+          amount: orderAmountPaise,
+          currency: order.currency || 'INR',
+          order_id: order.orderId,
+          name: 'ServiceHub',
+          description: `${booking?.serviceName || booking?.serviceId?.name || 'Doorstep Service'} • Booking #${order.bookingNumber || booking?.bookingNumber || ''}`,
+          prefill: {
+            name: customerName || booking?.customerName || '',
+            contact: customerPhone || booking?.customerPhone || '',
+          },
+          notes: {
+            bookingId,
+            bookingNumber: order.bookingNumber || booking?.bookingNumber || '',
+          },
+          theme: { color: '#E11D48' },
+          handler: async (response: any) => {
+            try {
+              // 3. Backend verifies the Razorpay HMAC signature and marks the booking paid
+              const verifyRes = await apiRequest<any>('/payments/verify', {
+                method: 'POST',
+                body: JSON.stringify({
+                  bookingId,
+                  orderId: order.orderId,
+                  paymentId: response.razorpay_payment_id,
+                  signature: response.razorpay_signature,
+                }),
+              });
+              if (!verifyRes.success || !verifyRes.data) {
+                throw new Error(
+                  verifyRes.error?.message ||
+                    'Payment verification failed. If money was deducted, Razorpay will auto-refund it.'
+                );
+              }
 
-      const details: RazorpayReceiptData = {
-        receiptNumber: generatedReceipt,
-        paymentId: generatedPaymentId,
-        orderId: generatedOrderId,
-        rrn: generatedRrn,
-        amount: finalAmount,
-        timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-        method: methodName,
-        completionOtp: generatedOtp,
-        serviceName: booking?.serviceName || booking?.serviceId?.name || 'Verified Doorstep Service',
-        providerName: booking?.providerName || 'Certified Specialist',
-        scheduledDate: booking?.scheduledDate || new Date().toISOString().split('T')[0],
-        scheduledTimeSlot: booking?.scheduledTimeSlot || '11:00 - 13:00',
-        rawBase,
-        platformFee,
-        gst,
-      };
+              const verified = verifyRes.data;
+              const paidAmount = Number(verified.payment?.amount ?? order.amount ?? finalAmount);
+              const paidBase = Math.round(paidAmount / 1.239);
+              const paidFee = Math.round(paidBase * 0.05);
+              const paidGst = Math.max(0, paidAmount - paidBase - paidFee);
+              const methodLabel = methodName || 'RAZORPAY';
+              const receipt: RazorpayReceiptData = {
+                receiptNumber: `RCPT-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,
+                paymentId: response.razorpay_payment_id,
+                orderId: order.orderId,
+                rrn: response.razorpay_payment_id,
+                amount: paidAmount,
+                timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+                method: methodLabel,
+                completionOtp: booking?.completionOtp || '----',
+                serviceName: booking?.serviceName || booking?.serviceId?.name || 'Verified Doorstep Service',
+                providerName: booking?.providerName || 'Certified Specialist',
+                scheduledDate: booking?.scheduledDate || new Date().toISOString().split('T')[0],
+                scheduledTimeSlot: booking?.scheduledTimeSlot || '10:00 - 11:00',
+                rawBase: paidBase,
+                platformFee: paidFee,
+                gst: paidGst,
+              };
 
-      setReceiptDetails(details);
-      setStage('RECEIPT');
+              finish(() => {
+                setReceiptDetails(receipt);
+                setStage('ANIMATING_COIN');
+                setAnimationStep(3);
+                setAnimationProgress(100);
+                window.setTimeout(() => {
+                  setStage('RECEIPT');
+                  setIsLaunching(false);
+                  onPaymentSuccess(bookingId, methodLabel, response.razorpay_payment_id, receipt);
+                }, 1800);
+                resolve();
+              });
+            } catch (err: any) {
+              finish(() => reject(err instanceof Error ? err : new Error(String(err))));
+            }
+          },
+          modal: {
+            escape: true,
+            backdropclose: false,
+            confirm_close: true,
+            ondismiss: () =>
+              finish(() => reject(new Error('Payment cancelled. You can retry whenever you are ready.'))),
+          },
+        });
 
-      // Notify parent component of confirmed payment
-      const bookingId = booking?.id || booking?._id || 'BK-LIVE';
-      onPaymentSuccess(bookingId, methodName, generatedPaymentId, details);
-    }, 2800);
+        rzp.on('payment.failed', (resp: any) => {
+          const desc =
+            resp?.error?.description || resp?.error?.reason || 'Payment failed at Razorpay. Please try another method.';
+          finish(() => reject(new Error(desc)));
+        });
+
+        rzp.open();
+      });
+    } catch (err: any) {
+      setIsLaunching(false);
+      const message = err?.message || 'Payment could not be completed. Please try again.';
+      if (/cancelled/i.test(message)) {
+        setPaymentError('Payment cancelled. No amount was charged - you can retry when ready.');
+      } else {
+        setPaymentError(message);
+        console.error('[RazorpayCheckout] Payment error:', message);
+      }
+    }
   };
 
   // Download printable Receipt
@@ -279,6 +404,26 @@ Customer Helpline: 1800-SERVICE-HUB (1800-737-8423) | support@servicehub.com
                   <X size={18} />
                 </button>
               </div>
+
+              {paymentError && (
+                <div
+                  role="alert"
+                  style={{
+                    margin: '12px 20px 0',
+                    padding: '10px 14px',
+                    borderRadius: 10,
+                    background: '#FEF2F2',
+                    border: '1px solid #FECACA',
+                    color: '#B91C1C',
+                    fontSize: '0.78rem',
+                    fontWeight: 600,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  {paymentError}
+                </div>
+              )}
+
 
               {/* Normal Checkout Content vs Coin Running Animation */}
               {stage === 'CHECKOUT' ? (

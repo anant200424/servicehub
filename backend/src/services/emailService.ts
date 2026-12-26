@@ -11,8 +11,13 @@ export class EmailService {
    */
   private static getCleanEmail(): string {
     const raw = (env.SMTP_FROM || env.SMTP_USER || 'support@servicehub.com').trim();
-    const match = raw.match(/<([^>]+)>/) || raw.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
-    return match ? match[1].trim() : raw;
+    // 1. "Display Name <user@example.com>" -> inner address
+    const angleMatch = raw.match(/<([^>]+)>/);
+    if (angleMatch?.[1]) return angleMatch[1].trim();
+    // 2. Bare email address anywhere in the string -> full match (no capture group)
+    const emailMatch = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    if (emailMatch?.[0]) return emailMatch[0].trim();
+    return raw;
   }
 
   /**

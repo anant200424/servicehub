@@ -6,6 +6,7 @@ import { qdrantService } from '../services/qdrantService.js';
 import { embeddingService } from '../services/embeddingService.js';
 import { llmService } from '../services/llmService.js';
 import { env } from '../config/env.js';
+import { redisService } from '../services/redisService.js';
 
 export class KnowledgeController {
   /**
@@ -159,12 +160,13 @@ export class KnowledgeController {
       // 3. Check Embedding Model
       const embeddingStatus = embeddingService.isReady() ? 'UP' : 'INITIALIZING';
 
-      // 4. Check Ollama LLM
-      const ollamaHealthy = await llmService.isHealthy();
-      const ollamaStatus = ollamaHealthy ? 'UP' : 'OFFLINE_FALLBACK_ACTIVE';
+      // 4. Check Hosted LLM (Gemini or Ollama)
+      const llmHealthy = await llmService.isHealthy();
+      const llmStatus = llmHealthy ? 'UP' : 'OFFLINE_FALLBACK_ACTIVE';
 
-      // 5. Redis Check (if configured)
-      const redisStatus = env.REDIS_URL ? 'CONFIGURED' : 'NOT_CONFIGURED';
+      // 5. Redis / Valkey Cache Check
+      const redisPing = await redisService.ping();
+      const redisStatus = redisPing.status;
 
       const isOverallHealthy = mongoStatus === 'UP' && qdrantStatus === 'UP';
 
@@ -186,13 +188,15 @@ export class KnowledgeController {
             dimensions: env.EMBEDDING_DIMENSIONS,
           },
           llm: {
-            status: ollamaStatus,
-            model: env.OLLAMA_MODEL,
-            endpoint: env.OLLAMA_BASE_URL,
+            status: llmStatus,
+            provider: llmService.getProvider(),
+            model: llmService.getModelName(),
+            endpoint: llmService.getEndpoint(),
             fallbackStrategy: 'VERIFIED_CONTEXT_GROUNDING',
           },
           redis: {
             status: redisStatus,
+            ...(redisPing.latencyMs !== undefined ? { latencyMs: redisPing.latencyMs } : {}),
           },
         },
       });

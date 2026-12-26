@@ -41,8 +41,9 @@ export class PaymentController {
     try {
       const sigHeader = (req.headers['x-razorpay-signature'] ||
         req.headers['stripe-signature']) as string | undefined;
+      const rawBody = (req as any).rawBody as string | undefined;
 
-      const result = await PaymentService.handleWebhook(req.body, sigHeader);
+      const result = await PaymentService.handleWebhook(req.body, sigHeader, rawBody);
       return res.status(200).json(result);
     } catch (error) {
       next(error);

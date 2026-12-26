@@ -58,9 +58,15 @@ export const env = {
   QDRANT_API_KEY: process.env.QDRANT_API_KEY || '',
   QDRANT_COLLECTION: process.env.QDRANT_COLLECTION || 'servicehub_knowledge',
 
-  // Ollama Local LLM
+  // Ollama Local / Cloud LLM (cloud uses https://ollama.com + OLLAMA_API_KEY)
   OLLAMA_BASE_URL: process.env.OLLAMA_BASE_URL || 'http://localhost:11434',
   OLLAMA_MODEL: process.env.OLLAMA_MODEL || 'qwen3:4b',
+  OLLAMA_API_KEY: process.env.OLLAMA_API_KEY || '',
+
+  // Google Gemini (OpenAI-compatible endpoint) - preferred hosted LLM when key is set
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
+  GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  LLM_PROVIDER: (process.env.LLM_PROVIDER || 'auto').toLowerCase(),
 
   // Embeddings Configuration
   EMBEDDING_MODEL: process.env.EMBEDDING_MODEL || 'Xenova/all-MiniLM-L6-v2',

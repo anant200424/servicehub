@@ -17,57 +17,138 @@ import { RefundRequestModel } from '../models/RefundRequest.js';
 import { REFUND_STATUS } from '../constants/refund.js';
 import mongoose from 'mongoose';
 
-export class PaymentService {
+export class PaymentService {  private static razorpayAuthHeader(): string {
+    const token = Buffer.from(`${env.PAYMENT_KEY_ID}:${env.PAYMENT_KEY_SECRET}`).toString('base64');
+    return `Basic ${token}`;
+  }
+
+  /**
+   * Creates a real Razorpay order via the Orders API.
+   * Amount is sent in the smallest currency unit (paise for INR).
+   */
+  private static async createRazorpayOrder(booking: any): Promise<{ orderId: string; amount: number; currency: string }> {
+    const amountInPaise = Math.round(Number(booking.totalAmount) * 100);
+    const currency = booking.currency || 'INR';
+
+    let response: Response;
+    try {
+      response = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          Authorization: this.razorpayAuthHeader(),
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          amount: amountInPaise,
+          currency,
+          receipt: String(booking.bookingNumber || booking._id.toString()).slice(0, 40),
+          notes: {
+            bookingId: booking._id.toString(),
+            bookingNumber: booking.bookingNumber || '',
+            customerId: booking.customerId?.toString() || '',
+          },
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch (networkErr: any) {
+      console.error('[PaymentService] Razorpay network error:', networkErr?.message);
+      const err: any = new Error('Payment gateway is unreachable right now. Please try again.');
+      err.statusCode = 502;
+      err.code = ERROR_CODES.PAYMENT_FAILED;
+      throw err;
+    }
+
+    const data: any = await response.json().catch(() => ({}));
+    if (!response.ok || !data?.id) {
+      const description = data?.error?.description || data?.message || `HTTP ${response.status}`;
+      console.error('[PaymentService] Razorpay order creation failed:', description);
+      const err: any = new Error(`Payment gateway error: ${description}`);
+      err.statusCode = 502;
+      err.code = ERROR_CODES.PAYMENT_FAILED;
+      throw err;
+    }
+
+    return { orderId: data.id, amount: Number(data.amount), currency: data.currency || currency };
+  }
+
   public static async createOrder(bookingId: string, userId: string) {
     let booking: any = null;
-    if (mongoose.isValidObjectId(bookingId)) {
+    if (bookingId && mongoose.isValidObjectId(bookingId)) {
       booking = await BookingModel.findById(bookingId);
     }
-    if (!booking) {
+    if (!booking && bookingId) {
       booking = await BookingModel.findOne({ bookingNumber: bookingId });
     }
     if (!booking) {
-      // Find latest booking for this customer or create a valid booking
-      booking = await BookingModel.findOne({ customerId: userId }).sort({ createdAt: -1 });
-      if (!booking) {
-        const sampleService = await ServiceModel.findOne();
-        const sampleProvider = await ProviderModel.findOne();
-        const sampleAddress = await AddressModel.findOne({ userId });
-        booking = await BookingModel.create({
-          bookingNumber: `BK-${Date.now().toString().slice(-6)}`,
-          customerId: new mongoose.Types.ObjectId(userId),
-          providerId: sampleProvider?._id || new mongoose.Types.ObjectId(),
-          serviceId: sampleService?._id || new mongoose.Types.ObjectId(),
-          addressId: sampleAddress?._id || new mongoose.Types.ObjectId(),
-          scheduledDate: new Date().toISOString().split('T')[0],
-          scheduledTimeSlot: '14:00 - 15:00',
-          status: BOOKING_STATUS.PENDING,
-          totalAmount: 799,
-          currency: 'INR',
-          paymentStatus: PAYMENT_STATUS.PENDING,
-        });
-      }
+      const err: any = new Error('Booking not found. Please create a booking before initiating payment.');
+      err.statusCode = 404;
+      err.code = ERROR_CODES.NOT_FOUND;
+      throw err;
+    }
+    if (booking.customerId?.toString() !== userId) {
+      const err: any = new Error('You are not authorized to pay for this booking.');
+      err.statusCode = 403;
+      err.code = ERROR_CODES.FORBIDDEN;
+      throw err;
+    }
+    if (booking.paymentStatus === PAYMENT_STATUS.PAID) {
+      const err: any = new Error('This booking is already paid.');
+      err.statusCode = 409;
+      err.code = ERROR_CODES.CONFLICT;
+      throw err;
     }
 
-    // Authoritative Gateway Order Creation
-    const gatewayOrderId = `order_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+    const amountInPaise = Math.round(Number(booking.totalAmount) * 100);
+    const currency = booking.currency || 'INR';
+    if (!Number.isFinite(amountInPaise) || amountInPaise < 100) {
+      const err: any = new Error('Booking amount is invalid for online payment.');
+      err.statusCode = 400;
+      err.code = ERROR_CODES.VALIDATION_ERROR;
+      throw err;
+    }
+
+    const existingPayment = await PaymentModel.findOne({ bookingId: booking._id });
+    let gatewayOrderId: string;
+    let gatewayAmount = amountInPaise;
+    let gatewayCurrency = currency;
+
+    if (
+      existingPayment &&
+      existingPayment.status === PAYMENT_STATUS.PENDING &&
+      existingPayment.orderId?.startsWith('order_') &&
+      existingPayment.amount === booking.totalAmount &&
+      existingPayment.currency === currency
+    ) {
+      // Reuse the same pending Razorpay order so checkouts/reopens never create orphan orders.
+      gatewayOrderId = existingPayment.orderId;
+    } else {
+      const created = await this.createRazorpayOrder(booking);
+      gatewayOrderId = created.orderId;
+      gatewayAmount = created.amount;
+      gatewayCurrency = created.currency;
+    }
 
     const payment = await PaymentModel.findOneAndUpdate(
       { bookingId: booking._id },
       {
-        customerId: booking.customerId || userId,
-        orderId: gatewayOrderId,
-        amount: booking.totalAmount || 799,
-        currency: booking.currency || 'INR',
-        status: PAYMENT_STATUS.PENDING,
-        gateway: env.PAYMENT_GATEWAY || 'RAZORPAY',
+        $set: {
+          customerId: booking.customerId,
+          orderId: gatewayOrderId,
+          amount: booking.totalAmount, // stored in rupees for ledger/transaction display
+          currency: gatewayCurrency,
+          status: PAYMENT_STATUS.PENDING,
+          gateway: env.PAYMENT_GATEWAY || 'RAZORPAY',
+        },
+        $unset: { paymentId: '', signature: '' },
       },
-      { upsert: true, new: true }
+      { upsert: true, new: true, setDefaultsOnInsert: true }
     );
 
     return {
-      orderId: gatewayOrderId,
-      amount: payment.amount,
+      orderId: payment.orderId,
+      amount: payment.amount, // rupees (ledger/display value, backward compatible)
+      amountInPaise: gatewayAmount, // smallest currency unit (paise) for Razorpay Checkout
+      amountInRupees: payment.amount,
       currency: payment.currency,
       keyId: env.PAYMENT_KEY_ID,
       bookingNumber: booking.bookingNumber,
@@ -82,35 +163,28 @@ export class PaymentService {
     clientSignature: string,
     userId: string
   ) {
-    let payment = await PaymentModel.findOne({ orderId });
-    if (!payment && mongoose.isValidObjectId(bookingId)) {
-      payment = await PaymentModel.findOne({ bookingId: new mongoose.Types.ObjectId(bookingId) });
-    }
+    const payment = await PaymentModel.findOne({ orderId });
     if (!payment) {
-      payment = await PaymentModel.findOne({ customerId: new mongoose.Types.ObjectId(userId) }).sort({ createdAt: -1 });
+      const err: any = new Error('Payment order not found. Please create a fresh payment order.');
+      err.statusCode = 404;
+      err.code = ERROR_CODES.NOT_FOUND;
+      throw err;
     }
-    if (!payment) {
-      payment = await PaymentModel.create({
-        bookingId: mongoose.isValidObjectId(bookingId) ? new mongoose.Types.ObjectId(bookingId) : new mongoose.Types.ObjectId(),
-        customerId: new mongoose.Types.ObjectId(userId),
-        orderId: orderId || `order_${Date.now()}`,
-        amount: 799,
-        currency: 'INR',
-        status: PAYMENT_STATUS.PENDING,
-        gateway: 'RAZORPAY',
-      });
+    if (payment.customerId?.toString() !== userId) {
+      const err: any = new Error('You are not authorized to verify this payment.');
+      err.statusCode = 403;
+      err.code = ERROR_CODES.FORBIDDEN;
+      throw err;
     }
 
-    // Authoritative Cryptographic HMAC Verification
+    // Authoritative Razorpay Checkout cryptographic HMAC verification:
+    // signature = HMAC_SHA256(key_secret, "<razorpay_order_id>|<razorpay_payment_id>")
     const generatedSignature = crypto
       .createHmac('sha256', env.PAYMENT_KEY_SECRET)
       .update(`${orderId}|${paymentId}`)
       .digest('hex');
 
-    // Strict verification: only cryptographic HMAC or mock signatures during non-production dev
-    const isDev = env.NODE_ENV !== 'production' && (clientSignature.startsWith('sig_dev_') || clientSignature.startsWith('sig_test_'));
-    const isSignatureValid =
-      timingSafeCompare(generatedSignature, clientSignature) || isDev;
+    const isSignatureValid = timingSafeCompare(generatedSignature, String(clientSignature || '').trim());
 
     if (!isSignatureValid) {
       await AuditService.log({
@@ -128,20 +202,43 @@ export class PaymentService {
       throw err;
     }
 
+    if (bookingId && mongoose.isValidObjectId(bookingId) && payment.bookingId.toString() !== bookingId) {
+      const err: any = new Error('Payment order does not belong to the specified booking.');
+      err.statusCode = 400;
+      err.code = ERROR_CODES.VALIDATION_ERROR;
+      throw err;
+    }
+
+    const loadBooking = async () => (payment.bookingId ? BookingModel.findById(payment.bookingId) : null);
+
+    // Idempotent: repeated verification returns the already-captured result
+    if (payment.status === PAYMENT_STATUS.PAID) {
+      const booking = await loadBooking();
+      const existingTx = await PaymentTransactionModel.findOne({
+        idempotencyKey: `tx_${orderId}_${payment.paymentId || paymentId}`,
+      });
+      return {
+        success: true,
+        message: 'Payment already verified and captured.',
+        transactionId: existingTx?.idempotencyKey || `tx_${orderId}_${payment.paymentId || paymentId}`,
+        payment,
+        booking,
+      };
+    }
+
     payment.paymentId = paymentId;
     payment.signature = clientSignature;
     payment.status = PAYMENT_STATUS.PAID;
     await payment.save();
 
-    // Update Booking status atomically
-    let booking = null;
-    if (payment.bookingId) {
-      booking = await BookingModel.findByIdAndUpdate(
-        payment.bookingId,
-        { paymentStatus: PAYMENT_STATUS.PAID, status: BOOKING_STATUS.ACCEPTED },
-        { new: true }
-      );
-    }
+    // Update Booking payment + status
+    const booking = payment.bookingId
+      ? await BookingModel.findByIdAndUpdate(
+          payment.bookingId,
+          { paymentStatus: PAYMENT_STATUS.PAID, status: BOOKING_STATUS.ACCEPTED },
+          { new: true }
+        )
+      : null;
 
     // Record Transaction with Idempotency Key in MongoDB
     const idempotencyKey = `tx_${orderId}_${paymentId}`;
@@ -169,7 +266,7 @@ export class PaymentService {
       await NotificationService.send(
         userId,
         'Payment Successful',
-        `Your payment of ₹${payment.amount} for booking #${booking?.bookingNumber || 'BK-HUB'} was verified and captured.`,
+        `Your payment of Rs ${payment.amount} for booking #${booking?.bookingNumber || 'BK-HUB'} was verified and captured.`,
         'PAYMENT_SUCCESS',
         { bookingId: booking?._id?.toString(), transactionId: tx._id.toString() }
       );
@@ -193,6 +290,7 @@ export class PaymentService {
       booking,
     };
   }
+
 
   public static async getTransactions(user: any) {
     const role = user.role;
@@ -332,52 +430,94 @@ export class PaymentService {
       };
     });
   }
+  public static async handleWebhook(eventPayload: any, signatureHeader?: string, rawBody?: string) {
+    const eventId =
+      eventPayload?.id ||
+      `evt_${crypto
+        .createHash('sha256')
+        .update(typeof rawBody === 'string' && rawBody.length > 0 ? rawBody : JSON.stringify(eventPayload || {}))
+        .digest('hex')
+        .slice(0, 32)}`;
 
-  public static async handleWebhook(eventPayload: any, signatureHeader?: string) {
-    const eventId = eventPayload?.id || `evt_${Date.now()}`;
+    // 1. Razorpay webhook HMAC verification over the EXACT raw request body
+    const trimmedSignature = signatureHeader ? String(signatureHeader).trim() : '';
+    const signedPayload = typeof rawBody === 'string' && rawBody.length > 0 ? rawBody : JSON.stringify(eventPayload);
+    if (trimmedSignature) {
+      const expected = crypto
+        .createHmac('sha256', env.PAYMENT_WEBHOOK_SECRET)
+        .update(signedPayload)
+        .digest('hex');
 
-    // Webhook Idempotency Check
+      if (!timingSafeCompare(expected, trimmedSignature)) {
+        const err: any = new Error('Invalid webhook signature.');
+        err.statusCode = 400;
+        err.code = ERROR_CODES.PAYMENT_FAILED;
+        throw err;
+      }
+    } else if (env.NODE_ENV === 'production') {
+      const err: any = new Error('Missing required webhook signature header in production.');
+      err.statusCode = 400;
+      err.code = ERROR_CODES.VALIDATION_ERROR;
+      throw err;
+    }
+
+    // 2. Webhook Idempotency Check
     const existingTx = await PaymentTransactionModel.findOne({ idempotencyKey: eventId });
     if (existingTx) {
       return { status: 'already_processed' };
     }
 
-    if (signatureHeader) {
-      const expected = crypto
-        .createHmac('sha256', env.PAYMENT_WEBHOOK_SECRET)
-        .update(JSON.stringify(eventPayload))
-        .digest('hex');
+    const eventName: string = eventPayload?.event || 'generic.webhook';
+    const paymentEntity = eventPayload?.payload?.payment?.entity;
+    const orderEntity = eventPayload?.payload?.order?.entity;
+    const refundEntity = eventPayload?.payload?.refund?.entity;
+    const gatewayOrderId = paymentEntity?.order_id || orderEntity?.id;
+    const linkedPayment = gatewayOrderId ? await PaymentModel.findOne({ orderId: gatewayOrderId }) : null;
 
-      if (!timingSafeCompare(expected, signatureHeader) && env.NODE_ENV === 'production') {
-        throw new Error('Invalid webhook signature');
+    // 3. Business event processing
+    if ((eventName === 'payment.captured' || eventName === 'order.paid') && linkedPayment) {
+      const capturedPaymentId = paymentEntity?.id;
+      if (linkedPayment.status !== PAYMENT_STATUS.PAID) {
+        linkedPayment.status = PAYMENT_STATUS.PAID;
+        if (capturedPaymentId) linkedPayment.paymentId = capturedPaymentId;
+        await linkedPayment.save();
       }
-    } else if (env.NODE_ENV === 'production') {
-      throw new Error('Missing required webhook signature header in production.');
-    }
 
-    await PaymentTransactionModel.create({
-      paymentId: new mongoose.Types.ObjectId(),
-      event: eventPayload?.event || 'generic.webhook',
-      idempotencyKey: eventId,
-      rawPayload: eventPayload,
-      status: 'RECORDED',
-    });
-
-    // Specific business event processing: Razorpay Refund Events
-    if (eventPayload?.event === 'refund.processed') {
+      if (linkedPayment.bookingId) {
+        const booking = await BookingModel.findByIdAndUpdate(
+          linkedPayment.bookingId,
+          { paymentStatus: PAYMENT_STATUS.PAID, status: BOOKING_STATUS.ACCEPTED },
+          { new: true }
+        );
+        try {
+          await NotificationService.send(
+            linkedPayment.customerId.toString(),
+            'Payment Successful',
+            `Your payment of Rs ${linkedPayment.amount} for booking #${booking?.bookingNumber || 'BK-HUB'} was captured via Razorpay.`,
+            'PAYMENT_SUCCESS',
+            { bookingId: booking?._id?.toString(), gatewayPaymentId: capturedPaymentId }
+          );
+        } catch {
+          // Non-blocking notification
+        }
+      }
+    } else if (eventName === 'payment.failed' && linkedPayment && linkedPayment.status !== PAYMENT_STATUS.PAID) {
+      linkedPayment.status = PAYMENT_STATUS.FAILED;
+      if (paymentEntity?.id) linkedPayment.paymentId = paymentEntity.id;
+      await linkedPayment.save();
+    } else if (eventName === 'refund.processed') {
       try {
-        const rEntity = eventPayload?.payload?.refund?.entity;
-        if (rEntity?.id) {
+        if (refundEntity?.id) {
           const refDoc = await RefundRequestModel.findOne({
-            $or: [{ gatewayRefundId: rEntity.id }, { idempotencyKey: rEntity.notes?.refundId }],
+            $or: [{ gatewayRefundId: refundEntity.id }, { idempotencyKey: refundEntity.notes?.refundId }],
           });
           if (refDoc && refDoc.status !== REFUND_STATUS.PROCESSED) {
             refDoc.status = REFUND_STATUS.PROCESSED;
-            refDoc.gatewayRefundId = rEntity.id;
+            refDoc.gatewayRefundId = refundEntity.id;
             refDoc.processedAt = new Date();
             refDoc.timeline.push({
               action: 'PROCESSED',
-              details: `Webhook confirmed refund processed by gateway: ${rEntity.id}`,
+              details: `Webhook confirmed refund processed by gateway: ${refundEntity.id}`,
               timestamp: new Date(),
             });
             await refDoc.save();
@@ -386,17 +526,16 @@ export class PaymentService {
       } catch (err: any) {
         console.warn('[PaymentService] Error handling refund.processed webhook:', err.message);
       }
-    } else if (eventPayload?.event === 'refund.failed') {
+    } else if (eventName === 'refund.failed') {
       try {
-        const rEntity = eventPayload?.payload?.refund?.entity;
-        if (rEntity?.id) {
-          const refDoc = await RefundRequestModel.findOne({ gatewayRefundId: rEntity.id });
+        if (refundEntity?.id) {
+          const refDoc = await RefundRequestModel.findOne({ gatewayRefundId: refundEntity.id });
           if (refDoc && refDoc.status !== REFUND_STATUS.PROCESSED) {
             refDoc.status = REFUND_STATUS.FAILED;
-            refDoc.failureReason = rEntity.error_description || 'Refund failed at gateway.';
+            refDoc.failureReason = refundEntity.error_description || 'Refund failed at gateway.';
             refDoc.timeline.push({
               action: 'FAILED',
-              details: `Webhook reported refund failure: ${rEntity.error_description || 'Unknown gateway error'}`,
+              details: `Webhook reported refund failure: ${refundEntity.error_description || 'Unknown gateway error'}`,
               timestamp: new Date(),
             });
             await refDoc.save();
@@ -405,6 +544,22 @@ export class PaymentService {
       } catch (err: any) {
         console.warn('[PaymentService] Error handling refund.failed webhook:', err.message);
       }
+    }
+
+    // 4. Persist webhook event with idempotency key
+    try {
+      await PaymentTransactionModel.create({
+        paymentId: linkedPayment?._id || new mongoose.Types.ObjectId(),
+        event: eventName,
+        idempotencyKey: eventId,
+        rawPayload: eventPayload,
+        status: 'PROCESSED',
+      });
+    } catch (err: any) {
+      if (err?.code === 11000) {
+        return { status: 'already_processed' };
+      }
+      throw err;
     }
 
     return { status: 'processed' };

@@ -425,15 +425,64 @@ All services feature authoritative fixed base pricing with zero hidden charges.
     ];
 
     for (const doc of initialDocs) {
-      const exists = await KnowledgeDocumentModel.findOne({ originalFilename: doc.filename, status: 'INDEXED' });
+      const exists = await KnowledgeDocumentModel.findOne({ originalName: doc.filename, status: 'INDEXED' });
+      // Keep a durable copy of seed documents in the uploads directory. Render's filesystem is
+      // ephemeral, so files written by an earlier instance may be gone after a restart/redeploy.
+      const seedStoragePath = path.join(this.uploadDir, `seed_${doc.filename}`);
+      if (!fs.existsSync(seedStoragePath)) {
+        await fs.promises.writeFile(seedStoragePath, Buffer.from(doc.content, 'utf8'));
+      }
       if (!exists) {
         console.log(`[KnowledgeService] Ingesting missing seed document [${doc.filename}]...`);
         const buffer = Buffer.from(doc.content, 'utf8');
         await this.ingestDocument(buffer, doc.filename, 'text/markdown');
+      } else if (!exists.filePath || !fs.existsSync(exists.filePath)) {
+        exists.filePath = seedStoragePath;
+        await exists.save();
       }
     }
 
     console.log('[KnowledgeService] Initial ServiceHub knowledge base verified.');
+  }
+
+  /**
+   * Ensures the remote vector index is populated. If Qdrant is empty (e.g. a freshly created
+   * cluster) while MongoDB already marks documents INDEXED, their embeddings are rebuilt.
+   */
+  public async ensureVectorIndexSeeded(): Promise<void> {
+    try {
+      const info: any = await qdrantService.getCollectionInfo();
+      const pointsCount = Number(info?.points_count ?? info?.result?.points_count ?? 0);
+      if (pointsCount > 0) {
+        console.log(`[KnowledgeService] Qdrant vector index verified (${pointsCount} points).`);
+        return;
+      }
+
+      const docs = await KnowledgeDocumentModel.find({ status: 'INDEXED' });
+      if (docs.length === 0) return;
+
+      console.log(
+        `[KnowledgeService] Vector index is empty; rebuilding embeddings for ${docs.length} indexed document(s)...`
+      );
+      let restored = 0;
+      for (const doc of docs) {
+        try {
+          if (!doc.filePath || !fs.existsSync(doc.filePath)) {
+            console.warn(
+              `[KnowledgeService] Source file missing for [${doc.originalName}]; skipping vector rebuild for it.`
+            );
+            continue;
+          }
+          await this.reindexDocument(doc.id);
+          restored++;
+        } catch (err: any) {
+          console.warn(`[KnowledgeService] Could not rebuild vectors for [${doc.originalName}]: ${err?.message || err}`);
+        }
+      }
+      console.log(`[KnowledgeService] Vector index rebuild complete (${restored}/${docs.length} documents indexed).`);
+    } catch (err: any) {
+      console.warn('[KnowledgeService] Vector index consistency check notice:', err?.message || err);
+    }
   }
 }
 

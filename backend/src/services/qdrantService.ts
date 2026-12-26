@@ -51,10 +51,24 @@ export class QdrantService {
         ? path.resolve(process.cwd(), 'backend', 'data', 'knowledge_uploads', 'local_vector_cache.json')
         : candidates[0]);
     
+    const qdrantUrl = env.QDRANT_URL || 'http://localhost:6333';
     const clientOptions: Record<string, any> = {
-      url: env.QDRANT_URL || 'http://localhost:6333',
+      url: qdrantUrl,
       checkCompatibility: false,
     };
+
+    // @qdrant/js-client-rest defaults to port 6333 when the URL omits a port, which breaks
+    // hosted HTTPS endpoints (Render/cloud on 443). Derive the port from the URL explicitly.
+    try {
+      const parsedUrl = new URL(qdrantUrl);
+      if (parsedUrl.port) {
+        clientOptions.port = Number(parsedUrl.port);
+      } else {
+        clientOptions.port = parsedUrl.protocol === 'https:' ? 443 : 80;
+      }
+    } catch {
+      // Invalid URL - let the client raise its configuration error
+    }
 
     if (env.QDRANT_API_KEY && env.QDRANT_API_KEY.trim() !== '') {
       clientOptions.apiKey = env.QDRANT_API_KEY.trim();

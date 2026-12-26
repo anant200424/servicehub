@@ -88,15 +88,25 @@ export class AuthService {
     );
 
     // Send real verification email via EmailService
-    await EmailService.sendVerificationOtp(email, otp, data.firstName);
+    const emailSent = await EmailService.sendVerificationOtp(email, otp, data.firstName);
+    if (!emailSent) {
+      console.warn(`[AuthService] Verification email dispatch failed for ${email}; OTP remains valid for 10 minutes.`);
+    }
 
     // Send real/simulated SMS OTP to user's mobile number
-    await SmsService.sendOtp(phone, otp);
+    const smsSent = await SmsService.sendOtp(phone, otp);
+    if (!smsSent) {
+      console.warn(`[AuthService] SMS OTP dispatch failed for ${phone}; email OTP is still valid.`);
+    }
 
     return {
-      message: 'A 6-digit verification code has been dispatched to your mobile and email address.',
+      message: emailSent
+        ? 'A 6-digit verification code has been dispatched to your email address and mobile phone.'
+        : 'A 6-digit verification code has been generated. Email delivery is currently unavailable; please retry or use resend.',
       email,
       phone,
+      emailSent,
+      smsSent,
     };
   }
 
@@ -225,11 +235,15 @@ export class AuthService {
     record.expiresAt = new Date(Date.now() + 10 * 60 * 1000);
     await record.save();
 
-    await EmailService.sendVerificationOtp(normalizedEmail, otp, record.registrationData.firstName);
-    await SmsService.sendOtp(record.registrationData.phone, otp);
+    const emailSent = await EmailService.sendVerificationOtp(normalizedEmail, otp, record.registrationData.firstName);
+    const smsSent = await SmsService.sendOtp(record.registrationData.phone, otp);
 
     return {
-      message: 'A fresh verification code has been dispatched to your mobile and email address.',
+      message: emailSent
+        ? 'A fresh verification code has been dispatched to your mobile and email address.'
+        : 'A fresh verification code was generated, but email delivery failed. Please try again shortly.',
+      emailSent,
+      smsSent,
     };
   }
 
@@ -543,7 +557,10 @@ export class AuthService {
     });
 
     // Dispatch real email via SMTP (Ethereal test inbox in dev, real SMTP in prod)
-    await EmailService.sendPasswordResetEmail(user.email, resetToken, user.firstName);
+    const resetEmailSent = await EmailService.sendPasswordResetEmail(user.email, resetToken, user.firstName);
+    if (!resetEmailSent) {
+      console.warn(`[AuthService] Password reset email dispatch failed for ${user.email}.`);
+    }
 
     return {
       message: 'If this email is registered, password reset instructions have been sent.',

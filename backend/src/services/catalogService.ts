@@ -3,14 +3,26 @@ import { ServiceModel } from '../models/Service.js';
 import { ProviderModel } from '../models/Provider.js';
 import { ERROR_CODES } from '../constants/errorCodes.js';
 import mongoose from 'mongoose';
+import { redisService } from './redisService.js';
 
 export class CatalogService {
+  private static readonly CATEGORIES_CACHE_KEY = 'catalog:categories';
+  private static readonly SERVICE_CACHE_PREFIX = 'catalog:service:';
+
   public static async getCategories() {
-    return CategoryModel.find({ isActive: true }).sort({ sortOrder: 1, name: 1 });
+    const cached = await redisService.getJson<any[]>(this.CATEGORIES_CACHE_KEY);
+    if (Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+    const categories = await CategoryModel.find({ isActive: true }).sort({ sortOrder: 1, name: 1 }).lean();
+    await redisService.setJson(this.CATEGORIES_CACHE_KEY, categories, 300);
+    return categories;
   }
 
   public static async createCategory(data: any) {
-    return CategoryModel.create(data);
+    const category = await CategoryModel.create(data);
+    await redisService.del(this.CATEGORIES_CACHE_KEY);
+    return category;
   }
 
   public static async getServices(query: {
@@ -214,6 +226,12 @@ export class CatalogService {
   }
 
   public static async getServiceById(idOrSlug: string) {
+    const cacheKey = `${this.SERVICE_CACHE_PREFIX}${String(idOrSlug || '').toLowerCase()}`;
+    const cached = await redisService.getJson<any>(cacheKey);
+    if (cached && cached.service) {
+      return cached;
+    }
+
     let service: any = null;
     if (mongoose.Types.ObjectId.isValid(idOrSlug)) {
       service = await ServiceModel.findById(idOrSlug).populate('categoryId', 'name slug icon');
@@ -248,14 +266,22 @@ export class CatalogService {
       .populate('userId', 'firstName lastName avatarUrl')
       .sort({ rating: -1 });
 
-    return {
+    const result = {
       service,
       providers,
     };
+    try {
+      await redisService.setJson(cacheKey, JSON.parse(JSON.stringify(result)), 120);
+    } catch {
+      // Cache population is best-effort
+    }
+    return result;
   }
 
   public static async createService(data: any) {
-    return ServiceModel.create(data);
+    const service = await ServiceModel.create(data);
+    await redisService.delByPrefix('catalog:');
+    return service;
   }
 
   public static async updateService(id: string, data: any) {
@@ -266,6 +292,7 @@ export class CatalogService {
       err.code = ERROR_CODES.NOT_FOUND;
       throw err;
     }
+    await redisService.delByPrefix('catalog:');
     return service;
   }
 }
