@@ -110,7 +110,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       status: 'VIP Customer',
       lastActive: '2 hours ago',
       verified: true,
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg',
     },
     {
       id: 'c2',
@@ -123,7 +123,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       status: 'Loyal Client',
       lastActive: 'Yesterday',
       verified: true,
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301768/servicehub/catalog/photo-1494790108377-be9c29b29330.jpg',
     },
     {
       id: 'c3',
@@ -136,7 +136,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       status: 'Active Client',
       lastActive: '3 days ago',
       verified: true,
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
     },
     {
       id: 'c4',
@@ -149,7 +149,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       status: 'Active Client',
       lastActive: '5 days ago',
       verified: true,
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301780/servicehub/catalog/photo-1517841905240-472988babdf9.jpg',
     },
     {
       id: 'c5',
@@ -162,7 +162,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       status: 'Verified Customer',
       lastActive: '1 week ago',
       verified: true,
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
     },
   ];
 
@@ -202,7 +202,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       onTimeSla: '99.4%',
       escrowCleared: '₹18,400',
       status: 'Top Rated Pro',
-      avatar: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301787/servicehub/catalog/photo-1540569014015-19a7be504e3a.jpg',
     },
     {
       id: 'v2',
@@ -216,7 +216,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       onTimeSla: '98.8%',
       escrowCleared: '₹14,200',
       status: 'Top Rated Pro',
-      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301783/servicehub/catalog/photo-1522075469751-3a6694fb2f61.jpg',
     },
     {
       id: 'v3',
@@ -230,7 +230,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       onTimeSla: '99.8%',
       escrowCleared: '₹22,800',
       status: 'Premier Vendor',
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301774/servicehub/catalog/photo-1506794778202-cad84cf45f1d.jpg',
     },
     {
       id: 'v4',
@@ -244,7 +244,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       onTimeSla: '98.2%',
       escrowCleared: '₹11,400',
       status: 'Verified Partner',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301797/servicehub/catalog/photo-1573496359142-b8d87734a5a2.jpg',
     },
     {
       id: 'v5',
@@ -258,7 +258,7 @@ export const AdminAnalyticsSection: React.FC<AdminAnalyticsSectionProps> = ({
       onTimeSla: '99.2%',
       escrowCleared: '₹16,500',
       status: 'Top Rated Pro',
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301798/servicehub/catalog/photo-1580489944761-15a19d654956.jpg',
     },
   ];
 

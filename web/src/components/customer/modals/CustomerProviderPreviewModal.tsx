@@ -43,7 +43,7 @@ export const CustomerProviderPreviewModal: React.FC<CustomerProviderPreviewModal
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '4px 0' }}>
           <div style={{ position: 'relative', height: 160, borderRadius: 14, overflow: 'hidden' }}>
             <img
-              src={selectedProviderPreview.coverImage || 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80'}
+              src={selectedProviderPreview.coverImage || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg'}
               alt={selectedProviderPreview.businessName}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />

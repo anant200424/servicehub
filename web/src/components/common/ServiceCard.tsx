@@ -40,7 +40,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       : service.category || 'Service';
 
   const defaultImage =
-    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80';
+    'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
   const imageSrc = getServiceImageUrl(service) || service.imageUrl || defaultImage;
 
   const rating = service.rating || 4.9;

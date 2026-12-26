@@ -660,7 +660,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
         {/* Right Column: Flush Photo Edge-to-Edge with Modern Curved Arch */}
         <div className="sh-hero-exact-image-col">
           <img
-            src="/hero-service-pro.jpg"
+            src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301695/servicehub/static/hero-service-pro.jpg"
             alt="ServiceHub Professional and Homeowner"
             className="sh-hero-exact-img"
             loading="eager"

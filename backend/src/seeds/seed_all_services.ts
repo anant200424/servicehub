@@ -8,7 +8,7 @@ const CATEGORIES_DATA = [
     slug: 'ac-repair',
     description: 'Jet pump servicing, gas recharging, washing machine and refrigerator fixes.',
     icon: 'wind',
-    imageUrl: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301818/servicehub/catalog/photo-1621905252507-b35492cc74b4.jpg',
     sortOrder: 1,
   },
   {
@@ -16,7 +16,7 @@ const CATEGORIES_DATA = [
     slug: 'cleaning',
     description: 'Comprehensive home sanitization, kitchen grease removal, and sofa shampooing.',
     icon: 'spray-can',
-    imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
     sortOrder: 2,
   },
   {
@@ -24,7 +24,7 @@ const CATEGORIES_DATA = [
     slug: 'electrician',
     description: 'Certified wiring, short-circuit diagnostics, fixture mounting, and switches.',
     icon: 'zap',
-    imageUrl: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301817/servicehub/catalog/photo-1621905251918-48416bd8575a.jpg',
     sortOrder: 3,
   },
   {
@@ -32,7 +32,7 @@ const CATEGORIES_DATA = [
     slug: 'plumbing',
     description: 'Expert pipe repairs, tap fixes, drain declogging, and sanitary installations.',
     icon: 'wrench',
-    imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301807/servicehub/catalog/photo-1585704032915-c3400ca199e7.jpg',
     sortOrder: 4,
   },
   {
@@ -40,7 +40,7 @@ const CATEGORIES_DATA = [
     slug: 'haircut-grooming',
     description: 'Men & Women styling, fades, beard sculpting and grooming at your convenience.',
     icon: 'scissors',
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
     sortOrder: 5,
   },
   {
@@ -48,7 +48,7 @@ const CATEGORIES_DATA = [
     slug: 'salon-spa',
     description: 'Facials, relaxing massages, pedicures, and organic skin treatments.',
     icon: 'sparkles',
-    imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301786/servicehub/catalog/photo-1540555700478-4be289fbecef.jpg',
     sortOrder: 6,
   },
   {
@@ -56,7 +56,7 @@ const CATEGORIES_DATA = [
     slug: 'pest-control',
     description: 'Cockroach, bed bug, termite, and mosquito eradication with non-toxic solutions.',
     icon: 'shield',
-    imageUrl: 'https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301820/servicehub/catalog/photo-1628177142898-93e36e4e3a50.jpg',
     sortOrder: 7,
   },
   {
@@ -64,7 +64,7 @@ const CATEGORIES_DATA = [
     slug: 'carpentry',
     description: 'Master carpentry, door lock repairs, wardrobe fittings, and custom assembly.',
     icon: 'hammer',
-    imageUrl: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301785/servicehub/catalog/photo-1538688525198-9b88f6f53126.jpg',
     sortOrder: 8,
   },
 ];
@@ -78,7 +78,7 @@ const SERVICES_DATA = [
     description: 'Indoor coil high-pressure wash, outdoor condenser unit cleaning, filter sanitization, and gas pressure diagnostic check.',
     durationMinutes: 60,
     basePrice: 699,
-    imageUrl: '/services/ac-jet-cleaning.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301714/servicehub/static/services/ac-jet-cleaning.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -87,7 +87,7 @@ const SERVICES_DATA = [
     description: 'Nitrogen pressure leak detection, copper brazing joint weld, full vacuumization, and pure R32/R410A gas recharge.',
     durationMinutes: 90,
     basePrice: 1899,
-    imageUrl: '/services/ac-gas-leak.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301710/servicehub/static/services/ac-gas-leak.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -96,7 +96,7 @@ const SERVICES_DATA = [
     description: 'Standard wall-mount bracket drilling, core cut wall sleeve, copper flare fitting, vacuum leak check, and vibration test.',
     durationMinutes: 120,
     basePrice: 1299,
-    imageUrl: '/services/ac-repair.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301717/servicehub/static/services/ac-repair.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -105,7 +105,7 @@ const SERVICES_DATA = [
     description: 'Microcontroller multimeter diagnostic, capacitor replacement, sensor soldering, and surge protection testing.',
     durationMinutes: 60,
     basePrice: 849,
-    imageUrl: '/services/ac-repair.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301717/servicehub/static/services/ac-repair.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -114,7 +114,7 @@ const SERVICES_DATA = [
     description: 'Compressor relay replacement, capillary tube flushing, thermostat calibration, and magnetic door gasket sealing.',
     durationMinutes: 90,
     basePrice: 1149,
-    imageUrl: '/services/appliance-fridge.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301718/servicehub/static/services/appliance-fridge.jpg',
   },
   {
     catSlug: 'ac-repair',
@@ -123,7 +123,7 @@ const SERVICES_DATA = [
     description: 'Motor belt adjustment, drain pump unclogging, spider arm inspection, and high-temp descaling wash.',
     durationMinutes: 75,
     basePrice: 799,
-    imageUrl: '/services/appliance-washing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301719/servicehub/static/services/appliance-washing.jpg',
   },
 
   // Deep Cleaning
@@ -134,7 +134,7 @@ const SERVICES_DATA = [
     description: 'Intensive mechanized scrubbing, bathroom acid-free descaling, kitchen grease removal, balcony wash, and floor buffing.',
     durationMinutes: 180,
     basePrice: 1499,
-    imageUrl: '/services/cleaning.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -143,7 +143,7 @@ const SERVICES_DATA = [
     description: 'Baffle filter ultrasonic cleaning, stove oil carbonization removal, exhaust fan wash, tile scrub, and granite slab buffing.',
     durationMinutes: 120,
     basePrice: 1249,
-    imageUrl: '/services/cleaning-kitchen.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301738/servicehub/static/services/cleaning-kitchen.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -152,7 +152,7 @@ const SERVICES_DATA = [
     description: 'Anti-calc descaling on wall tiles, shower enclosure limescale removal, mirror buffing, and hospital-grade commode sanitization.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: '/services/cleaning-bathroom.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301736/servicehub/static/services/cleaning-bathroom.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -161,7 +161,7 @@ const SERVICES_DATA = [
     description: 'High-power dry vacuum extraction, organic active foam injection, stain scrubbing, and 95% moisture extraction.',
     durationMinutes: 90,
     basePrice: 899,
-    imageUrl: '/services/cleaning-sofa.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301740/servicehub/static/services/cleaning-sofa.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -170,7 +170,7 @@ const SERVICES_DATA = [
     description: 'High-pressure water jet railing wash, pigeon mess disinfection, sliding window track cleaning, and streak-free buffing.',
     durationMinutes: 45,
     basePrice: 449,
-    imageUrl: '/services/cleaning-balcony.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301725/servicehub/static/services/cleaning-balcony.jpg',
   },
   {
     catSlug: 'cleaning',
@@ -179,7 +179,7 @@ const SERVICES_DATA = [
     description: 'Rotary scrubbing machine disc cleaning, crystallized wax polishing, hard water stain removal, and glossy sealant.',
     durationMinutes: 150,
     basePrice: 1699,
-    imageUrl: '/services/cleaning-floor.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301737/servicehub/static/services/cleaning-floor.jpg',
   },
 
   // Electrical
@@ -190,7 +190,7 @@ const SERVICES_DATA = [
     description: 'Faulty switch & socket modular replacement, earthing test, MCB trip diagnostics, and short-circuit troubleshooting.',
     durationMinutes: 45,
     basePrice: 349,
-    imageUrl: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301817/servicehub/catalog/photo-1621905251918-48416bd8575a.jpg',
   },
   {
     catSlug: 'electrician',
@@ -199,7 +199,7 @@ const SERVICES_DATA = [
     description: 'Thermal imaging camera scan of main distribution box, earth leakage breaker testing, load balancing, and hazard report.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: '/services/electrical-audit.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301743/servicehub/static/services/electrical-audit.jpg',
   },
   {
     catSlug: 'electrician',
@@ -208,7 +208,7 @@ const SERVICES_DATA = [
     description: 'Heavy-duty trolley assembly, pure copper terminal lug crimping, acid gravity check, and bypass switch calibration.',
     durationMinutes: 75,
     basePrice: 799,
-    imageUrl: '/services/electrical-inverter.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301745/servicehub/static/services/electrical-inverter.jpg',
   },
   {
     catSlug: 'electrician',
@@ -217,7 +217,7 @@ const SERVICES_DATA = [
     description: 'Heavy ceiling fastener anchor drilling, electronic regulator pairing, blade balance weight balancing, and test spin.',
     durationMinutes: 35,
     basePrice: 299,
-    imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301779/servicehub/catalog/photo-1513694203232-719a280e022f.jpg',
   },
   {
     catSlug: 'electrician',
@@ -226,7 +226,7 @@ const SERVICES_DATA = [
     description: 'Neutral wire conversion, smart touch switchboard wiring, mobile app pairing, Alexa/Google Assistant scene integration.',
     durationMinutes: 90,
     basePrice: 999,
-    imageUrl: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301790/servicehub/catalog/photo-1558002038-1055907df827.jpg',
   },
 
   // Plumbing
@@ -237,7 +237,7 @@ const SERVICES_DATA = [
     description: 'Acoustic ultrasound sensor hidden wall leak detection, CPVC/GI pipe heating welding, and hydrostatic pressure testing.',
     durationMinutes: 60,
     basePrice: 499,
-    imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301807/servicehub/catalog/photo-1585704032915-c3400ca199e7.jpg',
   },
   {
     catSlug: 'plumbing',
@@ -246,7 +246,7 @@ const SERVICES_DATA = [
     description: 'Motorized rotating steel snake auger clearing, heavy grease dissolution compound, and waste line sanitization.',
     durationMinutes: 45,
     basePrice: 649,
-    imageUrl: '/services/plumbing-drain.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301752/servicehub/static/services/plumbing-drain.jpg',
   },
   {
     catSlug: 'plumbing',
@@ -255,7 +255,7 @@ const SERVICES_DATA = [
     description: 'Wall mixer installation, hot/cold water pressure adjustment, PTFE tape thread seal, and overhead rain shower mount.',
     durationMinutes: 40,
     basePrice: 399,
-    imageUrl: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301804/servicehub/catalog/photo-1584622781564-1d987f7333c1.jpg',
   },
   {
     catSlug: 'plumbing',
@@ -264,7 +264,7 @@ const SERVICES_DATA = [
     description: 'Sludge slurry dewatering, mechanized rotary stiff brush scrubbing, anti-bacterial chlorine wash, and UV lamp exposure.',
     durationMinutes: 90,
     basePrice: 899,
-    imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301773/servicehub/catalog/photo-1504307651254-35680f356dfd.jpg',
   },
   {
     catSlug: 'plumbing',
@@ -273,7 +273,7 @@ const SERVICES_DATA = [
     description: 'Spun pre-filter cartridge swap, reverse osmosis 75 GPD membrane change, post-carbon polishing, and TDS water test.',
     durationMinutes: 50,
     basePrice: 549,
-    imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301782/servicehub/catalog/photo-1521791136064-7986c2920216.jpg',
   },
 
   // Haircut & Grooming / Salon
@@ -284,7 +284,7 @@ const SERVICES_DATA = [
     description: 'Detailed facial profile consultation, ergonomic scissor taper, clean straight razor neckline edging, and hair tonic finish.',
     durationMinutes: 45,
     basePrice: 399,
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
   },
   {
     catSlug: 'haircut-grooming',
@@ -293,7 +293,7 @@ const SERVICES_DATA = [
     description: 'Bespoke fade & scissor haircut, hot towel steaming, razor sharp cheek line trimming, and argan beard oil styling.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: '/services/grooming-beard.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301747/servicehub/static/services/grooming-beard.jpg',
   },
   {
     catSlug: 'haircut-grooming',
@@ -302,7 +302,7 @@ const SERVICES_DATA = [
     description: 'Activated charcoal micro-exfoliation, blackhead ultrasonic extraction, hydrating aloe face pack, and 20-min head massage.',
     durationMinutes: 60,
     basePrice: 799,
-    imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301786/servicehub/catalog/photo-1540555700478-4be289fbecef.jpg',
   },
   {
     catSlug: 'haircut-grooming',
@@ -311,7 +311,7 @@ const SERVICES_DATA = [
     description: 'Warm organic essential oils, neuromuscular trigger point muscle release, back stiffness therapy, and disposable spa kit.',
     durationMinutes: 60,
     basePrice: 1399,
-    imageUrl: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301788/servicehub/catalog/photo-1544161515-4ab6ce6db874.jpg',
   },
   {
     catSlug: 'haircut-grooming',
@@ -320,7 +320,7 @@ const SERVICES_DATA = [
     description: 'Hydrolyzed keratin protein cream infusion, nano-mist steam treatment, hair fiber seal, and blowout blowdry finish.',
     durationMinutes: 90,
     basePrice: 1599,
-    imageUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301793/servicehub/catalog/photo-1560066984-138dadb4c035.jpg',
   },
 
   // Pest Control
@@ -331,7 +331,7 @@ const SERVICES_DATA = [
     description: 'Odorless Bayer Maxforce targeted gel dots in kitchen cabinets, crack & crevice anti-ant barrier spray, 90-day warranty.',
     durationMinutes: 60,
     basePrice: 899,
-    imageUrl: 'https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301820/servicehub/catalog/photo-1628177142898-93e36e4e3a50.jpg',
   },
   {
     catSlug: 'pest-control',
@@ -340,7 +340,7 @@ const SERVICES_DATA = [
     description: 'Mattress seam steam heating, synthetic pyrethroid micro-encapsulated spray, baseboard treatment, and 60-day warranty.',
     durationMinutes: 90,
     basePrice: 1499,
-    imageUrl: 'https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301821/servicehub/catalog/photo-1632759145351-1d592919f522.jpg',
   },
   {
     catSlug: 'pest-control',
@@ -349,7 +349,7 @@ const SERVICES_DATA = [
     description: 'Precision drilling at 1-foot intervals along skirting walls, high-pressure termiticide chemical infusion, and wax hole sealing.',
     durationMinutes: 120,
     basePrice: 2199,
-    imageUrl: 'https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301806/servicehub/catalog/photo-1584634731339-252c581abfc5.jpg',
   },
 
   // Carpentry
@@ -360,7 +360,7 @@ const SERVICES_DATA = [
     description: 'Mortise lock cylinder replacement, sagging main door hinge plane alignment, strike plate adjustment, and lubrication.',
     durationMinutes: 35,
     basePrice: 299,
-    imageUrl: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301785/servicehub/catalog/photo-1538688525198-9b88f6f53126.jpg',
   },
   {
     catSlug: 'carpentry',
@@ -369,7 +369,7 @@ const SERVICES_DATA = [
     description: 'Heavy aluminum bottom track de-grit cleaning, ball bearing nylon roller replacement, soft-close dampener alignment.',
     durationMinutes: 50,
     basePrice: 499,
-    imageUrl: 'https://images.unsplash.com/photo-1502005229762-ee1b2da9700d?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301789/servicehub/catalog/photo-1556911220-e15b29be8c8f.jpg',
   },
 ];
 

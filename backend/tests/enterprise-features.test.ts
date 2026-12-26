@@ -67,7 +67,7 @@ describe('Enterprise Real-Time Map, Geospatial Discovery, KYC & RBAC Test Suite'
       name: `Plumbing_${Date.now()}`,
       slug: `plumbing-${Date.now()}`,
       description: 'Plumbing and leak repairs',
-      imageUrl: 'https://images.unsplash.com/photo-1585747860715',
+      imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg',
       isActive: true,
     });
 
@@ -76,7 +76,7 @@ describe('Enterprise Real-Time Map, Geospatial Discovery, KYC & RBAC Test Suite'
       slug: `pipe-leak-${Date.now()}`,
       categoryId: testCategory._id,
       description: 'Standard doorstep pipe leakage fixing and sealing',
-      imageUrl: 'https://images.unsplash.com/photo-1585747860715',
+      imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg',
       basePrice: 499,
       durationMinutes: 60,
       isActive: true,

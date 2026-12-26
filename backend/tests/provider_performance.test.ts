@@ -74,7 +74,7 @@ describe('ServiceHub Enterprise Provider Performance & Quality Management Test S
       name: 'Home Repairs',
       slug: 'home-repairs',
       description: 'Plumbing and Electrical',
-      imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952',
+      imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
     });
 
     testService = await ServiceModel.create({
@@ -84,7 +84,7 @@ describe('ServiceHub Enterprise Provider Performance & Quality Management Test S
       categoryId: category._id,
       basePrice: 599,
       durationMinutes: 60,
-      imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952',
+      imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
     });
 
     // 2. Create Providers

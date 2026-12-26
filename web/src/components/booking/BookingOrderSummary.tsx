@@ -62,7 +62,7 @@ export const BookingOrderSummary: React.FC<BookingOrderSummaryProps> = ({
             alt={service?.name || 'Service'}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80';
+              e.currentTarget.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
             }}
             style={{ width: 64, height: 64, borderRadius: 'var(--sh-radius-md)', objectFit: 'cover' }}
           />

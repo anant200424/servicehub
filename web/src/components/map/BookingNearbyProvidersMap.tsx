@@ -53,14 +53,14 @@ const CITY_CENTERS: Record<string, { name: string; lat: number; lng: number }> =
 };
 
 const VERIFIED_AVATARS = [
-  'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301787/servicehub/catalog/photo-1540569014015-19a7be504e3a.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301765/servicehub/catalog/photo-1472099645785-5658abf4ff4e.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301781/servicehub/catalog/photo-1519085360753-af0119f7cbe7.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301783/servicehub/catalog/photo-1522075469751-3a6694fb2f61.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301794/servicehub/catalog/photo-1560250097-0b93528c311a.jpg',
 ];
 
 const getSafeAvatarUrl = (avatar?: string | null, index = 0): string => {
@@ -187,7 +187,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           id: '6abcaea47e2f8b511ac005ee',
           name: 'Rajesh Sharma',
           businessName: 'Sharma Technical Solutions',
-          avatar: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=160&q=80',
+          avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301787/servicehub/catalog/photo-1540569014015-19a7be504e3a.jpg',
           rating: 4.96,
           totalReviews: 184,
           trade: 'Master Certified Specialist',
@@ -202,7 +202,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           id: '6abcaea47e2f8b511ac005e8',
           name: 'Sunil Verma',
           businessName: 'Apex Home Systems',
-          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
+          avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
           rating: 4.92,
           totalReviews: 142,
           trade: 'Senior Doorstep Specialist',
@@ -217,7 +217,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           id: '6abcaea47e2f8b511ac005de',
           name: 'Vikram Joshi',
           businessName: 'Urban Precision Care',
-          avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
+          avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
           rating: 4.89,
           totalReviews: 98,
           trade: 'Verified Field Technician',
@@ -232,7 +232,7 @@ export const BookingNearbyProvidersMap: React.FC<BookingNearbyProvidersMapProps>
           id: '6abcaea47e2f8b511ac005dc',
           name: 'Manoj Kumar',
           businessName: 'Prime Doorstep Services',
-          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80',
+          avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_160/v1798301765/servicehub/catalog/photo-1472099645785-5658abf4ff4e.jpg',
           rating: 4.94,
           totalReviews: 126,
           trade: 'Certified Installation Pro',

@@ -36,7 +36,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   const duration = service.durationMinutes || service.duration || 60;
   const name = service.name || service.title || 'Professional Doorstep Service';
   const description = service.description || service.subtitle || 'Expert technician dispatched to your doorstep with guaranteed quality.';
-  const image = service.imageUrl || service.image || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85';
+  const image = service.imageUrl || service.image || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1000/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
 
   return (
     <div
@@ -78,7 +78,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             alt={name}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85';
+              e.currentTarget.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1000/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
             }}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />

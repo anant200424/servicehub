@@ -75,7 +75,7 @@ export const AdminServiceProvidersModal: React.FC<AdminServiceProvidersModalProp
             <img
               src={
                 selectedService.imageUrl ||
-                'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=200&q=80'
+                'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg'
               }
               alt={selectedService.name}
               style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'cover' }}
@@ -154,7 +154,7 @@ export const AdminServiceProvidersModal: React.FC<AdminServiceProvidersModalProp
                     <img
                       src={
                         p.avatarUrl ||
-                        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80'
+                        'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg'
                       }
                       alt={p.businessName}
                       style={{ width: 44, height: 44, borderRadius: 10, objectFit: 'cover' }}

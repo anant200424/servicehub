@@ -279,7 +279,7 @@ export const MyBookingsPage: React.FC<MyBookingsPageProps> = ({ onNavigate }) =>
               {/* Service Thumbnail */}
               <div style={{ height: 100, borderRadius: 'var(--sh-radius-md)', overflow: 'hidden' }}>
                 <img
-                  src={b.serviceId?.imageUrl || 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=400&q=80'}
+                  src={b.serviceId?.imageUrl || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301812/servicehub/catalog/photo-1599351431202-1e0f0137899a.jpg'}
                   alt=""
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />

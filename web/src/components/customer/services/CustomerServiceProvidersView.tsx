@@ -426,7 +426,7 @@ export const CustomerServiceProvidersView: React.FC<CustomerServiceProvidersView
           keyExtractor={(p: any) => p.id || p._id}
           renderItem={(p: any) => {
             const id = p.id || p._id;
-            const cover = p.coverImage || 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80';
+            const cover = p.coverImage || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg';
             return (
               <div
                 style={{

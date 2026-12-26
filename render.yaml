@@ -1,0 +1,53 @@
+services:
+  # Backend API on Render
+  - type: web
+    name: servicehub-backend
+    env: node
+    region: ohio
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: API_PREFIX
+        value: /api/v1
+      - key: MONGODB_URI
+        sync: false
+      - key: USE_MEMORY_DB
+        value: "false"
+      - key: ACCESS_TOKEN_SECRET
+        sync: false
+      - key: REFRESH_TOKEN_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "https://servicehub.vercel.app,https://localhost:5173,http://localhost:5173"
+      - key: QDRANT_URL
+        value: "http://localhost:6333"
+      - key: OLLAMA_BASE_URL
+        value: "http://localhost:11434"
+      - key: EMBEDDING_MODEL
+        value: "Xenova/all-MiniLM-L6-v2"
+      - key: EMBEDDING_DIMENSIONS
+        value: "384"
+      - key: RAG_TOP_K
+        value: "5"
+      - key: RAG_MIN_SCORE
+        value: "0.42"
+      - key: AGENT_MAX_STEPS
+        value: "8"
+      - key: VOICE_ENABLED
+        value: "true"
+    rootDirectory: backend
+
+  # Frontend on Render (static site)
+  - type: web
+    name: servicehub-web
+    env: static
+    region: ohio
+    buildCommand: "npm install && npm run build"
+    envVars:
+      - key: VITE_API_URL
+        value: "https://servicehub-backend.onrender.com/api/v1"
+    rootDirectory: web

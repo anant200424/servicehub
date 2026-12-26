@@ -35,8 +35,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 540,
     reviewCount: 540,
     description: 'Indoor coil high-pressure wash, outdoor condenser unit cleaning, filter sanitization, and gas pressure diagnostic check.',
-    image: '/services/ac-jet-cleaning.jpg',
-    imageUrl: '/services/ac-jet-cleaning.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301714/servicehub/static/services/ac-jet-cleaning.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301714/servicehub/static/services/ac-jet-cleaning.jpg',
     featured: true,
   },
   {
@@ -54,8 +54,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 320,
     reviewCount: 320,
     description: 'Nitrogen pressure leak detection, copper brazing joint weld, full vacuumization, and pure R32/R410A gas recharge.',
-    image: '/services/ac-gas-leak.jpg',
-    imageUrl: '/services/ac-gas-leak.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301710/servicehub/static/services/ac-gas-leak.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301710/servicehub/static/services/ac-gas-leak.jpg',
     featured: true,
   },
   {
@@ -73,8 +73,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 280,
     reviewCount: 280,
     description: 'Standard wall-mount bracket drilling, core cut wall sleeve, copper flare fitting, vacuum leak check, and vibration test.',
-    image: '/services/ac-install.jpg',
-    imageUrl: '/services/ac-install.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301712/servicehub/static/services/ac-install.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301712/servicehub/static/services/ac-install.jpg',
     featured: true,
   },
   {
@@ -92,8 +92,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 190,
     reviewCount: 190,
     description: 'Microcontroller multimeter diagnostic, capacitor replacement, sensor soldering, and surge protection testing.',
-    image: '/services/ac-pcb.jpg',
-    imageUrl: '/services/ac-pcb.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301716/servicehub/static/services/ac-pcb.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301716/servicehub/static/services/ac-pcb.jpg',
     featured: true,
   },
   {
@@ -111,8 +111,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 210,
     reviewCount: 210,
     description: 'Compressor relay replacement, capillary tube flushing, thermostat calibration, and magnetic door gasket sealing.',
-    image: '/services/appliance-fridge.jpg',
-    imageUrl: '/services/appliance-fridge.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301718/servicehub/static/services/appliance-fridge.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301718/servicehub/static/services/appliance-fridge.jpg',
   },
   {
     id: '6ac32f7674b9a3438ccd683f',
@@ -129,8 +129,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 240,
     reviewCount: 240,
     description: 'Motor belt adjustment, drain pump unclogging, spider arm inspection, and high-temp descaling wash.',
-    image: '/services/appliance-washing.jpg',
-    imageUrl: '/services/appliance-washing.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301719/servicehub/static/services/appliance-washing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301719/servicehub/static/services/appliance-washing.jpg',
   },
 
   // 2. DEEP CLEANING & SANITIZATION
@@ -149,8 +149,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 680,
     reviewCount: 680,
     description: 'Intensive mechanized scrubbing, bathroom acid-free descaling, kitchen grease removal, balcony wash, and floor buffing.',
-    image: '/services/cleaning.jpg',
-    imageUrl: '/services/cleaning.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg',
     featured: true,
   },
   {
@@ -168,8 +168,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 340,
     reviewCount: 340,
     description: 'Baffle filter ultrasonic cleaning, stove oil carbonization removal, exhaust fan wash, tile scrub, and granite slab buffing.',
-    image: '/services/cleaning-kitchen.jpg',
-    imageUrl: '/services/cleaning-kitchen.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301738/servicehub/static/services/cleaning-kitchen.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301738/servicehub/static/services/cleaning-kitchen.jpg',
   },
   {
     id: '6ac32f7674b9a3438ccd6841',
@@ -186,8 +186,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 490,
     reviewCount: 490,
     description: 'Anti-calc descaling on wall tiles, shower enclosure limescale removal, mirror buffing, and hospital-grade commode sanitization.',
-    image: '/services/cleaning-bathroom.jpg',
-    imageUrl: '/services/cleaning-bathroom.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301736/servicehub/static/services/cleaning-bathroom.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301736/servicehub/static/services/cleaning-bathroom.jpg',
   },
   {
     id: '6ac32f7674b9a3438ccd6842',
@@ -204,8 +204,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 380,
     reviewCount: 380,
     description: 'High-power dry vacuum extraction, organic active foam injection, stain scrubbing, and 95% moisture extraction.',
-    image: '/services/cleaning-sofa.jpg',
-    imageUrl: '/services/cleaning-sofa.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301740/servicehub/static/services/cleaning-sofa.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301740/servicehub/static/services/cleaning-sofa.jpg',
     featured: true,
   },
   {
@@ -223,8 +223,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 220,
     reviewCount: 220,
     description: 'High-pressure water jet railing wash, pigeon mess disinfection, sliding window track cleaning, and streak-free buffing.',
-    image: '/services/cleaning-balcony.jpg',
-    imageUrl: '/services/cleaning-balcony.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301725/servicehub/static/services/cleaning-balcony.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301725/servicehub/static/services/cleaning-balcony.jpg',
   },
   {
     id: '6ac32f7674b9a3438ccd6844',
@@ -241,8 +241,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 175,
     reviewCount: 175,
     description: 'Rotary scrubbing machine disc cleaning, crystallized wax polishing, hard water stain removal, and glossy sealant.',
-    image: '/services/cleaning-floor.jpg',
-    imageUrl: '/services/cleaning-floor.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301737/servicehub/static/services/cleaning-floor.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301737/servicehub/static/services/cleaning-floor.jpg',
   },
 
   // 3. ELECTRICAL & SMART WIRING
@@ -261,8 +261,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 410,
     reviewCount: 410,
     description: 'Faulty switch & socket modular replacement, earthing test, MCB trip diagnostics, and short-circuit troubleshooting.',
-    image: '/services/electrical.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301817/servicehub/catalog/photo-1621905251918-48416bd8575a.jpg',
     featured: true,
   },
   {
@@ -280,8 +280,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 260,
     reviewCount: 260,
     description: 'Thermal imaging camera scan of main distribution box, earth leakage breaker testing, load balancing, and hazard report.',
-    image: '/services/electrical-audit.jpg',
-    imageUrl: '/services/electrical-audit.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301743/servicehub/static/services/electrical-audit.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301743/servicehub/static/services/electrical-audit.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd6846',
@@ -298,8 +298,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 195,
     reviewCount: 195,
     description: 'Heavy-duty trolley assembly, pure copper terminal lug crimping, acid gravity check, and bypass switch calibration.',
-    image: '/services/electrical-inverter.jpg',
-    imageUrl: '/services/electrical-inverter.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301745/servicehub/static/services/electrical-inverter.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301745/servicehub/static/services/electrical-inverter.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd6847',
@@ -316,8 +316,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 320,
     reviewCount: 320,
     description: 'Heavy ceiling fastener anchor drilling, electronic regulator pairing, blade balance weight balancing, and test spin.',
-    image: '/services/electrical.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301779/servicehub/catalog/photo-1513694203232-719a280e022f.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd6848',
@@ -334,8 +334,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 165,
     reviewCount: 165,
     description: 'Neutral wire conversion, smart touch switchboard wiring, mobile app pairing, Alexa/Google Assistant scene integration.',
-    image: '/services/electrical.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301790/servicehub/catalog/photo-1558002038-1055907df827.jpg',
   },
 
   // 4. PLUMBING & DRAINAGE CARE
@@ -354,8 +354,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 510,
     reviewCount: 510,
     description: 'Acoustic ultrasound sensor hidden wall leak detection, CPVC/GI pipe heating welding, and hydrostatic pressure testing.',
-    image: '/services/plumbing.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301807/servicehub/catalog/photo-1585704032915-c3400ca199e7.jpg',
     featured: true,
   },
   {
@@ -373,8 +373,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 370,
     reviewCount: 370,
     description: 'Motorized rotating steel snake auger clearing, heavy grease dissolution compound, and waste line sanitization.',
-    image: '/services/plumbing-drain.jpg',
-    imageUrl: '/services/plumbing-drain.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301752/servicehub/static/services/plumbing-drain.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301752/servicehub/static/services/plumbing-drain.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd684a',
@@ -391,8 +391,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 290,
     reviewCount: 290,
     description: 'Wall mixer installation, hot/cold water pressure adjustment, PTFE tape thread seal, and overhead rain shower mount.',
-    image: '/services/plumbing.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301804/servicehub/catalog/photo-1584622781564-1d987f7333c1.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd684b',
@@ -409,8 +409,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 230,
     reviewCount: 230,
     description: 'Sludge slurry dewatering, mechanized rotary stiff brush scrubbing, anti-bacterial chlorine wash, and UV lamp exposure.',
-    image: '/services/plumbing.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301773/servicehub/catalog/photo-1504307651254-35680f356dfd.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd684c',
@@ -427,8 +427,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 340,
     reviewCount: 340,
     description: 'Spun pre-filter cartridge swap, reverse osmosis 75 GPD membrane change, post-carbon polishing, and TDS water test.',
-    image: '/services/plumbing.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301782/servicehub/catalog/photo-1521791136064-7986c2920216.jpg',
   },
 
   // 5. HAIRCUT & GROOMING / SALON & SPA
@@ -447,8 +447,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 640,
     reviewCount: 640,
     description: 'Detailed facial profile consultation, ergonomic scissor taper, clean straight razor neckline edging, and hair tonic finish.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
   },
   {
     id: '6abcaea37e2f8b511ac005c6',
@@ -465,8 +465,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 720,
     reviewCount: 720,
     description: 'Bespoke fade & scissor haircut, hot towel steaming, razor sharp cheek line trimming, and argan beard oil styling.',
-    image: '/services/grooming-beard.jpg',
-    imageUrl: '/services/grooming-beard.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301747/servicehub/static/services/grooming-beard.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301747/servicehub/static/services/grooming-beard.jpg',
     featured: true,
   },
   {
@@ -484,8 +484,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 310,
     reviewCount: 310,
     description: 'Activated charcoal micro-exfoliation, blackhead ultrasonic extraction, hydrating aloe face pack, and 20-min head massage.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301786/servicehub/catalog/photo-1540555700478-4be289fbecef.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd684e',
@@ -502,8 +502,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 420,
     reviewCount: 420,
     description: 'Warm organic essential oils, neuromuscular trigger point muscle release, back stiffness therapy, and disposable spa kit.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301788/servicehub/catalog/photo-1544161515-4ab6ce6db874.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd684f',
@@ -520,8 +520,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 280,
     reviewCount: 280,
     description: 'Hydrolyzed keratin protein cream infusion, nano-mist steam treatment, hair fiber seal, and blowout blowdry finish.',
-    image: '/services/beauty.jpg',
-    imageUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301793/servicehub/catalog/photo-1560066984-138dadb4c035.jpg',
   },
 
   // 6. PEST CONTROL & SAFETY
@@ -540,8 +540,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 350,
     reviewCount: 350,
     description: 'Odorless Bayer Maxforce targeted gel dots in kitchen cabinets, crack & crevice anti-ant barrier spray, 90-day warranty.',
-    image: '/services/pest-cockroach.jpg',
-    imageUrl: '/services/pest-cockroach.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301750/servicehub/static/services/pest-cockroach.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301750/servicehub/static/services/pest-cockroach.jpg',
     featured: true,
   },
   {
@@ -559,8 +559,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 230,
     reviewCount: 230,
     description: 'Mattress seam steam heating, synthetic pyrethroid micro-encapsulated spray, baseboard treatment, and 60-day warranty.',
-    image: '/services/pest-bedbug.jpg',
-    imageUrl: '/services/pest-bedbug.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301749/servicehub/static/services/pest-bedbug.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301749/servicehub/static/services/pest-bedbug.jpg',
   },
   {
     id: '6ac32f7774b9a3438ccd6852',
@@ -577,8 +577,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 190,
     reviewCount: 190,
     description: 'Precision drilling at 1-foot intervals along skirting walls, high-pressure termiticide chemical infusion, and wax hole sealing.',
-    image: '/services/pest-termite.jpg',
-    imageUrl: '/services/pest-termite.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301751/servicehub/static/services/pest-termite.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301751/servicehub/static/services/pest-termite.jpg',
   },
 
   // 7. CARPENTRY & FURNITURE ASSEMBLY
@@ -597,8 +597,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 270,
     reviewCount: 270,
     description: 'Mortise lock cylinder replacement, sagging main door hinge plane alignment, strike plate adjustment, and lubrication.',
-    image: '/services/carpentry-lock.jpg',
-    imageUrl: '/services/carpentry-lock.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301724/servicehub/static/services/carpentry-lock.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301724/servicehub/static/services/carpentry-lock.jpg',
   },
   {
     id: 'srv-wardrobe-channel',
@@ -615,8 +615,8 @@ export const ENTERPRISE_SERVICES: EnterpriseServiceItem[] = [
     reviews: 215,
     reviewCount: 215,
     description: 'Heavy aluminum bottom track de-grit cleaning, ball bearing nylon roller replacement, soft-close dampener alignment.',
-    image: '/services/carpentry-lock.jpg',
-    imageUrl: '/services/carpentry-lock.jpg',
+    image: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301724/servicehub/static/services/carpentry-lock.jpg',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301724/servicehub/static/services/carpentry-lock.jpg',
   },
 ];
 
@@ -636,55 +636,55 @@ export const getLocalFallbackUrl = (srv: any): string => {
   const name = (srv?.name || srv?.slug || '').toLowerCase();
 
   // 1. Deep Cleaning
-  if (name.includes('kitchen') || name.includes('chimney') || name.includes('degreas') || name.includes('stove')) return '/services/cleaning-kitchen.jpg';
-  if (name.includes('bathroom') || name.includes('descale') || name.includes('hard water') || name.includes('shower') || name.includes('tiles') || name.includes('commode')) return '/services/cleaning-bathroom.jpg';
-  if (name.includes('balcony') || name.includes('glass buffing') || name.includes('pressure wash') || name.includes('window')) return '/services/cleaning-balcony.jpg';
-  if (name.includes('floor') || name.includes('marble') || name.includes('hardwood') || name.includes('polishing') || name.includes('buffing')) return '/services/cleaning-floor.jpg';
-  if (name.includes('sofa') || name.includes('upholstery') || name.includes('foam shampoo') || name.includes('couch')) return '/services/cleaning-sofa.jpg';
-  if (cat.includes('clean') || cat.includes('sanit') || name.includes('bhk') || name.includes('deep home')) return '/services/cleaning.jpg';
+  if (name.includes('kitchen') || name.includes('chimney') || name.includes('degreas') || name.includes('stove')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301738/servicehub/static/services/cleaning-kitchen.jpg';
+  if (name.includes('bathroom') || name.includes('descale') || name.includes('hard water') || name.includes('shower') || name.includes('tiles') || name.includes('commode')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301736/servicehub/static/services/cleaning-bathroom.jpg';
+  if (name.includes('balcony') || name.includes('glass buffing') || name.includes('pressure wash') || name.includes('window')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301725/servicehub/static/services/cleaning-balcony.jpg';
+  if (name.includes('floor') || name.includes('marble') || name.includes('hardwood') || name.includes('polishing') || name.includes('buffing')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301737/servicehub/static/services/cleaning-floor.jpg';
+  if (name.includes('sofa') || name.includes('upholstery') || name.includes('foam shampoo') || name.includes('couch')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301740/servicehub/static/services/cleaning-sofa.jpg';
+  if (cat.includes('clean') || cat.includes('sanit') || name.includes('bhk') || name.includes('deep home')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg';
 
   // 2. Appliances
-  if (name.includes('fridge') || name.includes('refrigerator')) return '/services/appliance-fridge.jpg';
-  if (name.includes('washing') || name.includes('dryer') || name.includes('drum de-scaling')) return '/services/appliance-washing.jpg';
-  if (name.includes('pcb') || (name.includes('inverter') && (cat.includes('ac') || name.includes('ac')))) return '/services/ac-pcb.jpg';
-  if (name.includes('split ac') || name.includes('ac install') || name.includes('dismantle')) return '/services/ac-install.jpg';
-  if (name.includes('jet') || (name.includes('pump') && (cat.includes('ac') || name.includes('ac'))) || (name.includes('deep clean') && cat.includes('ac'))) return '/services/ac-jet-cleaning.jpg';
-  if ((name.includes('gas') || name.includes('coolant') || name.includes('leak')) && (cat.includes('ac') || name.includes('ac'))) return '/services/ac-gas-leak.jpg';
-  if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) return '/services/ac-repair.jpg';
-  if (name.includes('microwave') || name.includes('oven') || cat.includes('appliance')) return '/services/appliance.jpg';
+  if (name.includes('fridge') || name.includes('refrigerator')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301718/servicehub/static/services/appliance-fridge.jpg';
+  if (name.includes('washing') || name.includes('dryer') || name.includes('drum de-scaling')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301719/servicehub/static/services/appliance-washing.jpg';
+  if (name.includes('pcb') || (name.includes('inverter') && (cat.includes('ac') || name.includes('ac')))) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301716/servicehub/static/services/ac-pcb.jpg';
+  if (name.includes('split ac') || name.includes('ac install') || name.includes('dismantle')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301712/servicehub/static/services/ac-install.jpg';
+  if (name.includes('jet') || (name.includes('pump') && (cat.includes('ac') || name.includes('ac'))) || (name.includes('deep clean') && cat.includes('ac'))) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301714/servicehub/static/services/ac-jet-cleaning.jpg';
+  if ((name.includes('gas') || name.includes('coolant') || name.includes('leak')) && (cat.includes('ac') || name.includes('ac'))) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301710/servicehub/static/services/ac-gas-leak.jpg';
+  if (cat.includes('ac') || cat.includes('cool') || cat.includes('hvac')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301717/servicehub/static/services/ac-repair.jpg';
+  if (name.includes('microwave') || name.includes('oven') || cat.includes('appliance')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301721/servicehub/static/services/appliance.jpg';
 
   // 3. Electrical
-  if (name.includes('thermal') || name.includes('safety audit') || name.includes('db scan') || name.includes('audit')) return '/services/electrical-audit.jpg';
-  if (name.includes('inverter') && (name.includes('battery') || name.includes('setup') || name.includes('wiring'))) return '/services/electrical-inverter.jpg';
-  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire') || cat.includes('fan')) return '/services/electrical.jpg';
+  if (name.includes('thermal') || name.includes('safety audit') || name.includes('db scan') || name.includes('audit')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301743/servicehub/static/services/electrical-audit.jpg';
+  if (name.includes('inverter') && (name.includes('battery') || name.includes('setup') || name.includes('wiring'))) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301745/servicehub/static/services/electrical-inverter.jpg';
+  if (cat.includes('elect') || cat.includes('power') || cat.includes('switch') || cat.includes('circuit') || cat.includes('wire') || cat.includes('fan')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg';
 
   // 4. Plumbing
-  if (name.includes('drain') || name.includes('sewer') || name.includes('unclog') || name.includes('snake')) return '/services/plumbing-drain.jpg';
-  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak')) return '/services/plumbing.jpg';
+  if (name.includes('drain') || name.includes('sewer') || name.includes('unclog') || name.includes('snake')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301752/servicehub/static/services/plumbing-drain.jpg';
+  if (cat.includes('plumb') || cat.includes('pipe') || cat.includes('leak')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg';
 
   // 5. Grooming
-  if (name.includes('beard') || name.includes('sculpt') || name.includes('trim')) return '/services/grooming-beard.jpg';
-  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beauty') || cat.includes('massage') || cat.includes('facial')) return '/services/beauty.jpg';
+  if (name.includes('beard') || name.includes('sculpt') || name.includes('trim')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301747/servicehub/static/services/grooming-beard.jpg';
+  if (cat.includes('hair') || cat.includes('salon') || cat.includes('groom') || cat.includes('spa') || cat.includes('beauty') || cat.includes('massage') || cat.includes('facial')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg';
 
   // 6. Pest Control
-  if (name.includes('termite') || name.includes('chemical')) return '/services/pest-termite.jpg';
-  if (name.includes('bed bug') || name.includes('bedbug') || name.includes('vapor')) return '/services/pest-bedbug.jpg';
-  if (cat.includes('pest') || name.includes('cockroach') || name.includes('ant')) return '/services/pest-cockroach.jpg';
+  if (name.includes('termite') || name.includes('chemical')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301751/servicehub/static/services/pest-termite.jpg';
+  if (name.includes('bed bug') || name.includes('bedbug') || name.includes('vapor')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301749/servicehub/static/services/pest-bedbug.jpg';
+  if (cat.includes('pest') || name.includes('cockroach') || name.includes('ant')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301750/servicehub/static/services/pest-cockroach.jpg';
 
   // 7. Carpentry
-  if (cat.includes('carpent') || name.includes('lock') || name.includes('hinge') || name.includes('wood') || name.includes('door') || name.includes('wardrobe')) return '/services/carpentry-lock.jpg';
+  if (cat.includes('carpent') || name.includes('lock') || name.includes('hinge') || name.includes('wood') || name.includes('door') || name.includes('wardrobe')) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301724/servicehub/static/services/carpentry-lock.jpg';
 
-  return '/services/cleaning.jpg';
+  return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg';
 };
 
 export const getServiceImageUrl = (srv: any): string => {
-  if (!srv) return '/services/cleaning.jpg';
+  if (!srv) return 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg';
 
   // 1. Direct explicit local path match (when it is a specific dedicated service image)
-  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/services/') && !srv.imageUrl.endsWith('/services/cleaning.jpg') && !srv.imageUrl.endsWith('/services/appliance.jpg') && !srv.imageUrl.endsWith('/services/electrical.jpg') && !srv.imageUrl.endsWith('/services/plumbing.jpg') && !srv.imageUrl.endsWith('/services/beauty.jpg')) {
+  if (srv.imageUrl && typeof srv.imageUrl === 'string' && srv.imageUrl.startsWith('/services/') && !srv.imageUrl.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg') && !srv.imageUrl.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301721/servicehub/static/services/appliance.jpg') && !srv.imageUrl.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg') && !srv.imageUrl.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg') && !srv.imageUrl.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg')) {
     return srv.imageUrl;
   }
-  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/services/') && !srv.image.endsWith('/services/cleaning.jpg') && !srv.image.endsWith('/services/appliance.jpg') && !srv.image.endsWith('/services/electrical.jpg') && !srv.image.endsWith('/services/plumbing.jpg') && !srv.image.endsWith('/services/beauty.jpg')) {
+  if (srv.image && typeof srv.image === 'string' && srv.image.startsWith('/services/') && !srv.image.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg') && !srv.image.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301721/servicehub/static/services/appliance.jpg') && !srv.image.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg') && !srv.image.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg') && !srv.image.endsWith('https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg')) {
     return srv.image;
   }
 

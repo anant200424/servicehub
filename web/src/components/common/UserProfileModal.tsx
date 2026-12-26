@@ -36,7 +36,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const [bio, setBio] = useState(user?.bio || '');
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || '');
   const [coverImageUrl, setCoverImageUrl] = useState(
-    user?.coverImageUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'
+    user?.coverImageUrl || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301814/servicehub/catalog/photo-1618005182384-a83a8bd57fbe.jpg'
   );
 
   const [isSaving, setIsSaving] = useState(false);

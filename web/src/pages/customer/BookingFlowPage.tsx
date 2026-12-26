@@ -32,21 +32,21 @@ const getSafeServiceImageUrl = (url?: string, categorySlug?: string) => {
   if (!url || url.includes('example.com') || !url.startsWith('http')) {
     const slug = (categorySlug || '').toLowerCase();
     if (slug.includes('hair') || slug.includes('salon') || slug.includes('groom')) {
-      return 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80';
+      return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg';
     }
     if (slug.includes('plumb')) {
-      return 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80';
+      return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301813/servicehub/catalog/photo-1607472586893-edb57bdc0e39.jpg';
     }
     if (slug.includes('ac')) {
-      return 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80';
+      return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301818/servicehub/catalog/photo-1621905252507-b35492cc74b4.jpg';
     }
     if (slug.includes('electr')) {
-      return 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80';
+      return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301816/servicehub/catalog/photo-1621905251189-08b45d6a269e.jpg';
     }
     if (slug.includes('clean')) {
-      return 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80';
+      return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
     }
-    return 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80';
+    return 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
   }
   return url;
 };

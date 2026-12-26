@@ -275,7 +275,7 @@ export const CustomerDashboardHomeTab: React.FC<CustomerDashboardHomeTabProps> =
                 alt={upcomingBooking.serviceName || 'Service'}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/services/cleaning.jpg';
+                  (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg';
                 }}
               />
             </div>
@@ -747,7 +747,7 @@ export const CustomerDashboardHomeTab: React.FC<CustomerDashboardHomeTabProps> =
                       className="sh-card-img"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = '/services/cleaning.jpg';
+                        (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg';
                       }}
                     />
                     <span

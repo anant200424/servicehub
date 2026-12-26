@@ -229,11 +229,11 @@ export const DEFAULT_PROVIDER_SHOP_DATA = {
   serviceMode: 'HYBRID',
   address: 'Indiranagar 100ft Road, Bengaluru, Karnataka 560038',
   operatingHours: '09:00 AM - 08:00 PM (Daily)',
-  coverImage: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&auto=format&fit=crop&q=80',
+  coverImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg',
   galleryImages: [
-    'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&auto=format&fit=crop&q=80',
+    'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
+    'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301812/servicehub/catalog/photo-1599351431202-1e0f0137899a.jpg',
+    'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_600/v1798301778/servicehub/catalog/photo-1512496015851-a90fb38ba796.jpg',
   ],
   amenities: [
     { id: 'wifi', name: 'Free High-speed Wi-Fi', enabled: true },

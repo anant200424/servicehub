@@ -248,7 +248,7 @@ export function mapServiceResult(raw: any, locationContext?: string): ServiceIte
     durationMinutes: raw.durationMinutes || 45,
     imageUrl:
       raw.imageUrl ||
-      'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80',
+      'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
     rating: typeof raw.rating === 'number' ? raw.rating : 4.9,
     reviewCount: typeof raw.reviewCount === 'number' ? raw.reviewCount : (raw.reviewsCount || 42),
     category: categoryName,

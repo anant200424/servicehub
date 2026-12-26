@@ -37,7 +37,7 @@ export const CustomerFrequentSpecialistsSection: React.FC<CustomerFrequentSpecia
       reviews: 148,
       lastJob: 'Cleaned 2 Split ACs on 12 Sep',
       badge: 'Top Rated Expert',
-      avatar: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=200&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301787/servicehub/catalog/photo-1540569014015-19a7be504e3a.jpg',
       category: 'ac',
     },
     {
@@ -47,7 +47,7 @@ export const CustomerFrequentSpecialistsSection: React.FC<CustomerFrequentSpecia
       reviews: 215,
       lastJob: 'Full Kitchen Sanitization on 28 Aug',
       badge: 'Hygiene Champion',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301797/servicehub/catalog/photo-1573496359142-b8d87734a5a2.jpg',
       category: 'cleaning',
     },
     {
@@ -57,7 +57,7 @@ export const CustomerFrequentSpecialistsSection: React.FC<CustomerFrequentSpecia
       reviews: 92,
       lastJob: 'Main DB Box & Inverter audit on 15 Jul',
       badge: 'Electrical Pro',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+      avatar: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
       category: 'electrician',
     },
   ];

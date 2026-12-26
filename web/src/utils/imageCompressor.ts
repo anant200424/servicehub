@@ -83,12 +83,12 @@ export const compressImageFile = (
  * Curated Enterprise Profile Avatars (Cloudinary & Unsplash)
  */
 export const PRESET_AVATARS = [
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&auto=format&fit=crop&q=80',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301768/servicehub/catalog/photo-1494790108377-be9c29b29330.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301797/servicehub/catalog/photo-1573496359142-b8d87734a5a2.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301794/servicehub/catalog/photo-1560250097-0b93528c311a.jpg',
 ];
 
 /**
@@ -101,9 +101,9 @@ export const PRESET_COVERS = [
   'linear-gradient(135deg, #059669 0%, #047857 50%, #064E3B 100%)', // Emerald Luxury
   'linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #4C1D95 100%)', // Purple Velvet
   'linear-gradient(135deg, #D97706 0%, #B45309 50%, #78350F 100%)', // Golden Amber
-  'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1557683316-973673baf926?w=800&auto=format&fit=crop&q=80',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301814/servicehub/catalog/photo-1618005182384-a83a8bd57fbe.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301798/servicehub/catalog/photo-1579546929518-9e396f3cc809.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301777/servicehub/catalog/photo-1507525428034-b723cf961d3e.jpg',
+  'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301789/servicehub/catalog/photo-1557683316-973673baf926.jpg',
 ];
 

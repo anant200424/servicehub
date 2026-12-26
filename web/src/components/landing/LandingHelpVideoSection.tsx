@@ -60,7 +60,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'हाई-प्रेशर फोम जेट वॉश, इनडोर कॉइल सैनिटाइजेशन और गैस लीकेज डायग्नोस्टिक्स के साथ 2X बेहतर कूलिंग पाएं।',
     youtubeId: 'EJFBx4beN3U', // Official UC Foamjet AC Servicing Commercial
-    posterImage: '/services/ac-repair.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301717/servicehub/static/services/ac-repair.jpg',
     focalPoint: 'center 20%',
     videoDuration: '0:45',
     badge: 'Popular • 4.9★',
@@ -91,7 +91,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'प्रोफेशनल हेयरकट, स्किन-फ्रेंडली बियर्ड शेपिंग और फेशियल 100% सिंगल-यूज़ किट्स के साथ आपके घर पर।',
     youtubeId: 'BENmAwUev0Q', // Official UC Salon at Home Commercial
-    posterImage: '/services/beauty.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg',
     focalPoint: 'center 18%',
     videoDuration: '0:35',
     badge: 'Trending • 4.9★',
@@ -122,7 +122,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'नल लीकेज, ड्रेनेज ब्लॉकेज, पाइप फिटिंग और सेनेटरी रिपेयर की 60 मिनट में गारंटीड डोरस्टेप सर्विस।',
     youtubeId: 'W4n3A0OLBtU', // Official Doorstep Service Partner Commercial
-    posterImage: '/services/plumbing.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg',
     focalPoint: 'center 15%',
     videoDuration: '0:30',
     badge: 'Express 60-Min',
@@ -153,7 +153,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'मशीन फ्लोर स्क्रबिंग, टाइल डि-स्केलिंग, किचन ग्रीस रिमूवल और हॉस्पिटल-ग्रेड सैनिटाइजेशन।',
     youtubeId: '12Q0WaY8HOM', // Official UC Bathroom & Deep Cleaning Commercial
-    posterImage: '/services/cleaning.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg',
     focalPoint: 'center 10%',
     videoDuration: '0:45',
     badge: 'Hospital-Grade',
@@ -184,7 +184,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'शॉर्ट सर्किट डायग्नोस्टिक्स, एमसीबी ट्रिपिंग रिपेयर, पंखा और स्विचबोर्ड इंस्टॉलेशन व शॉकप्रूफ वायरिंग।',
     youtubeId: 'A61eNdxpap4', // Official UC Electrician Doorstep Commercial
-    posterImage: '/services/electrical.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg',
     focalPoint: 'center 12%',
     videoDuration: '0:40',
     badge: 'Certified Pros',
@@ -215,7 +215,7 @@ export const SHOWCASE_SERVICES: ServiceVideoShowcaseItem[] = [
     descriptionHi:
       'ओरिजिनल स्पेयर पार्ट्स, कंप्रेसर डायग्नोस्टिक्स, ड्रम मोटर और पीसीबी रिपेयर 30 दिनों की वारंटी के साथ।',
     youtubeId: 'kU3y54ybZqA', // Official UC Standards Film
-    posterImage: '/services/appliance.jpg',
+    posterImage: 'https://res.cloudinary.com/cevbjkcc/image/upload/v1798301721/servicehub/static/services/appliance.jpg',
     focalPoint: 'center 38%',
     videoDuration: '0:50',
     badge: 'OEM Spares',

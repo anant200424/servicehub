@@ -554,7 +554,7 @@ export const AdminProvidersTab: React.FC<AdminProvidersTabProps> = ({
                       {/* Header with avatar & name */}
                       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                         <img
-                          src={p.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
+                          src={p.avatarUrl || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_150/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg'}
                           alt={p.businessName}
                           style={{ width: 48, height: 48, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }}
                         />

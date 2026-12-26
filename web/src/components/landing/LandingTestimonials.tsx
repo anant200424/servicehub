@@ -43,7 +43,7 @@ export const LandingTestimonials: React.FC<LandingTestimonialsProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=face"
+                    src="https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301797/servicehub/catalog/photo-1573496359142-b8d87734a5a2.jpg"
                     alt="Priya Sharma"
                     style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #E2E8F0' }}
                   />
@@ -81,7 +81,7 @@ export const LandingTestimonials: React.FC<LandingTestimonialsProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"
+                    src="https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg"
                     alt="Rahul Verma"
                     style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #E2E8F0' }}
                   />
@@ -119,7 +119,7 @@ export const LandingTestimonials: React.FC<LandingTestimonialsProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face"
+                    src="https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_120/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg"
                     alt="Sneha Patel"
                     style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #E2E8F0' }}
                   />

@@ -191,8 +191,8 @@ function handleOfflineMockResponse(endpoint: string, options: RequestInit): { su
       role: isProvider ? 'PROVIDER' : isAdmin ? 'ADMIN' : 'CUSTOMER',
       status: 'ACTIVE',
       avatarUrl: isProvider
-        ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
-        : 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+        ? 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg'
+        : 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_200/v1798301768/servicehub/catalog/photo-1494790108377-be9c29b29330.jpg',
     };
 
     return {

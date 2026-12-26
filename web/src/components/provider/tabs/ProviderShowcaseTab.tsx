@@ -351,7 +351,7 @@ export const ProviderShowcaseTab: React.FC<ProviderShowcaseTabProps> = ({
                             src={shopData.coverImage}
                             alt="Cover preview"
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            onError={(e: any) => { e.target.src = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80'; }}
+                            onError={(e: any) => { e.target.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg'; }}
                           />
                         </div>
                       </div>
@@ -381,7 +381,7 @@ export const ProviderShowcaseTab: React.FC<ProviderShowcaseTabProps> = ({
                               src={imgUrl}
                               alt={`Gallery photo ${idx + 1}`}
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                              onError={(e: any) => { e.target.src = 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80'; }}
+                              onError={(e: any) => { e.target.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg'; }}
                             />
                             <button
                               type="button"
@@ -445,10 +445,10 @@ export const ProviderShowcaseTab: React.FC<ProviderShowcaseTabProps> = ({
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                           {[
-                            { label: 'Salon Chairs', url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80' },
-                            { label: 'Sterilized Tools', url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80' },
-                            { label: 'Facial Suite', url: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80' },
-                            { label: 'Reception Lounge', url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80' },
+                            { label: 'Salon Chairs', url: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg' },
+                            { label: 'Sterilized Tools', url: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301810/servicehub/catalog/photo-1585747860715-2ba37e788b70.jpg' },
+                            { label: 'Facial Suite', url: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301793/servicehub/catalog/photo-1560066984-138dadb4c035.jpg' },
+                            { label: 'Reception Lounge', url: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301816/servicehub/catalog/photo-1621605815971-fbc98d665033.jpg' },
                           ].map((preset, pIdx) => (
                             <button
                               key={pIdx}
@@ -572,7 +572,7 @@ export const ProviderShowcaseTab: React.FC<ProviderShowcaseTabProps> = ({
                         src={shopData.coverImage}
                         alt="Shop Cover"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        onError={(e: any) => { e.target.src = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80'; }}
+                        onError={(e: any) => { e.target.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg'; }}
                       />
                       <div
                         style={{

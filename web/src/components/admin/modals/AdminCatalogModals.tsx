@@ -17,7 +17,7 @@ export const AdminCreateCategoryModal: React.FC<AdminCreateCategoryModalProps> =
   const [catName, setCatName] = useState('');
   const [catSlug, setCatSlug] = useState('');
   const [catDesc, setCatDesc] = useState('');
-  const [catImage, setCatImage] = useState('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80');
+  const [catImage, setCatImage] = useState('https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,7 +106,7 @@ export const AdminCreateServiceModal: React.FC<AdminCreateServiceModalProps> = (
   const [srvPrice, setSrvPrice] = useState(499);
   const [srvDuration, setSrvDuration] = useState(60);
   const [srvDesc, setSrvDesc] = useState('');
-  const [srvImage, setSrvImage] = useState('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80');
+  const [srvImage, setSrvImage] = useState('https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {

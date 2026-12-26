@@ -112,11 +112,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       >
         <div style={{ height: 320, borderRadius: 'var(--sh-radius-md)', overflow: 'hidden' }}>
           <img
-            src={service.imageUrl || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85'}
+            src={service.imageUrl || 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg'}
             alt={service.name}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85';
+              e.currentTarget.src = 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg';
             }}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />

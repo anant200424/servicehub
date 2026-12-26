@@ -112,7 +112,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg',
   });
 
   const providerGeneralUser = await UserModel.create({
@@ -124,7 +124,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
   });
 
   const providerVikramUser = await UserModel.create({
@@ -136,7 +136,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301784/servicehub/catalog/photo-1534528741775-53994a69daeb.jpg',
   });
 
   const providerAnanyaUser = await UserModel.create({
@@ -148,7 +148,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301798/servicehub/catalog/photo-1580489944761-15a19d654956.jpg',
   });
 
   const providerSureshUser = await UserModel.create({
@@ -160,7 +160,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
   });
 
   const providerRameshUser = await UserModel.create({
@@ -172,7 +172,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
   });
 
   const providerSunitaUser = await UserModel.create({
@@ -184,7 +184,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301797/servicehub/catalog/photo-1573496359142-b8d87734a5a2.jpg',
   });
 
   const providerArshadUser = await UserModel.create({
@@ -196,7 +196,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301774/servicehub/catalog/photo-1506794778202-cad84cf45f1d.jpg',
   });
 
   const providerSunilUser = await UserModel.create({
@@ -208,7 +208,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301781/servicehub/catalog/photo-1519085360753-af0119f7cbe7.jpg',
   });
 
   const providerRajeshUser = await UserModel.create({
@@ -220,7 +220,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301765/servicehub/catalog/photo-1472099645785-5658abf4ff4e.jpg',
   });
 
   const providerSantoshUser = await UserModel.create({
@@ -232,7 +232,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301783/servicehub/catalog/photo-1522075469751-3a6694fb2f61.jpg',
   });
 
   const providerManojUser = await UserModel.create({
@@ -244,7 +244,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301775/servicehub/catalog/photo-1507003211169-0a1dd7228f2d.jpg',
   });
 
   const providerDeepakUser = await UserModel.create({
@@ -256,7 +256,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301769/servicehub/catalog/photo-1500648767791-00dcc994a43e.jpg',
   });
 
   const providerRahulUser = await UserModel.create({
@@ -268,7 +268,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301781/servicehub/catalog/photo-1519085360753-af0119f7cbe7.jpg',
   });
 
   const providerArjunUser = await UserModel.create({
@@ -280,7 +280,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301774/servicehub/catalog/photo-1506794778202-cad84cf45f1d.jpg',
   });
 
   const providerKavitaUser = await UserModel.create({
@@ -292,7 +292,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301798/servicehub/catalog/photo-1580489944761-15a19d654956.jpg',
   });
 
   const providerRaviUser = await UserModel.create({
@@ -304,7 +304,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     role: ROLES.PROVIDER,
     isEmailVerified: true,
     status: USER_STATUS.ACTIVE,
-    avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_400/v1798301765/servicehub/catalog/photo-1472099645785-5658abf4ff4e.jpg',
   });
 
   console.log('[Seed] Users seeded successfully.');
@@ -315,7 +315,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'haircut-grooming',
     description: 'Men & Women styling, fades, beard sculpting and grooming at your convenience.',
     icon: 'scissors',
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
     sortOrder: 1,
   });
 
@@ -324,7 +324,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'salon-spa',
     description: 'Facials, relaxing massages, pedicures, and organic skin treatments.',
     icon: 'sparkles',
-    imageUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301795/servicehub/catalog/photo-1560750588-73207b1ef5b8.jpg',
     sortOrder: 2,
   });
 
@@ -333,7 +333,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'plumbing',
     description: 'Expert pipe repairs, tap fixes, drain declogging, and sanitary installations.',
     icon: 'wrench',
-    imageUrl: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301813/servicehub/catalog/photo-1607472586893-edb57bdc0e39.jpg',
     sortOrder: 3,
   });
 
@@ -342,7 +342,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'electrician',
     description: 'Certified wiring, short-circuit diagnostics, fixture mounting, and switches.',
     icon: 'zap',
-    imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301816/servicehub/catalog/photo-1621905251189-08b45d6a269e.jpg',
     sortOrder: 4,
   });
 
@@ -351,7 +351,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'cleaning',
     description: 'Comprehensive home sanitization, kitchen grease removal, and sofa shampooing.',
     icon: 'spray-can',
-    imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
     sortOrder: 5,
   });
 
@@ -360,7 +360,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     slug: 'ac-repair',
     description: 'Jet pump servicing, gas recharging, washing machine and refrigerator fixes.',
     icon: 'wind',
-    imageUrl: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_800/v1798301818/servicehub/catalog/photo-1621905252507-b35492cc74b4.jpg',
     sortOrder: 6,
   });
 
@@ -374,7 +374,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Consultation, precision scissor haircut, clean neckline razor shave, and styled finish.',
     durationMinutes: 45,
     basePrice: 399,
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301772/servicehub/catalog/photo-1503951914875-452162b0f3f1.jpg',
   });
 
   const srvBeardCombo = await ServiceModel.create({
@@ -384,7 +384,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Signature haircut accompanied by hot towel treatment and razor-sharp beard edging.',
     durationMinutes: 60,
     basePrice: 599,
-    imageUrl: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301819/servicehub/catalog/photo-1622286342621-4bd786c2447c.jpg',
   });
 
   const srvPipeRepair = await ServiceModel.create({
@@ -394,7 +394,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Rapid resolution for leaking joints, high-pressure pipes, and fixture leaks.',
     durationMinutes: 60,
     basePrice: 499,
-    imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301807/servicehub/catalog/photo-1585704032915-c3400ca199e7.jpg',
   });
 
   const srvSwitchboard = await ServiceModel.create({
@@ -404,7 +404,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Complete inspection of faulty electrical points, MCB trips, and rewiring.',
     durationMinutes: 45,
     basePrice: 349,
-    imageUrl: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301817/servicehub/catalog/photo-1621905251918-48416bd8575a.jpg',
   });
 
   const srvHomeClean = await ServiceModel.create({
@@ -414,7 +414,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Intensive mechanized scrubbing, bathroom descaling, balcony wash, and floor buffing.',
     durationMinutes: 180,
     basePrice: 1499,
-    imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301801/servicehub/catalog/photo-1581578731548-c64695cc6952.jpg',
   });
 
   const srvACJetService = await ServiceModel.create({
@@ -424,7 +424,7 @@ export async function seedDatabase(shouldDisconnect = false) {
     description: 'Indoor coil high-pressure wash, outdoor condenser unit cleaning, and gas check.',
     durationMinutes: 60,
     basePrice: 699,
-    imageUrl: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=85',
+    imageUrl: 'https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1200/v1798301818/servicehub/catalog/photo-1621905252507-b35492cc74b4.jpg',
   });
 
   console.log('[Seed] Services seeded successfully.');

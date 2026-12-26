@@ -118,7 +118,7 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({
           style={{
             position: 'relative',
             height: 215,
-            backgroundImage: 'url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80")',
+            backgroundImage: 'url("https://res.cloudinary.com/cevbjkcc/image/upload/f_auto,q_auto,w_1600/v1798301813/servicehub/catalog/photo-1600585154340-be6161a56a0c.jpg")',
             backgroundSize: 'cover',
             backgroundPosition: 'center 40%',
             display: 'flex',

@@ -55,7 +55,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/cleaning.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301742/servicehub/static/services/cleaning.jpg"
               alt="Cleaning Service"
               className="sh-popular-card-img"
               style={{ objectPosition: '60% 8%' }}
@@ -88,7 +88,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/plumbing.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301753/servicehub/static/services/plumbing.jpg"
               alt="Plumbing Service"
               className="sh-popular-card-img"
               style={{ objectPosition: '75% 15%' }}
@@ -121,7 +121,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/electrical.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301746/servicehub/static/services/electrical.jpg"
               alt="Electrical Service"
               className="sh-popular-card-img"
               style={{ objectPosition: '68% 12%' }}
@@ -154,7 +154,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/ac-repair.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301717/servicehub/static/services/ac-repair.jpg"
               alt="AC Repair Service"
               className="sh-popular-card-img"
               style={{ objectPosition: '48% 10%' }}
@@ -187,7 +187,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/beauty.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301722/servicehub/static/services/beauty.jpg"
               alt="Beauty and Wellness"
               className="sh-popular-card-img"
               style={{ objectPosition: '65% 8%' }}
@@ -220,7 +220,7 @@ export const LandingPopularServices: React.FC<LandingPopularServicesProps> = ({
         >
           <div className="sh-popular-card-media">
             <img
-              src="/services/appliance.jpg"
+              src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301721/servicehub/static/services/appliance.jpg"
               alt="Appliance Repair Service"
               className="sh-popular-card-img"
               style={{ objectPosition: '48% 18%' }}

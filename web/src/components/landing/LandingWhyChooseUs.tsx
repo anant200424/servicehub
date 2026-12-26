@@ -166,7 +166,7 @@ export const LandingWhyChooseUs: React.FC<LandingWhyChooseUsProps> = ({
             {/* Rounded Luxury House Showcase Image Card */}
             <div className="sh-luxury-home-card">
               <img
-                src="/luxury-modern-home.jpg"
+                src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301708/servicehub/static/luxury-modern-home.jpg"
                 alt="ServiceHub Luxury Modern Home"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 loading="lazy"

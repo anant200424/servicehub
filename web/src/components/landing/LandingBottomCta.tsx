@@ -123,7 +123,7 @@ export const LandingBottomCta: React.FC<LandingBottomCtaProps> = ({
           </div>
 
           <img
-            src="/technician-thumbs-up.jpg"
+            src="https://res.cloudinary.com/cevbjkcc/image/upload/v1798301754/servicehub/static/technician-thumbs-up.jpg"
             alt="Friendly Technician Thumbs Up"
             style={{
               position: 'relative',
