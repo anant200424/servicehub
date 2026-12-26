@@ -2,15 +2,25 @@ import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
 import { env } from '../config/env.js';
 
+interface MailPayload {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  fromName: string;
+  headers?: Record<string, string>;
+}
+
 export class EmailService {
   private static transporter: Transporter | null = null;
+  private static gmailToken: { accessToken: string; expiresAt: number } | null = null;
 
   /**
    * Extracts a sanitized email address free of double brackets, quotes, or display names.
    * Prevents RFC 5322 syntax errors that cause emails to be dumped into SPAM.
    */
   private static getCleanEmail(): string {
-    const raw = (env.SMTP_FROM || env.SMTP_USER || 'support@servicehub.com').trim();
+    const raw = (env.GMAIL_FROM_EMAIL || env.SMTP_FROM || env.SMTP_USER || 'support@servicehub.com').trim();
     // 1. "Display Name <user@example.com>" -> inner address
     const angleMatch = raw.match(/<([^>]+)>/);
     if (angleMatch?.[1]) return angleMatch[1].trim();
@@ -39,6 +49,146 @@ export class EmailService {
       name: 'ServiceHub Support',
       address: this.getCleanEmail(),
     };
+  }
+
+  /**
+   * Gmail REST API over HTTPS is used in production because Render free web services
+   * block outbound SMTP ports (25/465/587). SMTP/nodemailer remains the local fallback.
+   */
+  private static isGmailApiConfigured(): boolean {
+    return Boolean(
+      env.GMAIL_CLIENT_ID?.trim() &&
+      env.GMAIL_CLIENT_SECRET?.trim() &&
+      env.GMAIL_REFRESH_TOKEN?.trim()
+    );
+  }
+
+  private static async getGmailAccessToken(): Promise<string> {
+    if (this.gmailToken && Date.now() < this.gmailToken.expiresAt - 60_000) {
+      return this.gmailToken.accessToken;
+    }
+
+    const response = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: env.GMAIL_CLIENT_ID.trim(),
+        client_secret: env.GMAIL_CLIENT_SECRET.trim(),
+        refresh_token: env.GMAIL_REFRESH_TOKEN.trim(),
+        grant_type: 'refresh_token',
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+
+    const data = (await response.json().catch(() => ({}))) as {
+      access_token?: string;
+      expires_in?: number;
+      error?: string;
+      error_description?: string;
+    };
+
+    if (!response.ok || !data.access_token) {
+      throw new Error(
+        `Gmail OAuth token refresh failed (${response.status}): ${data.error_description || data.error || 'unknown error'}`
+      );
+    }
+
+    this.gmailToken = {
+      accessToken: data.access_token,
+      expiresAt: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+    };
+    return data.access_token;
+  }
+
+  private static encodeHeaderValue(value: string): string {
+    const singleLine = value.replace(/[\r\n]+/g, ' ');
+    if (/^[\x20-\x7E]*$/.test(singleLine)) return singleLine;
+    return `=?UTF-8?B?${Buffer.from(singleLine, 'utf8').toString('base64')}?=`;
+  }
+
+  private static formatAddress(name: string, address: string): string {
+    const safeName = name.replace(/[\r\n"]/g, '').trim();
+    return safeName ? `"${safeName}" <${address}>` : `<${address}>`;
+  }
+
+  private static wrapBase64(base64: string): string {
+    return base64.replace(/.{1,76}/g, '$&\r\n').trimEnd();
+  }
+
+  private static buildMimeMessage(payload: MailPayload): string {
+    const sender = this.getSender(payload.fromName);
+    const replyTo = this.getReplyTo();
+    const boundary = `servicehub-alt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    const extraHeaders = Object.entries(payload.headers || {})
+      .filter(([key, value]) => key && value !== undefined && value !== null)
+      .map(([key, value]) => `${key}: ${String(value).replace(/[\r\n]+/g, ' ')}`);
+
+    const lines = [
+      `From: ${this.formatAddress(sender.name, sender.address)}`,
+      `To: ${payload.to.replace(/[\r\n]+/g, ' ')}`,
+      `Reply-To: ${this.formatAddress(replyTo.name, replyTo.address)}`,
+      `Subject: ${this.encodeHeaderValue(payload.subject)}`,
+      'MIME-Version: 1.0',
+      ...extraHeaders,
+      `Content-Type: multipart/alternative; boundary="${boundary}"`,
+      '',
+      `--${boundary}`,
+      'Content-Type: text/plain; charset="UTF-8"',
+      'Content-Transfer-Encoding: base64',
+      '',
+      this.wrapBase64(Buffer.from(payload.text, 'utf8').toString('base64')),
+      `--${boundary}`,
+      'Content-Type: text/html; charset="UTF-8"',
+      'Content-Transfer-Encoding: base64',
+      '',
+      this.wrapBase64(Buffer.from(payload.html, 'utf8').toString('base64')),
+      `--${boundary}--`,
+      '',
+    ];
+
+    return Buffer.from(lines.join('\r\n'), 'utf8').toString('base64url');
+  }
+
+  private static async deliverMail(payload: MailPayload): Promise<string> {
+    if (this.isGmailApiConfigured()) {
+      const accessToken = await this.getGmailAccessToken();
+      const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ raw: this.buildMimeMessage(payload) }),
+        signal: AbortSignal.timeout(15_000),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        id?: string;
+        error?: { message?: string; status?: string };
+      };
+
+      if (!response.ok) {
+        if (response.status === 401) this.gmailToken = null;
+        throw new Error(
+          `Gmail API send failed (${response.status}): ${data.error?.message || data.error?.status || 'unknown error'}`
+        );
+      }
+
+      return `gmail-api:${data.id || 'sent'}`;
+    }
+
+    const transporter = await this.getTransporter();
+    const sender = this.getSender(payload.fromName);
+    const info = await transporter.sendMail({
+      from: sender,
+      replyTo: this.getReplyTo(),
+      to: payload.to,
+      subject: payload.subject,
+      text: payload.text,
+      html: payload.html,
+      headers: payload.headers,
+    });
+    return info.messageId;
   }
 
   private static async getTransporter(): Promise<Transporter> {
@@ -89,7 +239,6 @@ export class EmailService {
    */
   public static async sendVerificationOtp(to: string, otp: string, firstName: string): Promise<boolean> {
     try {
-      const transporter = await this.getTransporter();
       const cleanSender = this.getCleanEmail();
 
       const htmlContent = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -183,13 +332,12 @@ Plot No. 42, HSR Layout, Sector 4, Bengaluru, Karnataka 560102, India
 Helpline: 1800-737-8423 | Email: ${cleanSender}
 Automated security notification.`;
 
-      const info = await transporter.sendMail({
-        from: this.getSender('ServiceHub Security'),
-        replyTo: this.getReplyTo(),
+      const messageId = await this.deliverMail({
         to,
         subject: `${otp} is your ServiceHub verification code`,
         text: plainTextContent,
         html: htmlContent,
+        fromName: 'ServiceHub Security',
         headers: {
           'X-Priority': '1 (Highest)',
           'X-MSMail-Priority': 'High',
@@ -199,7 +347,9 @@ Automated security notification.`;
         },
       });
 
-      console.log(`[EmailService] Verification OTP dispatched successfully to ${to}. MessageId: ${info.messageId}`);
+      console.log(
+        `[EmailService] Verification OTP dispatched successfully to ${to} via ${this.isGmailApiConfigured() ? 'Gmail API' : 'SMTP'}. MessageId: ${messageId}`
+      );
       return true;
     } catch (error) {
       console.error('[EmailService] Failed to send verification email:', error);
@@ -212,7 +362,6 @@ Automated security notification.`;
    */
   public static async sendPasswordResetEmail(to: string, resetToken: string, firstName: string): Promise<boolean> {
     try {
-      const transporter = await this.getTransporter();
       const cleanSender = this.getCleanEmail();
 
       const htmlContent = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -299,13 +448,12 @@ ServiceHub Technologies Inc.
 Plot No. 42, HSR Layout, Sector 4, Bengaluru, Karnataka 560102, India
 Helpline: 1800-737-8423 | Email: ${cleanSender}`;
 
-      const info = await transporter.sendMail({
-        from: this.getSender('ServiceHub Security'),
-        replyTo: this.getReplyTo(),
+      const messageId = await this.deliverMail({
         to,
         subject: `${resetToken} is your ServiceHub password reset code`,
         text: plainTextContent,
         html: htmlContent,
+        fromName: 'ServiceHub Security',
         headers: {
           'X-Priority': '1 (Highest)',
           'X-MSMail-Priority': 'High',
@@ -315,7 +463,9 @@ Helpline: 1800-737-8423 | Email: ${cleanSender}`;
         },
       });
 
-      console.log(`[EmailService] Password reset email dispatched successfully to ${to}. MessageId: ${info.messageId}`);
+      console.log(
+        `[EmailService] Password reset email dispatched successfully to ${to} via ${this.isGmailApiConfigured() ? 'Gmail API' : 'SMTP'}. MessageId: ${messageId}`
+      );
       return true;
     } catch (error) {
       console.error('[EmailService] Failed to send password reset email:', error);
@@ -330,7 +480,6 @@ Helpline: 1800-737-8423 | Email: ${cleanSender}`;
    */
   public static async sendNewsletterWelcomeEmail(to: string): Promise<boolean> {
     try {
-      const transporter = await this.getTransporter();
       const cleanSender = this.getCleanEmail();
 
       const htmlContent = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -453,13 +602,12 @@ Plot No. 42, HSR Layout, Sector 4, Bengaluru, Karnataka 560102, India
 Helpline: 1800-737-8423 | Support Email: ${cleanSender}
 To manage your preferences or unsubscribe: http://localhost:5173/services`;
 
-      const info = await transporter.sendMail({
-        from: this.getSender('The ServiceHub Club'),
-        replyTo: this.getReplyTo(),
+      const messageId = await this.deliverMail({
         to,
         subject: `Welcome to The ServiceHub Club - Your Member Benefits & Access`,
         text: plainTextContent,
         html: htmlContent,
+        fromName: 'The ServiceHub Club',
         headers: {
           'List-Unsubscribe': `<mailto:${cleanSender}?subject=Unsubscribe>, <http://localhost:5173/services>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -468,7 +616,9 @@ To manage your preferences or unsubscribe: http://localhost:5173/services`;
         },
       });
 
-      console.log(`[EmailService] Newsletter Club welcome email dispatched successfully to ${to}. MessageId: ${info.messageId}`);
+      console.log(
+        `[EmailService] Newsletter Club welcome email dispatched successfully to ${to} via ${this.isGmailApiConfigured() ? 'Gmail API' : 'SMTP'}. MessageId: ${messageId}`
+      );
       return true;
     } catch (error) {
       console.error('[EmailService] Failed to send newsletter welcome email:', error);

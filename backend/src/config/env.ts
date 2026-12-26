@@ -42,13 +42,17 @@ export const env = {
   PAYMENT_KEY_SECRET: process.env.PAYMENT_KEY_SECRET || 'rzp_secret_servicehub2026',
   PAYMENT_WEBHOOK_SECRET: process.env.PAYMENT_WEBHOOK_SECRET || 'whsec_servicehub2026',
 
-  // Email Service (SMTP)
+  // Email Service (SMTP fallback + Gmail REST API for hosts where outbound SMTP is blocked)
   SMTP_HOST: process.env.SMTP_HOST || '',
   SMTP_PORT: parseInt(process.env.SMTP_PORT || '587', 10),
   SMTP_SECURE: process.env.SMTP_SECURE === 'true',
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
   SMTP_FROM: process.env.SMTP_FROM || 'no-reply@servicehub.com',
+  GMAIL_CLIENT_ID: process.env.GMAIL_CLIENT_ID || '',
+  GMAIL_CLIENT_SECRET: process.env.GMAIL_CLIENT_SECRET || '',
+  GMAIL_REFRESH_TOKEN: process.env.GMAIL_REFRESH_TOKEN || '',
+  GMAIL_FROM_EMAIL: process.env.GMAIL_FROM_EMAIL || '',
 
   // SMS Gateway
   FAST2SMS_API_KEY: process.env.FAST2SMS_API_KEY || '',
@@ -205,10 +209,21 @@ export function validateEnv(options: { failOnError?: boolean; customEnv?: typeof
       }
     }
 
-    // 2.5 SMTP Credentials (Conditional: only when SMTP host or user is provided)
+    // 2.5 SMTP / Gmail API Credentials (Conditional: only validated when configured)
     if (targetEnv.SMTP_HOST || targetEnv.SMTP_USER) {
       if (!targetEnv.SMTP_PASS || !targetEnv.SMTP_PASS.trim()) {
         errors.push('SMTP_PASS is required when SMTP_HOST or SMTP_USER is configured.');
+      }
+    }
+
+    const gmailApiVars = [
+      targetEnv.GMAIL_CLIENT_ID,
+      targetEnv.GMAIL_CLIENT_SECRET,
+      targetEnv.GMAIL_REFRESH_TOKEN,
+    ];
+    if (gmailApiVars.some((value) => Boolean(value && value.trim()))) {
+      if (!targetEnv.GMAIL_CLIENT_ID?.trim() || !targetEnv.GMAIL_CLIENT_SECRET?.trim() || !targetEnv.GMAIL_REFRESH_TOKEN?.trim()) {
+        errors.push('GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN must all be configured when Gmail API email delivery is enabled.');
       }
     }
   } else {
